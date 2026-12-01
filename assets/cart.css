@@ -1,7 +1,7 @@
 #container {
+	animation: fadeIn 667ms;
 	margin: 4px 2%;
 } #checkout-cart {
-	animation: fadeIn 667ms;
 	border: 1px solid #fff;
 	border-radius: 12px;
 	list-style: none;
