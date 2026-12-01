@@ -29,6 +29,7 @@
 	border-radius: 12px;
 	color: inherit;
 	display: inline-block;
+	font-family: inherit;
 	height: 256px;
 	min-width: 320px;
 	overflow: hidden;
@@ -61,10 +62,11 @@
 	font-size: 175%;
 } .menu-cart-button {
 	background-color: #ffca4b;
-	border-color: #000;
+	border-color: #03071e;
 	border-radius: 50px;
 	border-style: solid;
 	color: #03071e;
+	font-family: inherit;
 	font-size: 150%;
 	opacity: 0;
 	padding: 12px 28px;
