@@ -1,9 +1,10 @@
-#checkout-cart {
+#container {
+	margin: 4px 2%;
+} #checkout-cart {
 	animation: fadeIn 667ms;
 	border: 1px solid #fff;
 	border-radius: 12px;
 	list-style: none;
-	margin: 4px 2%;
 	overflow: hidden;
 } .cart-item {
 	border-bottom: 1px solid #fff;
@@ -42,4 +43,13 @@
 } .remove-button:active {
 	background-color: #6e0617;
 	transition: background-color 111.111ms;
+} #total-container {
+	align-items: center;
+	display: flex;
+	float: right;
+} #total-price, #total-price-header {
+	font-size: 200%;
+} #total-price-header {
+	margin-right: 24px;
+	font-weight: bold;
 }

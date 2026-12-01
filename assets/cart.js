@@ -1,8 +1,17 @@
-const checkoutCart = document.getElementById("checkout-cart"), removeFromCart = (item) => {
+const totalPriceElem = document.getElementById("total-price");
+const checkoutCart = document.getElementById("checkout-cart"), updateTotal = () => {
+	const cartDetails = document.getElementsByClassName("details-container");
+	let totalPrice = 0;
+	for (const cartDetail of cartDetails) {
+		totalPrice += Number(cartDetail.getElementsByClassName("item-price")[0].textContent.substring(1)) * cartDetail.getElementsByClassName("quantity-select")[0].value;
+	}
+	totalPriceElem.textContent = `$${totalPrice.toFixed(2)}`;
+}, removeFromCart = (item) => {
 	cart.splice(cart.indexOf(item.getElementsByClassName("item-title")[0].textContent), 1);
 	updateCart();
 	item.remove();
-}
+	updateTotal();
+};
 if (cart.length > 0) fetch("assets/menu.json").then(response => response.json()).then(data => {
 	for (const cartItemTitle of cart) {
 		const cartItem = data.items.find(item => item.title === cartItemTitle),
@@ -22,7 +31,8 @@ if (cart.length > 0) fetch("assets/menu.json").then(response => response.json())
 		itemPriceElem.className = "item-price";
 		itemPriceElem.textContent = `$${cartItem.price.toFixed(2)}`;
 		quantitySelect.className = "quantity-select", quantitySelect.type = "number";
-		quantitySelect.value = 1;
+		quantitySelect.min = 1, quantitySelect.value = 1;
+		quantitySelect.setAttribute("onchange", "updateTotal();");
 		removeButton.className = "remove-button", removeButton.textContent = "Remove";
 		removeButton.setAttribute("onclick", "removeFromCart(this.parentNode.parentNode);")
 		itemContainer.appendChild(itemImgElem), itemContainer.appendChild(itemTitleElem);
@@ -32,3 +42,4 @@ if (cart.length > 0) fetch("assets/menu.json").then(response => response.json())
 		checkoutCart.appendChild(cartItemElem);
 	}
 });
+updateTotal();
