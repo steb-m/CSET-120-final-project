@@ -1,8 +1,9 @@
-#container {
+main {
 	animation: fadeIn 667ms;
 	margin: 4px 2%;
 } #checkout-cart {
 	border: 1px solid #fff;
+	border-bottom: unset;
 	border-radius: 12px;
 	list-style: none;
 	overflow: hidden;
@@ -15,6 +16,7 @@
 	display: inline-flex;
 	height: inherit;
 } .item-container img {
+	aspect-ratio: 1.5;
 	border-right: 1px solid #fff;
 	height: inherit;
 } .item-title, .item-price, .quantity-select {
