@@ -37,7 +37,7 @@
 	font-family: "Dosis", system-ui, sans-serif;
 } header {
 	animation: fadeSlideDown 0.8s ease-out forwards;
-	background: linear-gradient(to bottom, #03071E, transparent);
+	background: linear-gradient(to bottom, #03071e, transparent);
 	color: #f0f0f0;
 	font-weight: 200;
 	padding: 20px 0;
@@ -51,7 +51,14 @@
 	font-weight: 400;
 	text-align: center;
 	margin-top: 20px;
-} a.btn {
+} #page-title {
+	font-family: "Bitter", serif;
+	font-size: 3rem;
+	letter-spacing: 2px;
+	margin: 30px 0;
+	text-align: center;
+	text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.5);
+} .btn {
 	animation: pulseGlow 2.5s infinite;
 	background-color: goldenrod;
 	border-radius: 50px;
@@ -63,7 +70,7 @@
 	text-decoration: none;
 	transition: transform 300ms ease, background-color 300ms ease;
 	width: fit-content;
-} a.btn:hover {
+} .btn:hover {
 	animation: none;
 	background-color: #ffca4b;
 	transform: scale(1.08);

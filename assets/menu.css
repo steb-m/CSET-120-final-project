@@ -7,13 +7,6 @@
 		opacity: 1;
 		transform: translateY(0);
 	}
-} h1 {
-	font-family: "Bitter", serif;
-	font-size: 3rem;
-	letter-spacing: 2px;
-	margin: 30px 0;
-	text-align: center;
-	text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.5);
 } #sort-fields {
 	color: #fff;
 	font-size: 150%;
@@ -46,7 +39,7 @@
 } button.menu-item {
 	background-position: top center;
 	background-size: cover;
-	border: 1px solid #faa30740;
+	border: 1px solid #faa307;
 	border-radius: 12px;
 	box-shadow: 0 8px 20px #00000059;
 	cursor: pointer;
@@ -55,7 +48,7 @@
 	padding: 0;
 	position: relative;
 	text-align: center;
-	transition: border-color 333.333ms ease-out, box-shadow 333.333ms ease-out, transform 333.333ms ease-out;
+	transition: border-color 333.333ms ease, box-shadow 333.333ms ease, transform 333.333ms ease;
 } button.menu-item:hover {
 	border-color: goldenrod;
 	box-shadow: 0 12px 28px #00000080;
@@ -67,12 +60,11 @@
 	bottom: 0;
 	padding: 16px 20px;
 	position: absolute;
-	transition: background-color 333.333ms ease-out, border-top-color 333.333ms ease-out;
+	transition: background-color 333.333ms ease, border-top-color 333.333ms ease;
 	width: 100%;
 } button.menu-item:hover div.item-info {
 	background-color: #03071eeb;
 	border-top-color: goldenrod;
-	transition: background-color 333.333ms ease-in, border-top-color 333.333ms ease-in;
 } h2.item-title {
 	color: #fff;
 	font-family: "Bitter", serif;
