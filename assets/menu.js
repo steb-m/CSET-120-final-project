@@ -4,31 +4,22 @@ fetch("assets/menu.json").then(response => response.json()).then(data => {
 		const menuItemElem = document.createElement("button"),
 		itemInfoElem = document.createElement("div"),
 		itemTitleElem = document.createElement("h2"),
-		itemPriceElem = document.createElement("p"),
-		cartButton = document.createElement("button");
+		itemDescElem = document.createElement("p");
 		menuItemElem.className = `menu-item ${data.items[i].category}`;
-		menuItemElem.style.backgroundImage = `linear-gradient(#00000000 60%, #000000df 80%), url("assets/img/${data.items[i].image}")`;
+		menuItemElem.style.backgroundImage = `url("assets/img/${data.items[i].image}")`;
 		itemInfoElem.className = "item-info";
 		itemTitleElem.className = "item-title", itemTitleElem.textContent = data.items[i].title;
-		itemPriceElem.className = "item-price", itemPriceElem.textContent = `$${data.items[i].price.toFixed(2)}`;
-		cartButton.className = "menu-cart-button";
-		if (cart.includes(itemTitleElem.textContent)) {
-			cartButton.textContent = "Remove from Cart";
-			cartButton.setAttribute("onclick", `removeFromCart(this);`);
-		} else {
-			cartButton.textContent = "Add to Cart";
-			cartButton.setAttribute("onclick", `addToCart(this);`);
-		}
-		itemInfoElem.appendChild(itemTitleElem), itemInfoElem.appendChild(itemPriceElem);
-		menuItemElem.appendChild(itemInfoElem), menuItemElem.appendChild(cartButton);
+		itemDescElem.className = "item-desc", itemDescElem.textContent = `${data.items[i].description}`;
+		itemInfoElem.appendChild(itemTitleElem), itemInfoElem.appendChild(itemDescElem);
+		menuItemElem.appendChild(itemInfoElem);
 		menuTag.appendChild(menuItemElem);
 	}
 });
-const menuItemElems = menuTag.getElementsByClassName("menu-item"), showCategory = (category) => {
-	if (category === "all") for (const menuItemElem of menuItemElems) {
-		menuItemElem.style.display = "";
-	} else for (const menuItemElem of menuItemElems) {
-		menuItemElem.className.includes(category) ? menuItemElem.style.display = "" : menuItemElem.style.display = "none";
+const menuCards = document.querySelectorAll('.menu-item'), showCategory = (category) => {
+	if (category === "all") for (const menuCard of menuCards) {
+		menuCard.style.display = "";
+	} else for (const menuCard of menuCards) {
+		menuCard.className.includes(category) ? menuCard.style.display = "" : menuCard.style.display = "none";
 	}
 }, addToCart = (button) => {
 	cart.push(button.parentNode.getElementsByClassName("item-title")[0].textContent);

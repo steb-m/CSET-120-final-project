@@ -1,4 +1,21 @@
-#sort-fields {
+@keyframes fadeInDescription {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+} h1 {
+	font-family: "Bitter", serif;
+	font-size: 3rem;
+	letter-spacing: 2px;
+	margin: 30px 0;
+	text-align: center;
+	text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.5);
+} #sort-fields {
+	color: #fff;
 	font-size: 150%;
 	justify-self: center;
 	margin: 5px 0 20px 0;
@@ -17,61 +34,119 @@
 	font-size: 80%;
 	margin-left: 5px;
 } menu {
+	animation: fadeSlideUp 0.5s ease-out forwards;
+	border-collapse: separate;
+	border-spacing: 24px;
 	display: grid;
 	gap: 1%;
 	grid-template-columns: repeat(3, 1fr);
-	margin: 4px 2%;
-} .menu-item {
-	animation: fadeIn 667ms;
+	margin: 0 auto 60px auto;
+	max-width: 1400px;
+	width: 90%;
+} button.menu-item {
 	background-position: top center;
 	background-size: cover;
-	border: 1px solid #fff;
+	border: 1px solid #faa30740;
 	border-radius: 12px;
-	color: inherit;
-	display: inline-block;
-	font-family: inherit;
-	height: 256px;
-	min-width: 320px;
-	overflow: hidden;
-	position: relative;
-	transition: scale 333.333ms;
-} .menu-item:hover, .menu-item:hover > .menu-cart-button:hover {
+	box-shadow: 0 8px 20px #00000059;
 	cursor: pointer;
-	scale: 105%;
-	transition: opacity 333.333ms, scale 333.333ms;
-} .menu-item:hover > .item-info {
+	height: 260px;
+	overflow: hidden;
+	padding: 0;
+	position: relative;
+	text-align: center;
+	transition: border-color 333.333ms ease-out, box-shadow 333.333ms ease-out, transform 333.333ms ease-out;
+} button.menu-item:hover {
+	border-color: goldenrod;
+	box-shadow: 0 12px 28px #00000080;
+	transform: scale(1.05);
+} div.item-info {
+	background-color: #03071ea6;
+	backdrop-filter: blur(4px);
+	border-top: 1px solid #faa3074c;
 	bottom: 0;
-	transition: bottom 333.333ms;
-} .menu-item:hover > .menu-cart-button {
-	opacity: 1;
-	transition: opacity 333.333ms, scale 333.333ms;
-} .menu-item:hover > .menu-cart-button:active {
-	scale: 95%;
-	transition: scale 111.111ms;
-} .item-info {
-	bottom: -34px;
-	max-height: 128px;
-	right: 0;
-	padding: 4px;
+	padding: 16px 20px;
 	position: absolute;
-	text-align: right;
-	transition: bottom 333.333ms;
-} .item-title {
-	font-size: 250%;
-} .item-price {
-	font-size: 175%;
-} .menu-cart-button {
-	background-color: #ffca4b;
-	border-color: #03071e;
-	border-radius: 50px;
-	border-style: solid;
-	color: #03071e;
-	font-family: inherit;
-	font-size: 150%;
-	opacity: 0;
-	padding: 12px 28px;
-	position: absolute;
-	right: 8px;
-	top: 8px;
-	transition: opacity 333.333ms, scale 333.333ms;
+	transition: background-color 333.333ms ease-out, border-top-color 333.333ms ease-out;
+	width: 100%;
+} button.menu-item:hover div.item-info {
+	background-color: #03071eeb;
+	border-top-color: goldenrod;
+	transition: background-color 333.333ms ease-in, border-top-color 333.333ms ease-in;
+} h2.item-title {
+	color: #fff;
+	font-family: "Bitter", serif;
+	font-size: 1.4rem;
+	font-weight: 600;
+	letter-spacing: 0.5px;
+	margin: 0;
+} p.item-desc {
+	display: none;
+	color: #f0f0f0;
+	font-family: "Dosis", system-ui, sans-serif;
+	font-size: 1rem;
+	font-weight: 300;
+	line-height: 1.4;
+	margin-top: 8px;
+} button.menu-item:hover p.item-desc {
+	animation: fadeInDescription 250ms ease-out forwards;
+	display: block;
 }
+
+/* HIDDEN ITEM CUSTOMIZATION TOGGLED BY JAVASCRIPT 
+
+.hidden-cust {
+    background-color: beige;
+    height: fit-content;
+    width:256px;
+    border-radius: 15px;
+    position:absolute;
+    top: 25%;
+    left: 30%;
+}
+h3, p {
+    font-family: "Dosis";
+}
+h3 {
+    text-align: center;
+    margin: 10px;
+    padding: 10px;
+}
+p {
+    margin-top: 15px;
+    text-align: center;
+    color:#03071E;
+    font-family: "Dosis";
+    text-decoration: underline;
+}
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap:20px;
+    border: none;
+    max-width: 50%;
+    margin: 10px auto;
+    padding: 10px 20px;
+    background-color: burlywood;
+
+}
+.checkboxes {
+    display:flex;
+    flex-direction: column;
+}
+
+INNER HTML:
+
+<div class="hidden-cust">
+	<h3>Customize ${itemName}</h3>
+	<div >
+		<p><img class="image" src="${imagePath}"></p>
+	</div>
+	<h3><input type="checkbox" name="${condName}" id="${condName}"> ${condName}</h3>
+	
+	<div>
+		<button class="buttons" type="button">Add To Cart</button>
+	</div>
+</div>
+
+*/
