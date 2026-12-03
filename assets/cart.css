@@ -45,13 +45,13 @@ main {
 } .remove-button:active {
 	background-color: #6e0617;
 	transition: background-color 111.111ms;
-} #total-container {
+} #subtotal-container {
 	align-items: center;
 	display: flex;
 	float: right;
-} #total-price, #total-price-header, #order-button {
+} #subtotal, #subtotal-header, #order-button {
 	font-size: 200%;
-} #total-price-header {
+} #subtotal-header {
 	margin-right: 24px;
 	font-weight: bold;
 } #order-button {

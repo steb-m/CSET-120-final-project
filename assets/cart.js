@@ -1,11 +1,11 @@
-const checkoutCart = document.getElementById("checkout-cart"), totalPriceElem = document.getElementById("total-price"), 
+const checkoutCart = document.getElementById("checkout-cart"), subtotalElem = document.getElementById("subtotal"), 
 orderButton = document.getElementById("order-button"), updateTotal = () => {
 	const cartDetails = document.getElementsByClassName("details-container");
 	let totalPrice = 0;
 	for (const cartDetail of cartDetails) {
 		totalPrice += Number(cartDetail.getElementsByClassName("item-price")[0].textContent.substring(1)) * cartDetail.getElementsByClassName("quantity-select")[0].value;
 	}
-	totalPriceElem.textContent = `$${totalPrice.toFixed(2)}`;
+	subtotalElem.textContent = `$${totalPrice.toFixed(2)}`;
 }, removeFromCart = (item) => {
 	cart.splice(cart.indexOf(item.getElementsByClassName("item-title")[0].textContent), 1);
 	if (cart.length === 0) orderButton.style.display = "none";
