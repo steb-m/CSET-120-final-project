@@ -15,7 +15,7 @@ fetch("assets/menu.json").then(response => response.json()).then(data => {
 		menuTag.appendChild(menuItemElem);
 	}
 });
-const menuCards = document.querySelectorAll('.menu-item'), showCategory = (category) => {
+const menuCards = document.getElementsByClassName("menu-item"), showCategory = (category) => {
 	if (category === "all") for (const menuCard of menuCards) {
 		menuCard.style.display = "";
 	} else for (const menuCard of menuCards) {

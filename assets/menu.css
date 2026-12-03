@@ -40,7 +40,7 @@
 	display: grid;
 	gap: 1%;
 	grid-template-columns: repeat(3, 1fr);
-	margin: 0 auto 60px auto;
+	margin: 0 auto 128px auto;
 	max-width: 1400px;
 	width: 90%;
 } button.menu-item {

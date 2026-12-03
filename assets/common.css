@@ -60,7 +60,8 @@
 	font-family: "Dosis", system-ui;
 	font-weight: 600;
 	padding: 12px 28px;
-	transition: transform 0.3s ease, background-color 0.3s ease;
+	text-decoration: none;
+	transition: transform 300ms ease, background-color 300ms ease;
 	width: fit-content;
 } a.btn:hover {
 	animation: none;
@@ -92,13 +93,13 @@
 	bottom: 0;
 	left: 0;
 	background-color: goldenrod;
-	transition: width 0.3s ease;
+	transition: width 300ms ease;
 } #nav-links a:hover {
 	color: goldenrod;
 } #nav-links a:hover:after {
 	width: 100%;
 } footer {
-	color: #D00000;
+	color: #d00000;
 	text-align: center;
 	padding: 25px 0 50px 0;
 	position: fixed;
