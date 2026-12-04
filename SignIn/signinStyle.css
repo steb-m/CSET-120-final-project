@@ -16,13 +16,14 @@ body {
 body.manager {
     background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgb(25, 0, 0)), url(https://thebiggestcitiesinchina.com/wp-content/uploads/2025/01/Chinese-Megacities-25-1024x681.jpg);
 }
-
+ 
 .logo-image {
     display: flex;
     justify-self: center;
     margin: 50px;
     width: 50vh;
-    border: solid 5px #161616;
+    box-shadow: rgba(0, 0, 0, 0.6) 0px 10px 30px;
+    border-radius: 25px;
 }
 
 .signIn-heading {
