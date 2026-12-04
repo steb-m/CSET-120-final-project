@@ -63,7 +63,7 @@ function register() {
 
         message.innerHTML = "Successfully created new user."
     }
-
+ 
 }
 
 function signIn() {
