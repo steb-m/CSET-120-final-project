@@ -1,0 +1,81 @@
+{
+	"items": [
+		{
+			"title": "Beef & Broccoli",
+			"price": 8.99,
+			"description": "Tender beef and crisp broccoli tossed in a savory garlic-soy sauce.",
+			"image": "beefAndBroccoli.webp",
+			"category": "beef"
+		},
+		{
+			"title": "Beef Chow Fun",
+			"price": 7.99,
+			"description": "Smoky rice noodles stir-fried with tender beef and fresh scallions.",
+			"image": "beefChowFun.webp",
+			"category": "beef"
+		},
+		{
+			"title": "Beef Lo Mein",
+			"price": 9.99,
+			"description": "This is a bowl of beef lo mein.",
+			"image": "beefLoMein.jpg",
+			"category": "beef"
+		},
+		{
+			"title": "Char Siu Pork",
+			"price": 5.99,
+			"description": "Barbecue-glazed pork roasted until tender, juicy, and caramelized.",
+			"image": "charSiuPork.webp",
+			"category": "pork"
+		},
+		{
+			"title": "Chicken Lo Mein",
+			"price": 6.99,
+			"description": "Stir-fried egg noodles with tender chicken, crisp vegetables, and a savory garlic-soy glaze.",
+			"image": "chickenLoMein.jpg",
+			"category": "chicken"
+		},
+		{
+			"title": "Vegetable Fried Rice",
+			"price": 4.69,
+			"description": "Fluffy rice tossed with garden vegetables, egg, and a touch of sesame.",
+			"image": "friedRice.webp",
+			"category": "rice"
+		},
+		{
+			"title": "Kung Pao Chicken",
+			"price": 7.49,
+			"description": "Wok-seared chicken, peanuts, and peppers in a lively sweet-and-spicy sauce.",
+			"image": "kungPaoChicken.webp",
+			"category": "chicken"
+		},
+		{
+			"title": "Orange Chicken",
+			"price": 7.69,
+			"description": "Crispy chicken glazed with a bright, sweet orange sauce.",
+			"image": "orangeChicken.webp",
+			"category": "chicken"
+		},
+		{
+			"title": "Pork Dumplings",
+			"price": 5.79,
+			"description": "Juicy pork dumplings with ginger and scallions, served with tangy dipping sauce.",
+			"image": "porkDumpling.webp",
+			"category": "pork"
+		},
+		{
+			"title": "Shrimp Lo Mein",
+			"price": 8.49,
+			"description": "Soft noodles and plump shrimp tossed with crisp vegetables in savory sauce.",
+			"image": "shrimpLoMein.webp",
+			"category": "seafood"
+		},
+		{
+			"title": "Hot & Sour Soup",
+			"price": 4.69,
+			"description": "A warming, tangy broth with tofu, mushrooms, and a gentle peppery kick.",
+			"image": "sourSoup.webp",
+			"category": "soup"
+		}
+	]
+}

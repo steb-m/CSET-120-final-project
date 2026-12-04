@@ -1,222 +1,3 @@
-* {
-	box-sizing: border-box;
-	margin: 0;
-	padding: 0;
-}
-
-body {
-	background-color: #370617;
-	color: #faa307;
-	font-family: "Dosis", system-ui, sans-serif;
-	min-height: 100vh;
-}
-
-.header {
-    background: linear-gradient(to bottom, #03071E, transparent);
-    color: #f0f0f0;
-    font-weight: 200;
-    padding: 20px 0;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    animation: fadeSlideDown 0.8s ease-out forwards;
-} 
-@keyframes fadeSlideDown {
-	from {
-		opacity: 0;
-		transform: translateY(-15px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0px);
-	}
-}
-
-@keyframes fadeSlideUp {
-	from {
-		opacity: 0;
-		transform: translateY(0px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(-15px);
-	}
-}
-
-.nav-links {
-    list-style: none;
-    display: flex;
-    justify-content: space-around;
-}
-
-.nav-links li {
-    margin: 0 10px;
-}
-
-.nav-links a {
-    color: #fff;
-    text-decoration: none;
-    position: relative;
-    padding-bottom: 5px;
-    font-family: "Dosis", system-ui;
-    font-size: 1.2rem;
-    transition: color 0.3s ease;
-}
-
-.nav-links a:hover {
-	color: goldenrod;
-}
-
-.nav-links a::after {
-	content: '';
-	position: absolute;
-	width: 0;
-	height: 2px;
-	bottom: 0;
-	left: 0;
-	background-color: goldenrod;
-	transition: width 0.3s ease;
-}
-
-.nav-links a:hover::after {
-	width: 100%;
-}
-
-h1 {
-	text-align: center;
-	font-family: "Bitter", serif;
-	font-size: 3rem;
-	letter-spacing: 2px;
-	margin: 30px 0;
-	text-transform: uppercase;
-	text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.5);
-}
-
-table {
-	width: 90%;
-	max-width: 1400px;
-	margin: 0 auto 60px auto;
-	border-collapse: separate;
-	border-spacing: 24px;
-	table-layout: fixed;
-	animation: fadeSlideUp 0.5s ease-out forwards;
-}
-
-td {
-	background-color: rgba(3, 7, 30, 0.35);
-	border: 1px solid rgba(250, 163, 7, 0.25);
-	border-radius: 12px;
-	height: 260px;
-	padding: 0;
-	vertical-align: middle;
-	text-align: center;
-	overflow: hidden;
-	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-	transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-td:hover {
-	transform: translateY(-5px);
-	border-color: goldenrod;
-	box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
-}
-
-td > div {
-	width: 100%;
-	height: 100%;
-}
-
-.menu-item {
-	cursor: pointer;
-	background-image: linear-gradient(to top, rgba(3, 7, 30, 0.9) 15%, rgba(3, 7, 30, 0.3) 60%), var(--item-image, none);
-	background-size: cover;
-	background-position: center;
-	border: none;
-	display: flex;
-	align-items: flex-end;
-	justify-content: flex-start;
-	height: 100%;
-	width: 100%;
-	padding: 0;
-	position: relative;
-	overflow: hidden;
-}
-
-
-#item1 {
-	--item-image: url("../Images/chickenLoMein.jpg");
-}
-#item2 {
-	--item-image: url("../Images/beekAndBorky.png");
-}
-#item3 {
-	--item-image: url("../Images/porkDumpling.webp");
-}
-#item4 {
-	--item-image: url("../Images/kungPaoChicken.webp");
-}
-#item5 {
-	--item-image: url("../Images/beefChowFun.webp");
-}
-#item6 {
-	--item-image: url("../Images/charSiuPork.webp");
-}
-#item7 {
-	--item-image: url("../Images/orangeChicken.webp");
-}
-#item8 {
-	--item-image: url("../Images/friedRice.webp");
-}
-#item9 {
-	--item-image: url("../Images/shrimpLoMein.webp");
-}
-#item10 {
-	--item-image: url("../Images/sourSoup.webp")
-}
-
-.menu-item:hover {
-	transform: scale(1.05);
-}
-
-.menu-item div {
-	background-color: rgba(3, 7, 30, 0.65);
-	backdrop-filter: blur(4px);
-	width: 100%;
-	padding: 16px 20px;
-	text-align: left;
-	border-top: 1px solid rgba(250, 163, 7, 0.3);
-	transition: background-color 0.3s ease, padding 0.3s ease;
-}
-
-.menu-item.active div {
-	background-color: rgba(3, 7, 30, 0.92);
-	border-top-color: goldenrod;
-}
-
-.menu-item h2 {
-	color: #fff;
-	font-family: "Bitter", serif;
-	font-size: 1.4rem;
-	font-weight: 600;
-	letter-spacing: 0.5px;
-	margin: 0;
-}
-
-.hidden-desc {
-	display: none;
-	color: #f0f0f0;
-	font-family: "Dosis", system-ui, sans-serif;
-	font-size: 1rem;
-	font-weight: 300;
-	line-height: 1.4;
-	margin-top: 8px;
-}
-
-.menu-item.active .hidden-desc {
-	display: block;
-	animation: fadeInDescription 0.25s ease-out forwards;
-}
-
 @keyframes fadeInDescription {
 	from {
 		opacity: 0;
@@ -226,6 +7,119 @@ td > div {
 		opacity: 1;
 		transform: translateY(0);
 	}
+} #sort-fields {
+	color: #fff;
+	font-size: 150%;
+	justify-self: center;
+	margin: 5px 0 20px 0;
+	width: auto;
+} #sort-fields span {
+	background-color: #0000007f;
+	border-left: 2px solid #d00000;
+	border-right: 2px solid #d00000;
+	padding: 5px 10px;
+} #sort-fields select {
+	background-color: #03071e;
+	border-color: goldenrod;
+	border-radius: 5px;
+	color: #f0f0f0;
+	font-family: inherit;
+	font-size: 80%;
+	margin-left: 5px;
+} menu {
+	animation: fadeSlideUp 0.5s ease-out forwards;
+	border-collapse: separate;
+	border-spacing: 24px;
+	display: grid;
+	gap: 1%;
+	grid-template-columns: repeat(3, 1fr);
+	margin: 0 auto 128px auto;
+	max-width: 1400px;
+	width: 90%;
+} button.menu-item {
+	background-position: top center;
+	background-size: cover;
+	border: 1px solid #faa307;
+	border-radius: 12px;
+	box-shadow: 0 8px 20px #00000059;
+	cursor: pointer;
+	height: 260px;
+	overflow: hidden;
+	padding: 0;
+	position: relative;
+	text-align: center;
+	transition: border-color 333.333ms ease, box-shadow 333.333ms ease, scale 333.333ms ease;
+} button.menu-item:hover {
+	border-color: goldenrod;
+	box-shadow: 0 12px 28px #00000080;
+	scale: 1.05;
+} button.menu-item:active {
+	scale: 0.95;
+	transition: scale 111.111ms ease;
+} div.item-info {
+	background-color: #03071ea6;
+	backdrop-filter: blur(4px);
+	border-top: 1px solid #faa3074c;
+	bottom: 0;
+	padding: 16px 20px;
+	position: absolute;
+	transition: background-color 333.333ms ease, border-top-color 333.333ms ease;
+	width: 100%;
+} button.menu-item:hover div.item-info {
+	background-color: #03071eeb;
+	border-top-color: goldenrod;
+} h2.item-title {
+	color: #fff;
+	font-family: "Bitter", serif;
+	font-size: 1.4rem;
+	font-weight: 600;
+	letter-spacing: 0.5px;
+	margin: 0;
+} p.item-desc {
+	display: none;
+	color: #f0f0f0;
+	font-family: "Dosis", system-ui, sans-serif;
+	font-size: 1rem;
+	font-weight: 300;
+	line-height: 1.4;
+	margin-top: 8px;
+} button.menu-item:hover p.item-desc {
+	animation: fadeInDescription 250ms ease-out forwards;
+	display: block;
+} div#details-container {
+	animation: fadeIn 333.333ms;
+	background-color: #03071ea6;
+	backdrop-filter: blur(4px);
+	height: 100%;
+	left: 0;
+	position: fixed;
+	top: 0;
+	width: 100%;
+	z-index: 1;
+} div#details-box {
+	animation: fadeSlideUp 333.333ms;
+	background-color: #7f1f1f;
+	border: 1px solid goldenrod;
+	border-radius: 15px;
+	box-shadow: 0 8px 20px #00000059;
+	height: 66.667%;
+	left: 16.667%;
+	margin-top: 64px;
+	min-height: 256px;
+	position: fixed;
+	width: 66.667%;
+	z-index: 100;
+} h1#details-title, h2#details-price, p#details-desc {
+	color: #000;
+} h1#details-title {
+	font-size: 300%;
+	font-weight: bold;
+} h2#details-price {
+	font-size: 200%;
+} p#details-desc {
+	font-size: 150%;
+} button.cart-button {
+	justify-self: center;
 }
 
 /* HIDDEN ITEM CUSTOMIZATION TOGGLED BY JAVASCRIPT 
