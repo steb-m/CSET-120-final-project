@@ -119,7 +119,7 @@
 } p#details-desc {
 	font-size: 150%;
 } button.cart-button {
-
+	justify-self: center;
 }
 
 /* HIDDEN ITEM CUSTOMIZATION TOGGLED BY JAVASCRIPT 
