@@ -40,7 +40,8 @@ const menuCards = document.getElementsByClassName("menu-item"), showCategory = (
 	detailsBox = document.createElement("div"),
 	detailsTitle = document.createElement("h1"),
 	detailsPrice = document.createElement("h2"),
-	detailsDesc = document.createElement("p");
+	detailsDesc = document.createElement("p"),
+	cartButton = document.createElement("button");
 	detailsContainer.id = "details-container";
 	detailsContainer.setAttribute("onclick", `document.getElementById("details-container").remove();`);
 	detailsBox.id = "details-box";
@@ -50,8 +51,16 @@ const menuCards = document.getElementsByClassName("menu-item"), showCategory = (
 	detailsPrice.textContent = `Price: $${button.getElementsByClassName("item-price")[0].textContent}`;
 	detailsDesc.id = "details-desc",
 	detailsDesc.textContent = button.getElementsByClassName("item-desc")[0].textContent;
+	cartButton.className = "cart-button btn";
+	if (cart.includes(detailsTitle.textContent)) {
+		cartButton.textContent = "Remove from Cart";
+		cartButton.setAttribute("onclick", "removeFromCart(this);");
+	} else {
+		cartButton.textContent = "Add to Cart";
+		cartButton.setAttribute("onclick", "addToCart(this);");
+	}
 	detailsBox.appendChild(detailsTitle), detailsBox.appendChild(detailsPrice),
-	detailsBox.appendChild(detailsDesc);
+	detailsBox.appendChild(detailsDesc), detailsBox.appendChild(cartButton);
 	detailsContainer.appendChild(detailsBox);
 	document.body.appendChild(detailsContainer);
 }
