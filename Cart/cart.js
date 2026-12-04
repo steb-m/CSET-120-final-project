@@ -13,7 +13,7 @@ orderButton = document.getElementById("order-button"), updateTotal = () => {
 	item.remove();
 	updateTotal();
 };
-if (cart.length > 0) fetch("assets/menu.json").then(response => response.json()).then(data => {
+if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json()).then(data => {
 	for (const cartItemTitle of cart) {
 		const cartItem = data.items.find(item => item.title === cartItemTitle), cartItemElem = document.createElement("li"),
 		itemContainer = document.createElement("span"), detailsContainer = document.createElement("span"), itemImgElem = document.createElement("img"),
@@ -22,7 +22,7 @@ if (cart.length > 0) fetch("assets/menu.json").then(response => response.json())
 		cartItemElem.className = "cart-item";
 		itemContainer.className = "item-container";
 		detailsContainer.className = "details-container";
-		itemImgElem.src = `assets/img/${cartItem.image}`;
+		itemImgElem.src = `../assets/img/${cartItem.image}`;
 		itemTitleElem.className = "item-title", itemTitleElem.textContent = cartItemTitle;
 		itemPriceElem.className = "item-price";
 		itemPriceElem.textContent = `$${cartItem.price.toFixed(2)}`;

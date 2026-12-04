@@ -1,5 +1,5 @@
 const menuTag = document.getElementsByTagName("menu")[0];
-fetch("assets/menu.json").then(response => response.json()).then(data => {
+fetch("../assets/menu.json").then(response => response.json()).then(data => {
 	for (let i = 0; i < data.items.length; i++) {
 		const menuItemElem = document.createElement("button"),
 		itemInfoElem = document.createElement("div"),
@@ -7,7 +7,7 @@ fetch("assets/menu.json").then(response => response.json()).then(data => {
 		itemDescElem = document.createElement("p"),
 		itemPriceElem = document.createElement("p");
 		menuItemElem.className = `menu-item ${data.items[i].category}`,
-		menuItemElem.style.backgroundImage = `url("assets/img/${data.items[i].image}")`;
+		menuItemElem.style.backgroundImage = `url("../assets/img/${data.items[i].image}")`;
 		menuItemElem.setAttribute("onclick", "showItemDetails(this);");
 		itemInfoElem.className = "item-info";
 		itemTitleElem.className = "item-title", itemTitleElem.textContent = data.items[i].title;
