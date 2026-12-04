@@ -48,11 +48,14 @@
 	padding: 0;
 	position: relative;
 	text-align: center;
-	transition: border-color 333.333ms ease, box-shadow 333.333ms ease, transform 333.333ms ease;
+	transition: border-color 333.333ms ease, box-shadow 333.333ms ease, scale 333.333ms ease;
 } button.menu-item:hover {
 	border-color: goldenrod;
 	box-shadow: 0 12px 28px #00000080;
-	transform: scale(1.05);
+	scale: 1.05;
+} button.menu-item:active {
+	scale: 0.95;
+	transition: scale 111.111ms ease;
 } div.item-info {
 	background-color: #03071ea6;
 	backdrop-filter: blur(4px);
@@ -83,6 +86,37 @@
 } button.menu-item:hover p.item-desc {
 	animation: fadeInDescription 250ms ease-out forwards;
 	display: block;
+} div#details-container {
+	animation: fadeIn 333.333ms;
+	background-color: #03071ea6;
+	backdrop-filter: blur(4px);
+	height: 100%;
+	left: 0;
+	position: fixed;
+	top: 0;
+	width: 100%;
+	z-index: 1;
+} div#details-box {
+	animation: fadeSlideUp 333.333ms;
+	background-color: #7f1f1f;
+	border: 1px solid goldenrod;
+	border-radius: 16px;
+	box-shadow: 0 8px 20px #00000059;
+	height: 66.667%;
+	left: 16.667%;
+	margin-top: 70px;
+	position: fixed;
+	width: 66.667%;
+	z-index: 100;
+} h1#details-title, h2#details-price, p#details-desc {
+	color: #000;
+} h1#details-title {
+	font-size: 300%;
+	font-weight: bold;
+} h2#details-price {
+	font-size: 200%;
+} p#details-desc {
+	font-size: 150%;
 }
 
 /* HIDDEN ITEM CUSTOMIZATION TOGGLED BY JAVASCRIPT 

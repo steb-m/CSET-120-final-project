@@ -4,21 +4,25 @@ fetch("assets/menu.json").then(response => response.json()).then(data => {
 		const menuItemElem = document.createElement("button"),
 		itemInfoElem = document.createElement("div"),
 		itemTitleElem = document.createElement("h2"),
-		itemDescElem = document.createElement("p");
-		menuItemElem.className = `menu-item ${data.items[i].category}`;
+		itemDescElem = document.createElement("p"),
+		itemPriceElem = document.createElement("p");
+		menuItemElem.className = `menu-item ${data.items[i].category}`,
 		menuItemElem.style.backgroundImage = `url("assets/img/${data.items[i].image}")`;
+		menuItemElem.setAttribute("onclick", "showItemDetails(this);");
 		itemInfoElem.className = "item-info";
 		itemTitleElem.className = "item-title", itemTitleElem.textContent = data.items[i].title;
-		itemDescElem.className = "item-desc", itemDescElem.textContent = `${data.items[i].description}`;
-		itemInfoElem.appendChild(itemTitleElem), itemInfoElem.appendChild(itemDescElem);
+		itemDescElem.className = "item-desc", itemDescElem.textContent = data.items[i].description;
+		itemPriceElem.className = "item-price", itemPriceElem.style.display = "none",
+		itemPriceElem.textContent = data.items[i].price;
+		itemInfoElem.appendChild(itemTitleElem), itemInfoElem.appendChild(itemDescElem),
+		itemInfoElem.appendChild(itemPriceElem);
 		menuItemElem.appendChild(itemInfoElem);
 		menuTag.appendChild(menuItemElem);
 	}
 });
 const menuCards = document.getElementsByClassName("menu-item"), showCategory = (category) => {
-	if (category === "all") for (const menuCard of menuCards) {
-		menuCard.style.display = "";
-	} else for (const menuCard of menuCards) {
+	if (category === "all") for (const menuCard of menuCards) menuCard.style.display = "";
+	else for (const menuCard of menuCards) {
 		menuCard.className.includes(category) ? menuCard.style.display = "" : menuCard.style.display = "none";
 	}
 }, addToCart = (button) => {
@@ -31,4 +35,23 @@ const menuCards = document.getElementsByClassName("menu-item"), showCategory = (
 	updateCart();
 	button.setAttribute("onclick", "addToCart(this);");
 	button.textContent = "Add to Cart";
+}, showItemDetails = (button) => {
+	const detailsContainer = document.createElement("div"),
+	detailsBox = document.createElement("div"),
+	detailsTitle = document.createElement("h1"),
+	detailsPrice = document.createElement("h2"),
+	detailsDesc = document.createElement("p");
+	detailsContainer.id = "details-container";
+	detailsContainer.setAttribute("onclick", `document.getElementById("details-container").remove();`);
+	detailsBox.id = "details-box";
+	detailsTitle.id = "details-title";
+	detailsTitle.textContent = button.getElementsByClassName("item-title")[0].textContent;
+	detailsPrice.id = "details-price",
+	detailsPrice.textContent = `Price: $${button.getElementsByClassName("item-price")[0].textContent}`;
+	detailsDesc.id = "details-desc",
+	detailsDesc.textContent = button.getElementsByClassName("item-desc")[0].textContent;
+	detailsBox.appendChild(detailsTitle), detailsBox.appendChild(detailsPrice),
+	detailsBox.appendChild(detailsDesc);
+	detailsContainer.appendChild(detailsBox);
+	document.body.appendChild(detailsContainer);
 }

@@ -1,5 +1,5 @@
-const cartElem = document.getElementById("cart");
-const updateCart = () => {
+const cartElem = document.getElementById("cart"),
+updateCart = () => {
 	if (cart.length === 0) {
 		localStorage.removeItem("cart");
 		cartElem.textContent = `Checkout`;
