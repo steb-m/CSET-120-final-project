@@ -9,9 +9,7 @@ cardObserver = new IntersectionObserver((entries, observer) => {
 		if (entry.isIntersecting) {
 			const index = Array.from(cards).indexOf(entry.target);
 
-			setTimeout(() => {
-				entry.target.classList.add("visible");
-			}, index * 200);
+			setTimeout(() => {entry.target.classList.add("visible");}, index * 200);
 
 			observer.unobserve(entry.target);
 		}

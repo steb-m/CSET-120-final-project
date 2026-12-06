@@ -1,41 +1,21 @@
-.hero {
-	min-height: 450px;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	margin-top: 20px;
-	gap: 30px;
-} .hero-content {
-	display: flex;
-	flex-direction: column;
-	gap: 10px;
-	opacity: 0;
-	animation: fadeSlideUp 1s ease-out 0.3s forwards;
-} .logo {
-	text-align: center;
-	margin: 20px;
-	opacity: 0;
-	animation: fadeSlideUp 1s ease-out forwards;
-} .logo img {
-	height: 400px;
-	width: auto;
-	border-radius: 50px;
-	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-	animation: floatLogo 4s ease-in-out infinite;
-} .content {
+.content {
 	display: flex;
 	justify-content: center;
 	align-items: center;
 	min-height: 80vh;
 	padding-bottom: 100px;
-} .flexbox-container {
+} 
+
+.flexbox-container {
 	display: flex;
 	flex-direction: row;
 	flex-wrap: wrap;
 	justify-content: center;
 	gap: 25px;
 	margin-top: 20px;
-} .flexbox-item {
+} 
+
+.flexbox-item {
 	display: flex;
 	flex-direction: column;
 	background-color: #03071E;
@@ -48,32 +28,78 @@
 	opacity: 0;
 	transform: translateY(40px);
 	transition: opacity 0.7s ease-out, transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
-} .flexbox-item.visible {
+} 
+
+.flexbox-item.visible {
 	opacity: 1;
 	transform: translateY(0);
-} .flexbox-item.visible:hover {
+} 
+
+.flexbox-item.visible:hover {
 	transform: translateY(-12px);
 	box-shadow: 0 15px 30px rgba(208, 0, 0, 0.25);
 	border-color: goldenrod;
-} .images {
-	margin-top: 20px;
+} 
+
+.hero {
+	min-height: 450px;
 	display: flex;
-	flex-wrap: wrap;
+	align-items: center;
 	justify-content: center;
+	margin-top: 20px;
+	gap: 30px;
+} 
+
+.hero-content {
+	display: flex;
+	flex-direction: column;
 	gap: 10px;
-} .image {
+	opacity: 0;
+	animation: fadeSlideUp 1s ease-out 0.3s forwards;
+} 
+
+.image {
 	height: 90px;
 	width: 115px;	
 	border-radius: 10px;
 	transition: transform 0.3s ease;
-} .image:hover {
-	transform: scale(1.12) rotate(2deg);
-} .image.image-logo, .image.image-contact {
+} 
+
+.image.image-logo, .image.image-contact {
 	display: block;
 	margin: 0 auto;
 	height: 200px;
 	width: 200px;
 	transition: transform 0.5s ease;
-} .flexbox-item:hover .image.image-logo, .flexbox-item:hover .image.image-contact {
+} 
+
+.image:hover {
+	transform: scale(1.12) rotate(2deg);
+}
+
+.images {
+	margin-top: 20px;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 10px;
+} 
+
+.logo {
+	text-align: center;
+	margin: 20px;
+	opacity: 0;
+	animation: fadeSlideUp 1s ease-out forwards;
+} 
+
+.logo img {
+	height: 400px;
+	width: auto;
+	border-radius: 50px;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+	animation: floatLogo 4s ease-in-out infinite;
+} 
+
+.flexbox-item:hover .image.image-logo, .flexbox-item:hover .image.image-contact {
 	transform: scale(1.06);
 }
