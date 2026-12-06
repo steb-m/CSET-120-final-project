@@ -2,8 +2,8 @@
 	<link href="../assets/common.css" rel="stylesheet">
 	<link href="menu.css" rel="stylesheet">
 	<link href="https://fonts.googleapis.com" rel="preconnect">
-  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
-  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,100..900;1,100..900&family=Chewy&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Dosis:wght@200..800&family=Imperial+Script&display=swap" rel="stylesheet">
+  	<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  	<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,100..900;1,100..900&family=Chewy&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Dosis:wght@200..800&family=Imperial+Script&display=swap" rel="stylesheet">
 	<title>The Golden Fork: Menu</title>
 </head><body>
 	<header>
@@ -33,7 +33,11 @@
 	</div>
 	
 	<menu></menu>
-
+	<aside id="cart-panel">
+		<h2>Cart (<span id="cart-count">0</span>)</h2>
+		<div id="cart-items"></div>
+		<p>Total: <strong id="cart-total">$0.00</strong></p>
+	</aside>
 	<footer>
     <p>&copy; 2042 The Golden Fork. All rights reserved.</p>
   </footer>

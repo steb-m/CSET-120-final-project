@@ -7,18 +7,24 @@
 		opacity: 1;
 		transform: translateY(0);
 	}
-} #sort-fields {
+}
+
+#sort-fields {
 	color: #fff;
 	font-size: 150%;
-	justify-self: center;
-	margin: 5px 0 20px 0;
-	width: auto;
-} #sort-fields span {
+	margin: 5px auto 20px auto;
+	text-align: center;
+	width: fit-content;
+}
+
+#sort-fields span {
 	background-color: #0000007f;
 	border-left: 2px solid #d00000;
 	border-right: 2px solid #d00000;
 	padding: 5px 10px;
-} #sort-fields select {
+}
+
+#sort-fields select {
 	background-color: #03071e;
 	border-color: goldenrod;
 	border-radius: 5px;
@@ -26,17 +32,21 @@
 	font-family: inherit;
 	font-size: 80%;
 	margin-left: 5px;
-} menu {
+	padding: 2px 6px;
+}
+
+menu {
 	animation: fadeSlideUp 0.5s ease-out forwards;
-	border-collapse: separate;
-	border-spacing: 24px;
 	display: grid;
-	gap: 1%;
+	gap: 24px;
 	grid-template-columns: repeat(3, 1fr);
 	margin: 0 auto 128px auto;
 	max-width: 1400px;
+	padding: 0;
 	width: 90%;
-} button.menu-item {
+}
+
+button.menu-item {
 	background-position: top center;
 	background-size: cover;
 	border: 1px solid #faa307;
@@ -49,33 +59,46 @@
 	position: relative;
 	text-align: center;
 	transition: border-color 333.333ms ease, box-shadow 333.333ms ease, scale 333.333ms ease;
-} button.menu-item:hover {
+}
+
+button.menu-item:hover {
 	border-color: goldenrod;
 	box-shadow: 0 12px 28px #00000080;
 	scale: 1.05;
-} button.menu-item:active {
+}
+
+button.menu-item:active {
 	scale: 0.95;
 	transition: scale 111.111ms ease;
-} div.item-info {
+}
+
+div.item-info {
 	background-color: #03071ea6;
 	backdrop-filter: blur(4px);
 	border-top: 1px solid #faa3074c;
 	bottom: 0;
+	left: 0;
 	padding: 16px 20px;
 	position: absolute;
 	transition: background-color 333.333ms ease, border-top-color 333.333ms ease;
 	width: 100%;
-} button.menu-item:hover div.item-info {
+}
+
+button.menu-item:hover div.item-info {
 	background-color: #03071eeb;
 	border-top-color: goldenrod;
-} h2.item-title {
+}
+
+h2.item-title {
 	color: #fff;
 	font-family: "Bitter", serif;
 	font-size: 1.4rem;
 	font-weight: 600;
 	letter-spacing: 0.5px;
 	margin: 0;
-} p.item-desc {
+}
+
+p.item-desc {
 	display: none;
 	color: #f0f0f0;
 	font-family: "Dosis", system-ui, sans-serif;
@@ -83,99 +106,246 @@
 	font-weight: 300;
 	line-height: 1.4;
 	margin-top: 8px;
-} button.menu-item:hover p.item-desc {
+}
+
+button.menu-item:hover p.item-desc {
 	animation: fadeInDescription 250ms ease-out forwards;
 	display: block;
-} div#details-container {
+}
+
+div#details-container {
+	align-items: center;
 	animation: fadeIn 333.333ms;
-	background-color: #03071ea6;
 	backdrop-filter: blur(4px);
-	height: 100%;
-	left: 0;
+	background-color: #03071ea6;
+	display: flex;
+	inset: 0;
+	justify-content: center;
+	overflow-y: auto;
+	padding: 16px;
 	position: fixed;
-	top: 0;
-	width: 100%;
-	z-index: 1;
-} div#details-box {
+	z-index: 100;
+}
+
+div#details-box {
 	animation: fadeSlideUp 333.333ms;
 	background-color: #7f1f1f;
 	border: 1px solid goldenrod;
 	border-radius: 15px;
-	box-shadow: 0 8px 20px #00000059;
-	height: 66.667%;
-	left: 16.667%;
-	margin-top: 64px;
+	box-shadow: 0 12px 28px #00000080;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	max-height: calc(100vh - 32px);
+	max-width: 640px;
 	min-height: 256px;
-	position: fixed;
-	width: 66.667%;
-	z-index: 100;
-} h1#details-title, h2#details-price, p#details-desc {
-	color: #000;
-} h1#details-title {
-	font-size: 300%;
+	overflow-y: auto;
+	padding: 24px;
+	width: 100%;
+	z-index: 101;
+}
+
+h1#details-title, h2#details-price, p#details-desc {
+	color: #fff8e7;
+	margin: 0;
+}
+
+h1#details-title {
+	font-family: "Bitter", serif;
+	font-size: clamp(1.75rem, 3vw, 2.5rem);
 	font-weight: bold;
-} h2#details-price {
-	font-size: 200%;
-} p#details-desc {
-	font-size: 150%;
-} button.cart-button {
-	justify-self: center;
 }
 
-/* HIDDEN ITEM CUSTOMIZATION TOGGLED BY JAVASCRIPT 
+h2#details-price {
+	color: #ffd166;
+	font-size: clamp(1.25rem, 2vw, 1.65rem);
+}
 
-.hidden-cust {
-    background-color: beige;
-    height: fit-content;
-    width:256px;
-    border-radius: 15px;
-    position:absolute;
-    top: 25%;
-    left: 30%;
+p#details-desc {
+	color: #f0f0f0;
+	font-family: "Dosis", system-ui, sans-serif;
+	font-size: clamp(1rem, 1.5vw, 1.25rem);
+	line-height: 1.5;
 }
-h3, p {
-    font-family: "Dosis";
-}
-h3 {
-    text-align: center;
-    margin: 10px;
-    padding: 10px;
-}
-p {
-    margin-top: 15px;
-    text-align: center;
-    color:#03071E;
-    font-family: "Dosis";
-    text-decoration: underline;
-}
-.buttons {
-    display: flex;
-    flex-direction: column;
-    gap:20px;
-    border: none;
-    max-width: 50%;
-    margin: 10px auto;
-    padding: 10px 20px;
-    background-color: burlywood;
 
+button.cart-button {
+	background-color: goldenrod;
+	border: none;
+	border-radius: 8px;
+	color: #03071e;
+	cursor: pointer;
+	display: block;
+	font-family: "Dosis", system-ui, sans-serif;
+	font-size: 1.05rem;
+	font-weight: 700;
+	margin: 12px auto 0 auto;
+	padding: 10px 24px;
+	transition: opacity 150ms ease, transform 150ms ease;
 }
+
+button.cart-button:hover {
+	opacity: 0.92;
+}
+
+button.cart-button:active {
+	transform: scale(0.97);
+}
+
+.hidden-cust h3, .hidden-cust p {
+	color: #03071e;
+	font-family: "Dosis", system-ui, sans-serif;
+	margin: 8px 0;
+	text-align: center;
+}
+
+.hidden-cust .image {
+	border-radius: 8px;
+	display: block;
+	margin: 0 auto;
+	max-height: 160px;
+	max-width: 100%;
+	object-fit: cover;
+}
+
 .checkboxes {
-    display:flex;
-    flex-direction: column;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 12px 0;
 }
 
-INNER HTML:
+.buttons {
+	background-color: burlywood;
+	border: none;
+	border-radius: 8px;
+	color: #03071e;
+	cursor: pointer;
+	display: flex;
+	flex-direction: column;
+	font-weight: 600;
+	gap: 10px;
+	margin: 12px auto 0 auto;
+	max-width: 200px;
+	padding: 10px 18px;
+}
 
-<div class="hidden-cust">
-	<h3>Customize ${itemName}</h3>
-	<div >
-		<p><img class="image" src="${imagePath}"></p>
-	</div>
-	<h3><input type="checkbox" name="${condName}" id="${condName}"> ${condName}</h3>
-	
-	<div>
-		<button class="buttons" type="button">Add To Cart</button>
-	</div>
-</div>
+@media (max-width: 900px) {
+	menu {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
 
-*/
+@media (max-width: 600px) {
+	menu {
+		grid-template-columns: 1fr;
+		width: 94%;
+	}
+
+	button.menu-item {
+		height: 220px;
+	}
+}
+
+#cart-items {
+	display: flex;
+	flex-direction: column;
+	gap: 0.65rem;
+	margin: 0.75rem 0;
+}
+
+.cart-empty {
+	margin: 0.5rem 0;
+	opacity: 0.75;
+	font-style: italic;
+}
+
+.cart-item-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: 0.55rem 0.75rem;
+	border-radius: 8px;
+	background: rgba(255, 255, 255, 0.06);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cart-item-label {
+	flex: 1;
+	font-size: 0.95rem;
+	line-height: 1.3;
+}
+
+.cart-qty-controls {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+}
+
+.cart-qty-btn {
+	width: 1.85rem;
+	height: 1.85rem;
+	padding: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1rem;
+	font-weight: 700;
+	line-height: 1;
+	border-radius: 6px;
+	cursor: pointer;
+	transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.cart-qty-btn:hover {
+	transform: translateY(-1px);
+}
+
+.cart-qty-btn:active {
+	transform: translateY(0);
+}
+
+.cart-item-qty {
+	min-width: 1.4rem;
+	text-align: center;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.cart-actions {
+	display: flex;
+	justify-content: flex-end;
+	margin-top: 0.35rem;
+}
+
+.clear-cart-btn {
+	padding: 0.45rem 0.9rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+	border-radius: 6px;
+	background-color: #b91c1c;
+	color: #fff;
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	cursor: pointer;
+	transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.clear-cart-btn:hover {
+	background-color: #991b1b;
+	transform: translateY(-1px);
+}
+
+.clear-cart-btn:active {
+	transform: translateY(0);
+}
+
+@media (max-width: 480px) {
+	.cart-item-row {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.cart-qty-controls {
+		justify-content: flex-end;
+	}
+}
