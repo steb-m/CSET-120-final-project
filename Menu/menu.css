@@ -33,7 +33,7 @@
 	display: grid;
 	gap: 1%;
 	grid-template-columns: repeat(3, 1fr);
-	margin: 0 auto 128px auto;
+	margin: 0 auto 120px auto;
 	max-width: 1400px;
 	width: 90%;
 } button.menu-item {
@@ -119,6 +119,10 @@
 } p#details-desc {
 	font-size: 150%;
 } button.cart-button {
+	border: none;
+	border-radius: 8px;
+	display: block;
+	margin-top: 8px;
 	justify-self: center;
 }
 

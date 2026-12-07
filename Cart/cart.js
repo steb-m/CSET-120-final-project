@@ -12,7 +12,11 @@ orderButton = document.getElementById("order-button"), updateTotal = () => {
 	updateCart();
 	item.remove();
 	updateTotal();
-};
+}, updateQuantity = (input) => {
+	if (input.value > input.max) input.value = input.max;
+	else if (input.value < input.min) input.value = input.min;
+	updateTotal();
+}
 if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json()).then(data => {
 	for (const cartItemTitle of cart) {
 		const cartItem = data.items.find(item => item.title === cartItemTitle), cartItemElem = document.createElement("li"),
@@ -26,8 +30,8 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 		itemTitleElem.className = "item-title", itemTitleElem.textContent = cartItemTitle;
 		itemPriceElem.className = "item-price";
 		itemPriceElem.textContent = `$${cartItem.price.toFixed(2)}`;
-		quantitySelect.className = "quantity-select", quantitySelect.min = 1, quantitySelect.type = "number", quantitySelect.value = 1;
-		quantitySelect.setAttribute("onchange", "updateTotal();");
+		quantitySelect.className = "quantity-select", quantitySelect.max = 99, quantitySelect.min = 1, quantitySelect.type = "number", quantitySelect.value = 1;
+		quantitySelect.setAttribute("onchange", "updateQuantity(this);");
 		removeButton.className = "remove-button", removeButton.textContent = "Remove",
 		removeButton.setAttribute("onclick", "removeFromCart(this.parentNode.parentNode);");
 		itemContainer.appendChild(itemImgElem), itemContainer.appendChild(itemTitleElem);

@@ -26,12 +26,12 @@ const menuCards = document.getElementsByClassName("menu-item"), showCategory = (
 		menuCard.className.includes(category) ? menuCard.style.display = "" : menuCard.style.display = "none";
 	}
 }, addToCart = (button) => {
-	cart.push(button.parentNode.getElementsByClassName("item-title")[0].textContent);
+	cart.push(document.getElementById("details-title").textContent);
 	updateCart();
 	button.setAttribute("onclick", "removeFromCart(this);");
 	button.textContent = "Remove from Cart";
 }, removeFromCart = (button) => {
-	cart.splice(cart.indexOf(button.parentNode.getElementsByClassName("item-title")[0].textContent), 1);
+	cart.splice(cart.indexOf(document.getElementById("details-title").textContent), 1);
 	updateCart();
 	button.setAttribute("onclick", "addToCart(this);");
 	button.textContent = "Add to Cart";
@@ -43,7 +43,7 @@ const menuCards = document.getElementsByClassName("menu-item"), showCategory = (
 	detailsDesc = document.createElement("p"),
 	cartButton = document.createElement("button");
 	detailsContainer.id = "details-container";
-	detailsContainer.setAttribute("onclick", `document.getElementById("details-container").remove();`);
+	detailsContainer.setAttribute("onclick", `if (event.target === this) this.remove();`);
 	detailsBox.id = "details-box";
 	detailsTitle.id = "details-title";
 	detailsTitle.textContent = button.getElementsByClassName("item-title")[0].textContent;

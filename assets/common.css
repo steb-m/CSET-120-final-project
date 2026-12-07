@@ -68,12 +68,16 @@
 	font-weight: 600;
 	padding: 12px 28px;
 	text-decoration: none;
-	transition: transform 300ms ease, background-color 300ms ease;
+	transition: scale 300ms ease, background-color 300ms ease;
 	width: fit-content;
 } .btn:hover {
 	animation: none;
 	background-color: #ffca4b;
-	transform: scale(1.08);
+	cursor: pointer;
+	scale: 1.08;
+} .btn:active {
+	scale: 0.92;
+	transition: scale 100ms ease;
 } #nav-links {
 	display: flex;
 	justify-content: space-around;
