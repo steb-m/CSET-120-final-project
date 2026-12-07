@@ -13,8 +13,8 @@ orderButton = document.getElementById("order-button"), updateTotal = () => {
 	item.remove();
 	updateTotal();
 }, updateQuantity = (input) => {
-	if (input.value > input.max) input.value = input.max;
-	else if (input.value < input.min) input.value = input.min;
+	if (input.value > 99) input.value = 99;
+	else if (input.value < 1) input.value = 1;
 	updateTotal();
 }
 if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json()).then(data => {
