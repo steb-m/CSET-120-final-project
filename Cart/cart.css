@@ -66,18 +66,17 @@ main {
 } #subtotal {
 	margin-top: 0;
 } #order-button {
-	border-color: #03071e;
-	border-style: solid;
+	border: none;
 	display: block;
 	margin-top: 64px;
 	justify-self: center;
 }
-/* Browser-dependent properties
-Chromium */
+/* Engine-dependent properties
+WebKit (Chromium, Safari) */
 .quantity-select::-webkit-inner-spin-button, .quantity-select::-webkit-outer-spin-button {
 	opacity: 1;
 }
-/* Firefox */
+/* Gecko (Firefox) */
 .quantity-select::-moz-focus-inner, .quantity-select::-moz-focus-outer {
 	opacity: 1;
 }
