@@ -1,19 +1,19 @@
 const menuTag = document.getElementsByTagName("menu")[0];
 fetch("../assets/menu.json").then(response => response.json()).then(data => {
-	for (let i = 0; i < data.items.length; i++) {
+	for (const item of data.items) {
 		const menuItemElem = document.createElement("button"),
 		itemInfoElem = document.createElement("div"),
 		itemTitleElem = document.createElement("h2"),
 		itemDescElem = document.createElement("p"),
 		itemPriceElem = document.createElement("p");
-		menuItemElem.className = `menu-item ${data.items[i].category}`,
-		menuItemElem.style.backgroundImage = `url("../assets/img/${data.items[i].image}")`;
+		menuItemElem.className = `menu-item ${item.category}`,
+		menuItemElem.style.backgroundImage = `url("../assets/img/${item.image}")`;
 		menuItemElem.setAttribute("onclick", "showItemDetails(this);");
 		itemInfoElem.className = "item-info";
-		itemTitleElem.className = "item-title", itemTitleElem.textContent = data.items[i].title;
-		itemDescElem.className = "item-desc", itemDescElem.textContent = data.items[i].description;
+		itemTitleElem.className = "item-title", itemTitleElem.textContent = item.title;
+		itemDescElem.className = "item-desc", itemDescElem.textContent = item.description;
 		itemPriceElem.className = "item-price", itemPriceElem.style.display = "none",
-		itemPriceElem.textContent = data.items[i].price;
+		itemPriceElem.textContent = item.price;
 		itemInfoElem.appendChild(itemTitleElem), itemInfoElem.appendChild(itemDescElem),
 		itemInfoElem.appendChild(itemPriceElem);
 		menuItemElem.appendChild(itemInfoElem);
