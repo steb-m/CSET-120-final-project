@@ -14,3 +14,4 @@ try { // Throws exception if cart data doesn't exist
 } catch {
 	var cart = [];
 }
+let UserMap = localStorage.getItem('users');

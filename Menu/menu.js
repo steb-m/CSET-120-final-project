@@ -71,6 +71,9 @@ const menuCards = document.getElementsByClassName("menu-item"), showCategory = (
 	const detailsDesc = document.createElement("p");
 	const cartButton = document.createElement("button");
 
+
+
+
 	detailsContainer.id = "details-container";
 	detailsContainer.setAttribute("onclick", `if (event.target === this) this.remove();`);
 
@@ -107,3 +110,13 @@ const menuCards = document.getElementsByClassName("menu-item"), showCategory = (
 	detailsContainer.appendChild(detailsBox);
 	document.body.appendChild(detailsContainer);
 };
+
+// if user is a manager
+const email = localStorage.getItem('email');
+const user = email ? users.get(email) : null;
+
+if (user?.getAdminStatus()) {
+	const h = document.createElement('h1');
+	h.textContent = 'ijafhjklfakjlfankjlfnlfda';
+	document.body?.appendChild(h);
+}

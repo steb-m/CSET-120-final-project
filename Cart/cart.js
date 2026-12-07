@@ -2,24 +2,23 @@ const checkoutCart = document.getElementById("checkout-cart");
 const subtotalElem = document.getElementById("subtotal");
 const orderButton = document.getElementById("order-button");
 
-let cart = [];
 try {
 	const savedCart = JSON.parse(localStorage.getItem("cart"));
 	if (Array.isArray(savedCart)) {
-		cart = savedCart
-			.map((entry) =>
-				typeof entry === "string"
-					? { title: entry, quantity: 1 }
-					: entry && typeof entry.title === "string"
-						? {
-								title: entry.title,
-								quantity:
-									typeof entry.quantity === "number" && entry.quantity > 0
-										? Math.floor(entry.quantity)
-										: 1
-							}
-						: null
-			)
+		cart = savedCart.map((entry) => {
+				if (typeof entry === "string") {
+					return { title: entry, quantity: 1 };
+				}
+
+				if (entry && typeof entry.title === "string") {
+					return {
+						title: entry.title,
+						quantity: typeof entry.quantity === "number" && entry.quantity > 0 ? Math.floor(entry.quantity): 1
+					};
+				}
+
+				return null;
+			})
 			.filter(Boolean);
 	}
 } catch {
@@ -58,7 +57,7 @@ function updateTotal() {
 }
 
 function removeFromCart(itemElem) {
-	const title = itemElem.getElementsByClassName("item-title")[0]?.textContent;
+	const title = itemElem.getElementsByClassName("item-title")[0].textContent;
 	const index = cart.findIndex((entry) => entry.title === title);
 	if (index !== -1) {
 		cart.splice(index, 1);
