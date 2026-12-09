@@ -17,8 +17,12 @@ const noItems = document.getElementById("no-items"), updateTotal = () => {
 	}
 	updateTotal();
 }, updateQuantity = (input) => {
-	if (input.value > 99) input.value = 99;
-	else if (input.value < 1) input.value = 1;
+	const inputValue = Number(input.value), inputMax = Number(input.max)
+	if (inputValue > inputMax) input.value = inputMax;
+	else {
+		const inputMin = Number(input.min);
+		if (inputValue < inputMin) input.value = inputMin;
+	}
 	updateTotal();
 }
 if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json()).then(data => {
