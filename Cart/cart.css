@@ -1,6 +1,8 @@
 main {
 	animation: fadeIn 667ms;
 	margin: 0 2% 80px;
+} #no-items {
+	font-weight: bold;
 } #checkout-cart {
 	background-color: #03071ea6;
 	backdrop-filter: blur(4px);
