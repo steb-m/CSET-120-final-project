@@ -8,6 +8,7 @@ main {
 	border-bottom: unset;
 	border-radius: 12px;
 	list-style: none;
+	min-width: 640px;
 	overflow: hidden;
 } .cart-item {
 	border-bottom: 1px solid #fff;
