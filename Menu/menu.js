@@ -29,11 +29,13 @@ const menuCards = document.getElementsByClassName("menu-item"), showCategory = (
 	cart.push(document.getElementById("details-title").textContent);
 	updateCart();
 	button.setAttribute("onclick", "removeFromCart(this);");
+	button.style.animation = "none";
 	button.textContent = "Remove from Cart";
 }, removeFromCart = (button) => {
 	cart.splice(cart.indexOf(document.getElementById("details-title").textContent), 1);
 	updateCart();
 	button.setAttribute("onclick", "addToCart(this);");
+	button.style.animation = "pulseGlow 2.5s infinite";
 	button.textContent = "Add to Cart";
 }, showItemDetails = (button) => {
 	const detailsContainer = document.createElement("div"),
@@ -53,9 +55,11 @@ const menuCards = document.getElementsByClassName("menu-item"), showCategory = (
 	detailsDesc.textContent = button.getElementsByClassName("item-desc")[0].textContent;
 	cartButton.className = "cart-button btn";
 	if (cart.includes(detailsTitle.textContent)) {
+		cartButton.style.animation = "none";
 		cartButton.textContent = "Remove from Cart";
 		cartButton.setAttribute("onclick", "removeFromCart(this);");
 	} else {
+		cartButton.style.animation = "pulseGlow 2.5s infinite";
 		cartButton.textContent = "Add to Cart";
 		cartButton.setAttribute("onclick", "addToCart(this);");
 	}

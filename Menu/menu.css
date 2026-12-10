@@ -88,41 +88,58 @@
 	animation: fadeInDescription 250ms ease-out forwards;
 	display: block;
 } div#details-container {
+	align-items: center;
 	animation: fadeIn 333.333ms;
-	background-color: #03071ea6;
 	backdrop-filter: blur(4px);
-	height: 100%;
-	left: 0;
+	background-color: #03071ea6;
+	display: flex;
+	inset: 0;
+	justify-content: center;
 	position: fixed;
-	top: 0;
-	width: 100%;
-	z-index: 1;
+	z-index: 100;
 } div#details-box {
 	animation: fadeSlideUp 333.333ms;
 	background-color: #7f1f1f;
 	border: 1px solid goldenrod;
 	border-radius: 15px;
-	box-shadow: 0 8px 20px #00000059;
-	height: 66.667%;
-	left: 16.667%;
-	margin-top: 64px;
+	box-shadow: 0 12px 28px #00000080;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	max-width: 640px;
 	min-height: 256px;
-	position: fixed;
-	width: 66.667%;
+	padding: 24px;
+	width: 100%;
 	z-index: 100;
 } h1#details-title, h2#details-price, p#details-desc {
-	color: #000;
+	color: #fff8e7;
+	margin: 0;
 } h1#details-title {
-	font-size: 300%;
+	font-family: "Bitter", serif;
+	font-size: 2.5rem;
 	font-weight: bold;
 } h2#details-price {
-	font-size: 200%;
+	color: #ffd166;
+	font-size: 1.65rem;
 } p#details-desc {
-	font-size: 150%;
+	color: #f0f0f0;
+	font-size: 1.25rem;
+	line-height: 1.5;
 } button.cart-button {
+	background-color: goldenrod;
 	border: none;
 	border-radius: 8px;
+	color: #03071e;
+	cursor: pointer;
 	display: block;
-	margin-top: 8px;
-	justify-self: center;
+	font-family: inherit;
+	font-size: 1.05rem;
+	font-weight: 700;
+	margin: 12px auto 0 auto;
+	padding: 10px 24px;
+	transition: scale 150ms ease;
+} button.cart-button:hover {
+	scale: 1.05;
+} button.cart-button:active {
+	scale: 0.95;
 }
