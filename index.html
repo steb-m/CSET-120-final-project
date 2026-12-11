@@ -16,9 +16,23 @@
 					<li><p>Home</p></li>
 					<li><a href="Menu/menu.html">Menu</a></li>
 					<li><a href="Cart/cart.html" id="cart">Checkout</a></li>
-					<li><a href="SignIn/customerSignin.html">Sign-Up</a></li>
+					<li id="auth-menu">
+						<a href="SignIn/customerSignin.html" id="sign-in">Sign-Up</a>
+						<ul id="logout-menu" hidden>
+							<li><button type="button" id="log-out" hidden>Log out</button></li>
+						</ul>
+					</li>
 				</ul>
 			</nav>
+			<div class="user-banner" id="user-banner" hidden>
+				<div>
+					<img src="assets/img/logoOnly.png" alt="logo" class="banner-logo">
+				</div>
+				<div>
+					<h2 id="banner-name">name: </h2>
+					<h3 id="banner-email">email: </h3>
+				</div>
+			</div>
 		</header>
 
 		<section class="hero">
@@ -69,5 +83,6 @@
 
 		<script src="assets/common.js"></script>
 		<script src="Index/script.js"></script>
+		<script src="SignIn/signinScript.js"></script>
 	</body>
 </html>
