@@ -1,0 +1,76 @@
+main {
+	animation: fadeIn 667ms;
+	margin: 4px 2%;
+} #checkout-cart {
+	border: 1px solid #fff;
+	border-bottom: unset;
+	border-radius: 12px;
+	list-style: none;
+	overflow: hidden;
+} .cart-item {
+	border-bottom: 1px solid #fff;
+	height: 64px;
+	overflow: hidden;
+} .item-container, .details-container {
+	align-items: center;
+	display: inline-flex;
+	height: inherit;
+} .item-container img {
+	aspect-ratio: 1.5;
+	border-right: 1px solid #fff;
+	height: inherit;
+} .item-title, .item-price, .quantity-select {
+	margin: 0 8px;
+} .details-container {
+	float: right;
+	height: inherit;
+} .item-price, .quantity-select, .remove-button {
+	font-size: 150%;
+} .quantity-select {
+	height: 50%;
+	padding: 2px;
+	width: 64px;
+} .remove-button {
+	background-color: #8b0000;
+	border: unset;
+	color: #f0f0f0;
+	font-family: inherit;
+	height: 100%;
+	margin-left: 16px;
+	padding: 8px;
+} .remove-button:hover {
+	background-color: #dc0617;
+	cursor: pointer;
+	transition: background-color 333.333ms;
+} .remove-button:active {
+	background-color: #6e0617;
+	transition: background-color 111.111ms;
+} #subtotal-container {
+	align-items: center;
+	display: flex;
+	float: right;
+} #subtotal, #subtotal-header, #order-button {
+	font-size: 200%;
+} #subtotal-header {
+	margin-right: 24px;
+	font-weight: bold;
+} #order-button {
+	background-color: #ffca4b;
+	border-color: #03071e;
+	border-radius: 50px;
+	border-style: solid;
+	color: #03071e;
+	display: block;
+	font-family: inherit;
+	justify-self: center;
+	margin-top: 48px;
+	padding: 12px 28px;
+	transition: scale 333.333ms;
+} #order-button:hover {
+	cursor: pointer;
+	scale: 105%;
+	transition: scale 333.333ms;
+} #order-button:active {
+	scale: 95%;
+	transition: scale 111.111ms;
+}

@@ -11,29 +11,29 @@ class UserProfile {
     }
 
     getEmail() {
-        return this.email
+        return this.email;
     }
 
     getName() {
-        return this.firstName, this.lastName
+        return this.firstName + " " + this.lastName;
     }
 
     getPassword() {
-        return this.password
+        return this.password;
     }
 
     isAdmin() {
-        return this.admin
+        return this.admin;
     }
 
     printInfo() {
         console.log(`User: ${this.firstName} ${this.lastName}\nEmail: ${this.email}\nPassword: ${this.password}\nIs an admin: ${this.admin}`)
     }
+
 }
 
 const userProfiles = localStorage.getItem("userProfiles")
 let users = new Map()
-
 if (userProfiles) {
     let array = JSON.parse(userProfiles)
     if (Array.isArray(array)) {
@@ -48,8 +48,8 @@ if (userProfiles) {
     }
 }
 
+
 function resetUserProfiles() {
-    // erm dont use doesnt work right i think
     users = new Map()
     users.set("gavinmartin@thegoldenfork.com", new UserProfile("gavinmartin@thegoldenfork.com", "Gavin", "Martin", "Password", true))
     users.set("jackmaher@thegoldenfork.com", new UserProfile("jackmaher@thegoldenfork.com", "Jack", "Maher", "Password", true))
