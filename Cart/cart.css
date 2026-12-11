@@ -75,9 +75,9 @@ main {
 	justify-self: center;
 } /* Engine-dependent properties
 WebKit (Chromium, Safari) */
-.qty-select::-webkit-inner-spin-button, .qty-select::-webkit-outer-spin-button {
+input.qty-select::-webkit-inner-spin-button, input.qty-select::-webkit-outer-spin-button {
 	opacity: 1;
 } /* Gecko (Firefox) */
-.qty-select::-moz-focus-inner, .qty-select::-moz-focus-outer {
+input.qty-select::-moz-focus-inner, input.qty-select::-moz-focus-outer {
 	opacity: 1;
 }
