@@ -1,91 +1,81 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
 body {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 1)), url(https://thebiggestcitiesinchina.com/wp-content/uploads/2025/01/Chinese-Megacities-25-1024x681.jpg);
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    background-color: #370617;
+	background-image: linear-gradient(#00000033, #000), url(https://thebiggestcitiesinchina.com/wp-content/uploads/2025/01/Chinese-Megacities-25-1024x681.jpg);
+	background-position: center;
 }
 
 body.manager {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgb(25, 0, 0)), url(https://thebiggestcitiesinchina.com/wp-content/uploads/2025/01/Chinese-Megacities-25-1024x681.jpg);
+	background-image: linear-gradient(#0000007f, #190000), url(https://thebiggestcitiesinchina.com/wp-content/uploads/2025/01/Chinese-Megacities-25-1024x681.jpg);
 }
- 
-.logo-image {
-    display: flex;
-    justify-self: center;
-    margin: 50px;
-    width: 50vh;
-    box-shadow: rgba(0, 0, 0, 0.6) 0px 10px 30px;
-    border-radius: 25px;
+
+img.logo-image {
+	border-radius: 25px;
+	box-shadow: #00000099 0 10px 30px;
+	display: flex;
+	justify-self: center;
+	margin: 50px;
+	width: 50vh;
 }
 
 .signIn-heading {
-    margin-top: 20px;
-    display: flex;
-    justify-self: center;
-    padding: 10px;
-    font-size: 20px;
-    font-family: "Georgia";
-    border: solid 1px rgb(204, 170, 103);
-    border-radius: 10px;
-    color: rgb(255, 255, 255);
-    background-color: rgba(23, 26, 33, 0.5);
+	background-color: #171a217f;
+	border: solid 1px #ccaa67;
+	border-radius: 10px;
+	color: #fff;
+	display: flex;
+	font-family: "Georgia";
+	font-size: 20px;
+	justify-self: center;
+	margin-top: 20px;
+	padding: 10px;
 }
 
 .signIn-items {
-    display: flex;
-    justify-self: center;
-    flex-direction: column;
-    justify-content: center;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	justify-self: center;
 }
 
 .input-format {
-    margin-top: 25px;
+	margin-top: 25px;
 }
 
 .signIn-message {
-    margin-top: 5px;
-    margin-bottom: 5px;
-    /* visibility: hidden; */
-    display: flex;
-    justify-content: center;
-    color: white;
+	color: #fff;
+	display: flex;
+	justify-content: center;
+	margin-top: 5px;
+	margin-bottom: 5px;
+	/* visibility: hidden; */
 }
 
 .signIn-input {
-    width: 400px;
-    height: 50px;
-    border-radius: 20px;
-    border: none;
-    padding: 20px;
-    font-size: 18px;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.0), rgba(0, 0, 0, .3));
+	background-image: linear-gradient(#0000, #0000004c);
+	border: none;
+	border-radius: 20px;
+	font-size: 18px;
+	height: 50px;
+	padding: 20px;
+	width: 400px;
 }
 
 .signIn-buttons {
-    display: flex;
-    justify-content: space-evenly;
+	display: flex;
+	justify-content: space-evenly;
 }
 
 .signIn-button {
-    width: 40%;
-    height: 50px;
-    border: none;
-    border-radius: 10px;
-    font-size: 20px;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.0), rgba(0, 0, 0, .4));
-    color: white;
-    background-color: #9D0208;
-    cursor: pointer;
+	background-color: #9D0208;
+	background-image: linear-gradient(#0000, #00000066);
+	border: none;
+	border-radius: 10px;
+	color: #fff;
+	cursor: pointer;
+	font-size: 20px;
+	height: 50px;
+	width: 40%;
 }
 
 .signIn-button:active {
-    background-color: #6A040F;
+	background-color: #6A040F;
 }

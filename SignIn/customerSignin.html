@@ -1,30 +1,43 @@
 <html><head>
 	<title>The Golden Fork</title>
-	<link rel="stylesheet" href="signinStyle.css">
+	<link href="../assets/common.css" rel="stylesheet">
+	<link href="signinStyle.css" rel="stylesheet">
 </head><body>
-	<img src="../Images/TheGoldenFork.jpg" alt="The Golden Fork Logo" class="logo-image">
-	<h2 class="signIn-heading">Sign in or create an account</h2>
-	<section class="signIn-items">
-		<div class="input-format" hidden>
-			<input type="text" placeholder="First Name" name="first-name-input" class="signIn-input" id="customer-firstName-input">
-		</div>
-		<div class="input-format" hidden>
-			<input type="text" placeholder="Last Name" name="last-name-input" class="signIn-input" id="customer-lastName-input">
-		</div>
-		<div class="input-format">
-			<input type="text" placeholder="Email" name="email-input" class="signIn-input" id="customer-email-input">
-		</div>
-		<div class="input-format">
-			<input type="password" placeholder="Password" name="password-input" class="signIn-input" id="customer-password-input">
-		</div>
-		<p class="signIn-message" id="customer-signIn-message"></p>
-		<div class="signIn-buttons">
-			<button class="signIn-button" id="customer-signIn-button">Sign In</button>
-			<button class="signIn-button" id="customer-register-button">Register</button>
-		</div>
-	</section>
-	<script src="../Scripts/userData.js"></script>
-	<script src="signInScript.js"></script>
-</body> 
+	<header>
+		<nav>
+			<ul id="nav-links">
+				<li><a href="../index.html">Home</p></li>
+				<li><a href="../Menu/menu.html">Menu</a></li>
+				<li><a href="../Cart/cart.html" id="cart">Checkout</a></li>
+				<li><p>Sign In</p></li>
+			</ul>
+		</nav>
+	</header>
 
-</html>
+	<img src="../assets/img/TheGoldenFork.jpg" alt="The Golden Fork Logo" class="logo-image">
+	<div id="signIn-container">
+		<h2 class="signIn-heading">Sign in or create an account</h2>
+		<section class="signIn-items">
+			<div class="input-format" hidden>
+				<input type="text" placeholder="First Name" name="first-name-input" class="signIn-input" id="customer-firstName-input">
+			</div>
+			<div class="input-format" hidden>
+				<input type="text" placeholder="Last Name" name="last-name-input" class="signIn-input" id="customer-lastName-input">
+			</div>
+			<div class="input-format">
+				<input type="text" placeholder="Email" name="email-input" class="signIn-input" id="customer-email-input">
+			</div>
+			<div class="input-format">
+				<input type="password" placeholder="Password" name="password-input" class="signIn-input" id="customer-password-input">
+			</div>
+			<p class="signIn-message" id="customer-signIn-message"></p>
+			<div class="signIn-buttons">
+				<button class="signIn-button" id="customer-signIn-button">Sign In</button>
+				<button class="signIn-button" id="customer-register-button">Register</button>
+			</div>
+		</section>
+	</div>
+</body></html>
+<script src="../assets/common.js"></script>
+<script src="../Scripts/userData.js"></script>
+<script src="signinScript.js"></script>

@@ -32,14 +32,19 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 	subtotalContainer = document.createElement("div"),
 	subtotalLabel = document.createElement("label"),
 	subtotalElem = document.createElement("p"),
+	requestLabel = document.createElement("label"),
+	requestBox = document.createElement("input"),
 	orderButton = document.createElement("button");
 	checkoutCart.id = "checkout-cart";
 	subtotalContainer.id = "subtotal-container";
-	subtotalLabel.id = "subtotal-header", subtotalLabel.textContent = "Subtotal";
+	subtotalLabel.for = "subtotal", subtotalLabel.id = "subtotal-header", subtotalLabel.textContent = "Subtotal";
 	subtotalElem.id = "subtotal";
+	requestLabel.for = "special", requestLabel.id = "special-label", requestLabel.textContent = "Special requests:";
+	requestBox.id = "special", requestBox.placeholder = "Special requests", requestBox.type = "text";
 	orderButton.className = "btn", orderButton.id = "order-button", orderButton.textContent = "Order";
 	subtotalContainer.appendChild(subtotalLabel), subtotalContainer.appendChild(subtotalElem);
-	mainPage.appendChild(checkoutCart), mainPage.appendChild(subtotalContainer), mainPage.appendChild(orderButton);
+	mainPage.appendChild(checkoutCart), mainPage.appendChild(subtotalContainer), mainPage.appendChild(requestLabel),
+	mainPage.appendChild(requestBox), mainPage.appendChild(orderButton);
 	for (const cartItemTitle of cart) {
 		const cartItem = data.items.find(item => item.title === cartItemTitle), cartItemElem = document.createElement("li"),
 		itemContainer = document.createElement("span"), detailsContainer = document.createElement("span"), itemImgElem = document.createElement("img"),
