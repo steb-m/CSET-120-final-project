@@ -33,7 +33,6 @@ function onSubmit() {
         passwordElement.focus();
     }
 
-    return;
 }
 const signInButton = document.querySelector("#customer-signIn-button") || document.querySelector("#manager-signIn-button")
 const registerButton = document.querySelector("#customer-register-button")
@@ -103,18 +102,21 @@ function register() {
 }
 
 function signIn() {
-    if (!users.has(emailInput.value) || passwordInput.value != users.get(emailInput.value).getPassword() || users.get(emailInput.value).isAdmin() != isAdminPage) {
+    const email = emailInput.value.trim().toLowerCase();
+    const profile = users.get(email);
+
+    if (!profile || passwordInput.value !== profile.getPassword() || profile.isAdmin() !== isAdminPage) {
         message.innerHTML = "Username or password is incorrect."
     } else {
-        currentUser = users.get(emailInput.value)
-        localStorage.setItem("currentUser", JSON.stringify(users.get(emailInput.value)))
+        const currentUser = profile;
+        localStorage.setItem("currentUser", JSON.stringify(currentUser))
+        sessionStorage.setItem("loginBannerUser", profile.getName())
         message.innerHTML = "Login successful!"
         window.location.href = "../index.html"
     }
-    console.log(users.get(emailInput.value).isAdmin())
 }
 console.log(users)
-signInButton.addEventListener("click", () => {
+signInButton?.addEventListener("click", () => {
     console.log("hi")
     if (registering) {
         registering = false
@@ -124,7 +126,7 @@ signInButton.addEventListener("click", () => {
     signIn()
 })
 
-registerButton.addEventListener("click", () => {
+registerButton?.addEventListener("click", () => {
     if (registering) {
         register()
     } else {
@@ -133,3 +135,51 @@ registerButton.addEventListener("click", () => {
         lastNameInput.parentElement.hidden = false
     }
 })
+
+function showUserBanner(profile) {
+	if (!profile || typeof document === 'undefined' || !document.body) return;
+	document.getElementById('user-login-banner')?.remove();
+
+	const banner = document.createElement('div');
+	banner.id = 'user-login-banner';
+	banner.setAttribute('role', 'status');
+	banner.textContent = `Welcome, ${profile.getName()}!`;
+	Object.assign(banner.style, {
+		position: 'fixed',
+		top: '1rem',
+		right: '1rem',
+		zIndex: '9999',
+		padding: '1rem 1.5rem',
+		borderRadius: '6px',
+		backgroundColor: '#245c3a',
+		color: '#fff',
+		boxShadow: '0 2px 8px rgba(0, 0, 0, 0.25)',
+	});
+	document.body.appendChild(banner);
+	window.setTimeout(() => banner.remove(), 5000);
+}
+
+function showBannerAfterRedirect() {
+	const name = sessionStorage.getItem('loginBannerUser');
+	if (!name) return;
+	sessionStorage.removeItem('loginBannerUser');
+	showUserBanner({ getName: () => name });
+}
+
+function handleSignInSubmit(event) {
+	const page = window.location.pathname.toLowerCase();
+	const isManagerPage = page.endsWith('managersignin.html');
+	if (!isManagerPage && !page.endsWith('customersignin.html')) return;
+
+	const form = event.target;
+	const emailInput = form.querySelector('input[type="email"], input[name*="email" i], input[id*="email" i]');
+	const passwordInput = form.querySelector('input[type="password"]');
+	if (!emailInput || !passwordInput) return;
+
+	const profile = users.get(emailInput.value.trim().toLowerCase());
+    if (!profile || profile.getPassword() !== passwordInput.value || profile.isAdmin() !== isManagerPage) return;
+
+	sessionStorage.setItem('loginBannerUser', profile.getName());
+}
+
+showBannerAfterRedirect();

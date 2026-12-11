@@ -80,13 +80,3 @@ function resetUserProfiles() {
 	saveUsers();
 }
 
-function showAdminBanner() {
-	const email = localStorage.getItem('email')?.trim().toLowerCase();
-	const user = email ? users.get(email) : null;
-
-	if (user?.getAdminStatus()) {
-		const heading = document.createElement('h1');
-		heading.textContent = 'ijafhjklfakjlfankjlfnlfda';
-		document.body?.appendChild(heading);
-	}
-}
