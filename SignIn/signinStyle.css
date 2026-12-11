@@ -1,6 +1,7 @@
 body {
 	background-image: linear-gradient(#00000033, #000), url(https://thebiggestcitiesinchina.com/wp-content/uploads/2025/01/Chinese-Megacities-25-1024x681.jpg);
 	background-position: center;
+	background-size: cover;
 }
 
 body.manager {
