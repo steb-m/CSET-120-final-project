@@ -1,105 +1,109 @@
-function onSubmit() {
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    const emailElement = document.getElementById('email-input');
-    const passwordElement = document.getElementById('password-input');
-    
-    let userEmail = EmailElement.value.trim().toLowerCase();
-    let emailPattern = /^ [^\s@]+ @ [^\s@]+ \. [^\s@]+ $/;
+const signInButton =
+    document.querySelector("#customer-signIn-button") ||
+    document.querySelector("#manager-signIn-button");
+const registerButton = document.querySelector("#customer-register-button");
+const firstNameInput = document.querySelector("#customer-firstName-input");
+const lastNameInput = document.querySelector("#customer-lastName-input");
+const emailInput =
+    document.querySelector("#customer-email-input") ||
+    document.querySelector("#manager-email-input");
+const passwordInput =
+    document.querySelector("#customer-password-input") ||
+    document.querySelector("#manager-password-input");
+const message =
+    document.querySelector("#customer-signIn-message") ||
+    document.querySelector("#manager-signIn-message");
 
-    // /^ represents the start of a string
-    // [^\s@]+ represents any n number of letters
-    // @, \. represent characters that separate a sequence of characters.
-    // $ represents the end of the string
+const isAdminPage =
+    Boolean(document.querySelector(".manager")) ||
+    window.location.pathname.toLowerCase().includes("managersignin");
 
-    if (emailPattern.test(userEmail)) {
-        alert("good.");
+let registering = false;
+
+function setRegisterFieldsVisible(visible) {
+    if (firstNameInput && firstNameInput.parentElement) {
+        firstNameInput.parentElement.hidden = !visible;
+    }
+    if (lastNameInput && lastNameInput.parentElement) {
+        lastNameInput.parentElement.hidden = !visible;
+    }
+}
+
+function register() {
+    if (!emailInput || !passwordInput || !message) return;
+
+    const email = emailInput.value.trim().toLowerCase();
+    const firstName = firstNameInput ? firstNameInput.value.trim() : "";
+    const lastName = lastNameInput ? lastNameInput.value.trim() : "";
+    const password = passwordInput.value;
+
+    if (!email) {
+        message.textContent = "Enter an email address.";
+    } else if (!EMAIL_PATTERN.test(email)) {
+        message.textContent = "Enter a valid email address.";
+    } else if (users.has(email)) {
+        message.textContent = "User already exists.";
+    } else if (password.length < 8) {
+        message.textContent = "Password must be at least 8 characters long.";
     } else {
-        alert("invalid email, please re-enter.");
-        userEmail.value = ""
-        emailElement.value = ""
-        emailElement.focus();
+        const newUser = new UserProfile(email, firstName, lastName, password, false);
+        users.set(email, newUser);
+        saveUsers(users);
+
+        emailInput.value = "";
+        passwordInput.value = "";
+        if (firstNameInput) firstNameInput.value = "";
+        if (lastNameInput) lastNameInput.value = "";
+        registering = false;
+        setRegisterFieldsVisible(false);
+        message.textContent = "Successfully created new user.";
+    }
+}
+
+function signIn() {
+    if (!emailInput || !passwordInput || !message) return;
+
+    const email = emailInput.value.trim().toLowerCase();
+    const password = passwordInput.value;
+    const user = users.get(email);
+
+    if (!user || user.getPassword() !== password) {
+        message.textContent = "Username or password is incorrect.";
         return;
     }
 
-    let password = passwordElement.value;
-
-    if (password.length >= 8) {
-        alert("good.")
-    } else {
-        alert("password cannot be less than 8 characters.")
-        passwordElement.value = "";
-        passwordElement.focus();
+    if (isAdminPage && !user.isAdmin()) {
+        message.textContent = "Manager credentials required for this sign-in page.";
+        return;
     }
 
-    return;
+    saveCurrentUser(user);
+    message.textContent = "Login successful!";
+
+    updateAuthDisplay();
+
+    window.location.href = "../index.html";
 }
-const signInButton = document.querySelector("#customer-signIn-button") || document.querySelector("#manager-signIn-button")
-const registerButton = document.querySelector("#customer-register-button")
-const firstNameInput = document.querySelector("#customer-firstName-input")
-const lastNameInput = document.querySelector("#customer-lastName-input")
-const emailInput = document.querySelector("#customer-email-input") || document.querySelector("#manager-email-input")
-const passwordInput = document.querySelector("#customer-password-input") || document.querySelector("#manager-password-input")
-const message = document.querySelector("#customer-signIn-message") || document.querySelector("#manager-signIn-message")
 
-let isAdminPage = false
-if (document.querySelector(".manager")) {
-    isAdminPage = true
-}
-console.log(`Admin page is ${isAdminPage}`)
-
-let registering = false
-
-function register() {
-    if (users.has(emailInput.value)) {
-        message.innerHTML = "User already exists."
-    } else if (emailInput.value.length == 0) {
-        message.innerHTML = "Enter a username."
-    } else if (passwordInput.value.length < 8) {
-        message.innerHTML = "Password must be at least 8 characters long."
-    } else {
-        users.set(emailInput.value, new UserProfile(emailInput.value, firstNameInput.value, lastNameInput.value, passwordInput.value, false))
-        console.log(Array.from(users.entries()))
-        localStorage.setItem("userProfiles", JSON.stringify(Array.from(users.entries())))
-
-        message.innerHTML = "Successfully created new user."
-    }
- 
-}
-var signedIn = false;
-var signedInAsAdmin = false
-function signIn() {
-    if (!users.has(emailInput.value) || passwordInput.value != users.get(emailInput.value).getPassword()) {
-        message.innerHTML = "Username or password is incorrect."
-    } else {
-        currentUser = users.get(emailInput.value)
-        if (window.location.href == "managerSignIn.html") {
-            signedInAsAdmin = true;
+if (signInButton) {
+    signInButton.addEventListener("click", () => {
+        if (registering) {
+            registering = false;
+            setRegisterFieldsVisible(false);
         }
-        localStorage.setItem("currentUser", JSON.stringify(users.get(emailInput.value)))
-        message.innerHTML = "Login successful!"
-        signedIn = true;
-        window.location.href = "../index.html"
-        updateAuthDisplay(signedIn)
-    }
-    console.log(users.get(emailInput.value).isAdmin())
+        signIn();
+    });
 }
-console.log(users)
-signInButton.addEventListener("click", () => {
-    console.log("hi")
-    if (registering) {
-        registering = false
-        firstNameInput.parentElement.hidden = true;
-        lastNameInput.parentElement.hidden = true;
-    }
-    signIn()
-})
 
-registerButton.addEventListener("click", () => {
-    if (registering) {
-        register()
-    } else {
-        registering = true
-        firstNameInput.parentElement.hidden = false
-        lastNameInput.parentElement.hidden = false
-    }
-})
+if (registerButton) {
+    registerButton.addEventListener("click", () => {
+        if (registering) {
+            register();
+        } else {
+            registering = true;
+            setRegisterFieldsVisible(true);
+        }
+    });
+}
