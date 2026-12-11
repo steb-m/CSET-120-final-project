@@ -1,9 +1,9 @@
 main {
 	animation: fadeIn 667ms;
 	margin: 0 2% 80px;
-} #no-items {
+} h2#no-items {
 	font-weight: bold;
-} #checkout-cart {
+} ul#checkout-cart {
 	background-color: #03071ea6;
 	backdrop-filter: blur(4px);
 	border: 1px solid #fff;
@@ -12,28 +12,28 @@ main {
 	list-style: none;
 	min-width: 640px;
 	overflow: hidden;
-} .cart-item {
+} li.cart-item {
 	border-bottom: 1px solid #fff;
 	height: 64px;
 	overflow: hidden;
-} .item-container, .details-container {
+} span.item-container, span.details-container {
 	align-items: center;
 	display: inline-flex;
 	height: inherit;
-} .item-container img {
+} span.item-container img {
 	aspect-ratio: 1.5;
 	border-right: 1px solid #fff;
 	height: inherit;
-} .item-title, .item-price, .quantity-select {
-	margin: 0 8px;
-} .item-title {
-	font-weight: bold;
-} .details-container {
+} span.details-container {
 	float: right;
 	height: inherit;
-} .item-price, .quantity-select, .remove-button {
+} h2.item-title, p.item-price, input.qty-select {
+	margin: 0 8px;
+} h2.item-title {
+	font-weight: bold;
+} p.item-price, input.qty-select, button.remove-button {
 	font-size: 150%;
-} .quantity-select {
+} input.qty-select {
 	background-color: #03071e;
 	border-color: goldenrod;
 	border-radius: 5px;
@@ -41,7 +41,7 @@ main {
 	font-family: inherit;
 	text-align: center;
 	width: 64px;
-} .remove-button {
+} button.remove-button {
 	background-color: #8b0000;
 	border: unset;
 	color: #f0f0f0;
@@ -49,37 +49,35 @@ main {
 	height: 100%;
 	margin-left: 16px;
 	padding: 8px;
-} .remove-button:hover {
+} button.remove-button:hover {
 	background-color: #dc0617;
 	cursor: pointer;
 	transition: background-color 333.333ms;
-} .remove-button:active {
+} button.remove-button:active {
 	background-color: #6e0617;
 	transition: background-color 111.111ms;
-} #subtotal-container {
+} div#subtotal-container {
 	align-items: center;
 	display: flex;
 	float: right;
-} #subtotal, #subtotal-header, #order-button {
+} p#subtotal, label#subtotal-header, button#order-button {
 	font-size: 200%;
 	font-weight: bold;
-} #subtotal-header {
+} label#subtotal-header {
 	color: #fff;
 	margin-right: 24px;
-} #subtotal {
+} p#subtotal {
 	margin-top: 0;
-} #order-button {
+} button#order-button {
 	border: none;
 	display: block;
 	margin-top: 64px;
 	justify-self: center;
-}
-/* Engine-dependent properties
+} /* Engine-dependent properties
 WebKit (Chromium, Safari) */
-.quantity-select::-webkit-inner-spin-button, .quantity-select::-webkit-outer-spin-button {
+.qty-select::-webkit-inner-spin-button, .qty-select::-webkit-outer-spin-button {
 	opacity: 1;
-}
-/* Gecko (Firefox) */
-.quantity-select::-moz-focus-inner, .quantity-select::-moz-focus-outer {
+} /* Gecko (Firefox) */
+.qty-select::-moz-focus-inner, .qty-select::-moz-focus-outer {
 	opacity: 1;
 }
