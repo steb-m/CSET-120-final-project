@@ -152,19 +152,19 @@ h1#details-title, h2#details-price, p#details-desc {
 
 h1#details-title {
 	font-family: "Bitter", serif;
-	font-size: clamp(1.75rem, 3vw, 2.5rem);
+	font-size: clamp(1.75rem, 6vw, 2.5rem);
 	font-weight: bold;
 }
 
 h2#details-price {
 	color: #ffd166;
-	font-size: clamp(1.25rem, 2vw, 1.65rem);
+	font-size: clamp(1.25rem, 4vw, 1.65rem);
 }
 
 p#details-desc {
 	color: #f0f0f0;
 	font-family: "Dosis", system-ui, sans-serif;
-	font-size: clamp(1rem, 1.5vw, 1.25rem);
+	font-size: clamp(1rem, 3vw, 1.25rem);
 	line-height: 1.5;
 }
 
