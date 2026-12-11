@@ -24,6 +24,12 @@ const noItems = document.getElementById("no-items"), updateTotal = () => {
 		if (inputValue < inputMin) input.value = inputMin;
 	}
 	updateTotal();
+}, openRequests = () => {
+	const requestContainer = document.createElement("div"),
+	requestBox = document.createElement("div"),
+	requestTitle = document.createElement("h2");
+
+	
 }
 if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json()).then(data => {
 	noItems.style.display = "none";
@@ -39,6 +45,7 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 	subtotalLabel.for = "subtotal", subtotalLabel.id = "subtotal-header", subtotalLabel.textContent = "Subtotal";
 	subtotalElem.id = "subtotal";
 	requestButton.className = "btn", requestButton.id = "request-button", requestButton.textContent = "Requests";
+	requestButton.setAttribute("onclick", "openRequests();");
 	orderButton.className = "btn", orderButton.id = "order-button", orderButton.textContent = "Order";
 	subtotalContainer.appendChild(subtotalLabel), subtotalContainer.appendChild(subtotalElem);
 	mainPage.appendChild(checkoutCart), mainPage.appendChild(subtotalContainer), mainPage.appendChild(requestButton),
@@ -64,7 +71,6 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 		detailsContainer.appendChild(itemPriceElem), detailsContainer.appendChild(quantitySelect), detailsContainer.appendChild(removeButton);
 		cartItemElem.appendChild(itemContainer), cartItemElem.appendChild(detailsContainer);
 		checkoutCart.appendChild(cartItemElem);
-
 	}
 	updateTotal();
 	orderButton.style.display = "";
