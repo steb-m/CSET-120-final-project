@@ -1,58 +1,82 @@
 class UserProfile {
+	constructor(email, firstName, lastName, password, isAdmin = false) {
+		this.email = email.trim().toLowerCase();
+		this.firstName = firstName.trim().toLowerCase()
+		this.lastName = lastName.trim().toLowerCase();
+		this.password = password;
+		this.isAdmin = isAdmin;
+		this.orders = new Map();
+	}
 
-    orders = new Map()
+	getEmail() {
+		return this.email;
+	}
 
-    constructor(email, firstName, lastName, password, admin) {
-        this.email = email
-        this.firstName = firstName
-        this.lastName = lastName
-        this.password = password
-        this.admin = admin
-    }
+	getName() {
+		return `${this.firstName} ${this.lastName}`.trim();
+	}
 
-    getEmail() {
-        return this.email;
-    }
+	getPassword() {
+		return this.password;
+	}
 
-    getName() {
-        return this.firstName + " " + this.lastName;
-    }
+	getAdminStatus() {
+		return this.isAdmin;
+	}
 
-    getPassword() {
-        return this.password;
-    }
-
-    isAdmin() {
-        return this.admin;
-    }
-
-    printInfo() {
-        console.log(`User: ${this.firstName} ${this.lastName}\nEmail: ${this.email}\nPassword: ${this.password}\nIs an admin: ${this.admin}`)
-    }
-
+	printInfo() {
+		console.log([`User: ${this.getName()}`, `Email: ${this.email}`, `Password: ${this.password}`, `Is an admin: ${this.isAdmin}`,].join('\n'));
+	}
 }
 
-const userProfiles = localStorage.getItem("userProfiles")
-let users = new Map()
-if (userProfiles) {
-    let array = JSON.parse(userProfiles)
-    if (Array.isArray(array)) {
-        console.log(array)
-        array.forEach(([email, userProfile]) => {
-            let profile = new UserProfile(userProfile.email, userProfile.firstName, userProfile.lastName, userProfile.password, userProfile.admin)
-            users.set(email, profile)
-        })
-        users.set("gavinmartin@thegoldenfork.com", new UserProfile("gavinmartin@thegoldenfork.com", "Gavin", "Martin", "Password", true))
-        users.set("jackmaher@thegoldenfork.com", new UserProfile("jackmaher@thegoldenfork.com", "Jack", "Maher", "Password", true))
-        users.set("austinrabert@thegoldenfork.com", new UserProfile("austinrabert@thegoldenfork.com", "Austin", "Rabert", "Password", true))
-    }
+const DEFAULT_ADMINS = [
+	['gavinmartin@thegoldenfork.com', 'Gavin', 'Martin', 'Password', true],
+	['jackmaher@thegoldenfork.com', 'Jack', 'Maher', 'Password', true],
+	['austinrabert@thegoldenfork.com', 'Austin', 'Rabert', 'Password', true],
+];
+
+function addDefaultAdmins(map) {
+	for (const [email, firstName, lastName, password, isAdmin] of DEFAULT_ADMINS) {
+		const profile = new UserProfile(email, firstName, lastName, password, isAdmin);
+		map.set(profile.getEmail(), profile);
+	}
 }
 
+function loadUsers() {
+	const map = new Map();
+	const saved = localStorage.getItem('userProfiles');
+
+	if (saved) {
+		try {
+			const entries = JSON.parse(saved);
+			if (Array.isArray(entries)) {
+				for (const item of entries) {
+					if (!Array.isArray(item) || item.length < 2) continue;
+					const [, data] = item;
+					if (!data?.email) continue;
+
+					const profile = new UserProfile(data.email, data.firstName, data.lastName, data.password, data.admin ?? data.isAdmin ?? false);
+					map.set(profile.getEmail(), profile);
+				}
+			}
+		} catch (error) {
+			console.warn('Could not load saved user profiles:', error);
+		}
+	}
+
+	addDefaultAdmins(map);
+	return map;
+}
+
+let users = loadUsers();
+
+function saveUsers() {
+	localStorage.setItem('userProfiles', JSON.stringify([...users.entries()]));
+}
 
 function resetUserProfiles() {
-    users = new Map()
-    users.set("gavinmartin@thegoldenfork.com", new UserProfile("gavinmartin@thegoldenfork.com", "Gavin", "Martin", "Password", true))
-    users.set("jackmaher@thegoldenfork.com", new UserProfile("jackmaher@thegoldenfork.com", "Jack", "Maher", "Password", true))
-    users.set("austinrabert@thegoldenfork.com", new UserProfile("austinrabert@thegoldenfork.com", "Austin", "Rabert", "Password", true))
-    localStorage.setItem("userProfiles", JSON.stringify(Array.from(users.entries())))
+	users = new Map();
+	addDefaultAdmins(users);
+	saveUsers();
 }
+

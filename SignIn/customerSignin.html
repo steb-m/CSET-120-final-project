@@ -9,7 +9,7 @@
 </head>
 
 <body>
-    <img src="../Images/TheGoldenFork.jpg" alt="The Golden Fork Logo" class="logo-image">
+    <img src="../assets/img/TheGoldenFork.jpg" alt="The Golden Fork Logo" class="logo-image">
     <h2 class="signIn-heading">Sign in or create an account</h2>
     <section class="signIn-items">
         <div class="input-format" hidden>
@@ -26,10 +26,12 @@
         </div>
         <p class="signIn-message" id="customer-signIn-message"></p>
         <div class="signIn-buttons">
-            <button class="signIn-button" id="customer-signIn-button">Sign In</button>
+            <button class="signIn-button" id="customer-signIn-button" onclick="handleSignInSubmit(this)">Sign In</button>
             <button class="signIn-button" id="customer-register-button">Register</button>
         </div>
     </section>
+    <footer>
+    </footer>
     <script src="../Scripts/userData.js"></script>
     <script src="signInScript.js"></script>
 </body> 
