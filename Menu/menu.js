@@ -1,25 +1,4 @@
 const menuTag = document.getElementsByTagName("menu")[0];
-<<<<<<< HEAD
-fetch("../assets/menu.json").then(response => response.json()).then(data => {
-	for (const item of data.items) {
-		const menuItemElem = document.createElement("button"),
-		itemInfoElem = document.createElement("div"),
-		itemTitleElem = document.createElement("h2"),
-		itemDescElem = document.createElement("p"),
-		itemPriceElem = document.createElement("p");
-		menuItemElem.className = `menu-item ${item.category}`,
-		menuItemElem.style.backgroundImage = `url("../assets/img/${item.image}")`;
-		menuItemElem.setAttribute("onclick", "showItemDetails(this);");
-		itemInfoElem.className = "item-info";
-		itemTitleElem.className = "item-title", itemTitleElem.textContent = item.title;
-		itemDescElem.className = "item-desc", itemDescElem.textContent = item.description;
-		itemPriceElem.className = "item-price", itemPriceElem.style.display = "none",
-		itemPriceElem.textContent = item.price;
-		itemInfoElem.appendChild(itemTitleElem), itemInfoElem.appendChild(itemDescElem),
-		itemInfoElem.appendChild(itemPriceElem);
-		menuItemElem.appendChild(itemInfoElem);
-		menuTag.appendChild(menuItemElem);
-=======
 
 async function loadMenu() {
 	try {
@@ -59,7 +38,6 @@ async function loadMenu() {
 		}
 	} catch (error) {
 		console.error("Unable to load menu:", error);
->>>>>>> main
 	}
 }
 
@@ -73,24 +51,16 @@ const menuCards = document.getElementsByClassName("menu-item"), showCategory = (
 		}
 	}
 }, addToCart = (button) => {
-<<<<<<< HEAD
-	cart.push(document.getElementById("details-title").textContent);
-=======
 	const title = document.getElementById("details-title").textContent;
 	cart.push(title);
->>>>>>> main
 	updateCart();
 	button.setAttribute("onclick", "removeFromCart(this);");
 	button.style.animation = "none";
 	button.textContent = "Remove from Cart";
 }, removeFromCart = (button) => {
-<<<<<<< HEAD
-	cart.splice(cart.indexOf(document.getElementById("details-title").textContent), 1);
-=======
 	const title = document.getElementById("details-title").textContent;
 	const index = cart.indexOf(title);
 	if (index !== -1) cart.splice(index, 1);
->>>>>>> main
 	updateCart();
 	button.setAttribute("onclick", "addToCart(this);");
 	button.style.animation = "pulseGlow 2.5s infinite";
@@ -108,10 +78,6 @@ const menuCards = document.getElementsByClassName("menu-item"), showCategory = (
 
 	detailsContainer.id = "details-container";
 	detailsContainer.setAttribute("onclick", `if (event.target === this) this.remove();`);
-<<<<<<< HEAD
-=======
-
->>>>>>> main
 	detailsBox.id = "details-box";
 
 	detailsTitle.id = "details-title";
@@ -146,8 +112,6 @@ const menuCards = document.getElementsByClassName("menu-item"), showCategory = (
 
 	detailsContainer.appendChild(detailsBox);
 	document.body.appendChild(detailsContainer);
-<<<<<<< HEAD
-=======
 };
 
 // if user is a manager
@@ -158,5 +122,4 @@ if (user?.getAdminStatus()) {
 	const h = document.createElement('h1');
 	h.textContent = 'ijafhjklfakjlfankjlfnlfda';
 	document.body?.appendChild(h);
->>>>>>> main
 }

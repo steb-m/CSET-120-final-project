@@ -17,17 +17,12 @@ const noItems = document.getElementById("no-items"), updateTotal = () => {
 	}
 	updateTotal();
 }, updateQuantity = (input) => {
-<<<<<<< HEAD
 	const inputValue = Number(input.value), inputMax = Number(input.max)
 	if (inputValue > inputMax) input.value = inputMax;
 	else {
 		const inputMin = Number(input.min);
 		if (inputValue < inputMin) input.value = inputMin;
 	}
-=======
-	if (input.value > 99) input.value = 99;
-	else if (input.value < 1) input.value = 1;
->>>>>>> main
 	updateTotal();
 }
 if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json()).then(data => {
@@ -60,14 +55,9 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 		detailsContainer.className = "details-container";
 		itemImgElem.src = `../assets/img/${cartItem.image}`;
 		itemTitleElem.className = "item-title", itemTitleElem.textContent = cartItemTitle;
-<<<<<<< HEAD
-		itemPriceElem.className = "item-price", itemPriceElem.textContent = `$${cartItem.price.toFixed(2)}`;
-		quantitySelect.className = "qty-select", quantitySelect.max = 99, quantitySelect.min = 1, quantitySelect.type = "number", quantitySelect.value = 1;
-=======
 		itemPriceElem.className = "item-price";
 		itemPriceElem.textContent = `$${cartItem.price.toFixed(2)}`;
 		quantitySelect.className = "quantity-select", quantitySelect.type = "number", quantitySelect.value = 1;
->>>>>>> main
 		quantitySelect.setAttribute("onchange", "updateQuantity(this);");
 		removeButton.className = "remove-button", removeButton.textContent = "Remove",
 		removeButton.setAttribute("onclick", "removeFromCart(this.parentNode.parentNode);");
@@ -78,9 +68,6 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 
 	}
 	updateTotal();
-<<<<<<< HEAD
-});
-=======
 	orderButton.style.display = "";
 });
 
@@ -316,4 +303,3 @@ if (orderButton) {
 		paymentModal.open(subtotalElem.textContent);
 	});
 }
->>>>>>> main
