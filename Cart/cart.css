@@ -1,6 +1,7 @@
 main {
 	animation: fadeIn 667ms;
 	margin: 0 2% 80px;
+	min-width: 400px;
 } h2#no-items {
 	font-weight: bold;
 } ul#checkout-cart {
@@ -68,10 +69,15 @@ main {
 	margin-right: 24px;
 } p#subtotal {
 	margin-top: 0;
+} button#request-button {
+	animation: none;
+	border: none;
+	font-size: 150%;
+	margin-top: 8px;
 } button#order-button {
 	border: none;
 	display: block;
-	margin-top: 64px;
+	margin-top: 8px;
 	justify-self: center;
 } /* Engine-dependent properties
 WebKit (Chromium, Safari) */

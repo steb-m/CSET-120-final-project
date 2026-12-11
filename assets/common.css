@@ -41,6 +41,7 @@
 	background: linear-gradient(to bottom, #03071e, transparent);
 	color: #f0f0f0;
 	font-weight: 200;
+	min-width: 400px;
 	padding: 20px 0;
 	pointer-events: none;
 	position: sticky;

@@ -2,7 +2,7 @@ const noItems = document.getElementById("no-items"), updateTotal = () => {
 	const cartDetails = document.getElementsByClassName("details-container");
 	let totalPrice = 0;
 	for (const cartDetail of cartDetails) {
-		totalPrice += Number(cartDetail.getElementsByClassName("item-price")[0].textContent.substring(1)) * cartDetail.getElementsByClassName("qty-select")[0].value;
+		totalPrice += Number(cartDetail.getElementsByClassName("item-price")[0].textContent.substring(1)) * cartDetail.getElementsByClassName("quantity-select")[0].value;
 	}
 	document.getElementById("subtotal").textContent = `$${totalPrice.toFixed(2)}`;
 }, removeFromCart = (item) => {
@@ -32,19 +32,17 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 	subtotalContainer = document.createElement("div"),
 	subtotalLabel = document.createElement("label"),
 	subtotalElem = document.createElement("p"),
-	requestLabel = document.createElement("label"),
-	requestBox = document.createElement("input"),
+	requestButton = document.createElement("button"),
 	orderButton = document.createElement("button");
 	checkoutCart.id = "checkout-cart";
 	subtotalContainer.id = "subtotal-container";
 	subtotalLabel.for = "subtotal", subtotalLabel.id = "subtotal-header", subtotalLabel.textContent = "Subtotal";
 	subtotalElem.id = "subtotal";
-	requestLabel.for = "special", requestLabel.id = "special-label", requestLabel.textContent = "Special requests:";
-	requestBox.id = "special", requestBox.placeholder = "Special requests", requestBox.type = "text";
+	requestButton.className = "btn", requestButton.id = "request-button", requestButton.textContent = "Requests";
 	orderButton.className = "btn", orderButton.id = "order-button", orderButton.textContent = "Order";
 	subtotalContainer.appendChild(subtotalLabel), subtotalContainer.appendChild(subtotalElem);
-	mainPage.appendChild(checkoutCart), mainPage.appendChild(subtotalContainer), mainPage.appendChild(requestLabel),
-	mainPage.appendChild(requestBox), mainPage.appendChild(orderButton);
+	mainPage.appendChild(checkoutCart), mainPage.appendChild(subtotalContainer), mainPage.appendChild(requestButton),
+	mainPage.appendChild(orderButton);
 	for (const cartItemTitle of cart) {
 		const cartItem = data.items.find(item => item.title === cartItemTitle), cartItemElem = document.createElement("li"),
 		itemContainer = document.createElement("span"), detailsContainer = document.createElement("span"), itemImgElem = document.createElement("img"),
@@ -57,7 +55,8 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 		itemTitleElem.className = "item-title", itemTitleElem.textContent = cartItemTitle;
 		itemPriceElem.className = "item-price";
 		itemPriceElem.textContent = `$${cartItem.price.toFixed(2)}`;
-		quantitySelect.className = "quantity-select", quantitySelect.type = "number", quantitySelect.value = 1;
+		quantitySelect.className = "quantity-select", quantitySelect.max = 99, quantitySelect.min = 1, quantitySelect.type = "number",
+		quantitySelect.value = 1;
 		quantitySelect.setAttribute("onchange", "updateQuantity(this);");
 		removeButton.className = "remove-button", removeButton.textContent = "Remove",
 		removeButton.setAttribute("onclick", "removeFromCart(this.parentNode.parentNode);");
@@ -252,9 +251,9 @@ function buildPaymentModal() {
 			if (typeof updateCart === "function") {
 				updateCart();
 			}
-			checkoutCart.innerHTML = "";
+			document.getElementById("checkout-cart").innerHTML = "";
 			updateTotal();
-			orderButton.style.display = "none";
+			document.getElementById("order-button").style.display = "none";
 
 			card.innerHTML = "";
 			const doneTitle = document.createElement("h4");
@@ -296,9 +295,9 @@ function buildPaymentModal() {
 	};
 }
 
-if (orderButton) {
+if (document.getElementById("order-button")) {
 	const paymentModal = buildPaymentModal();
-	orderButton.addEventListener("click", () => {
+	document.getElementById("order-button").addEventListener("click", () => {
 		if (cart.length === 0) return;
 		paymentModal.open(subtotalElem.textContent);
 	});
