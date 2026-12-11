@@ -54,5 +54,5 @@ function resetUserProfiles() {
     users.set("gavinmartin@thegoldenfork.com", new UserProfile("gavinmartin@thegoldenfork.com", "Gavin", "Martin", "Password", true))
     users.set("jackmaher@thegoldenfork.com", new UserProfile("jackmaher@thegoldenfork.com", "Jack", "Maher", "Password", true))
     users.set("austinrabert@thegoldenfork.com", new UserProfile("austinrabert@thegoldenfork.com", "Austin", "Rabert", "Password", true))
-    localStorage.setItem("userProfiles", JSON.stringify(users))
+    localStorage.setItem("userProfiles", JSON.stringify(Array.from(users.entries())))
 }
