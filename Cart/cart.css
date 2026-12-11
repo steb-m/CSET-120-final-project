@@ -33,7 +33,7 @@ main {
 	font-weight: bold;
 } p.item-price, input.qty-select, button.remove-button {
 	font-size: 150%;
-} input.qty-select {
+} .quantity-select {
 	background-color: #03071e;
 	border-color: goldenrod;
 	border-radius: 5px;

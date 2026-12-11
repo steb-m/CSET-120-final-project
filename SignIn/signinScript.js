@@ -25,9 +25,11 @@ function onSubmit() {
 
     if (password.length >= 8) {
         alert("good.")
+        password.style.backgroundColor = 'default';
     } else {
         alert("password cannot be less than 8 characters.")
         passwordElement.value = "";
+        passwordElement.style.backgroundColor = 'red';
         passwordElement.focus();
     }
 
@@ -50,20 +52,54 @@ console.log(`Admin page is ${isAdminPage}`)
 let registering = false
 
 function register() {
-    if (users.has(emailInput.value)) {
-        message.innerHTML = "User already exists."
-    } else if (emailInput.value.length == 0) {
-        message.innerHTML = "Enter a username."
-    } else if (passwordInput.value.length < 8) {
-        message.innerHTML = "Password must be at least 8 characters long."
-    } else {
-        users.set(emailInput.value, new UserProfile(emailInput.value, firstNameInput.value, lastNameInput.value, passwordInput.value, false))
-        console.log(Array.from(users.entries()))
-        localStorage.setItem("userProfiles", JSON.stringify(Array.from(users.entries())))
+    const firstName = firstNameInput.value.trim()
+    const lastName = lastNameInput.value.trim()
+    const email = emailInput.value.trim().toLowerCase()
+    const password = passwordInput.value;
 
-        message.innerHTML = "Successfully created new user."
+    firstNameInput.style.backgroundColor = "";
+    lastNameInput.style.backgroundColor = "";
+    emailInput.style.backgroundColor = "";
+    passwordInput.style.backgroundColor = "";
+
+    if (firstName.length < 1) {
+        message.innerHTML = "Enter a first name";
+        firstNameInput.style.backgroundColor = "red"
+        firstNameInput.focus()
+        return
     }
- 
+
+    if (lastName.length < 1) {
+        message.innerHTML = "Enter a last name"
+        lastNameInput.style.backgroundColor = "red"
+        lastNameInput.focus()
+        return
+    }
+
+    if (email.length == 0) {
+        message.innerHTML = "Enter an email."
+        emailInput.style.backgroundColor = 'red'
+        emailInput.focus()
+        return
+    }
+
+    if (password.length < 8) {
+        message.innerHTML = "Password must be at least 8 characters long."
+        passwordInput.style.backgroundColor = 'red';
+        passwordInput.focus()
+        return
+    }
+
+    if (users.has(email)) {
+        message.innerHTML = "User already exists."
+        return
+    }
+
+    users.set(email, new UserProfile(email, firstName, lastName, passwordInput.value, false))
+    console.log(Array.from(users.entries()))
+    localStorage.setItem('email', email);
+
+    message.innerHTML = "Successfully created new user."
 }
 
 function signIn() {
@@ -97,3 +133,5 @@ registerButton.addEventListener("click", () => {
         lastNameInput.parentElement.hidden = false
     }
 })
+
+
