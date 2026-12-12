@@ -156,14 +156,21 @@ main {
 	width: 100%;
 } h4#payment-done-title {
 	color: goldenrod;
+	font-size: 200%;
 	margin-top: 0;
+} p#payment-done-reference {
+	font-size: 150%;
 } button#payment-done-button {
 	background-color: goldenrod;
 	border: 1px solid goldenrod;
 	border-radius: 7px;
 	color: #3b1010;
 	cursor: pointer;
+	display: block;
+	font-size: 150%;
 	font-weight: bold;
+	justify-self: center;
+	margin-top: 16px;
 	padding: 9px 18px;
 } /* Engine-dependent properties
 WebKit (Chromium, Safari) */

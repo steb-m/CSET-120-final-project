@@ -57,21 +57,21 @@ const updateTotal = () => {
 	nameField = createLabeledInput({
 		id: "pay-name",
 		label: "Name on card",
-		placeholder: "Austin Rabert"
+		placeholder: "First Middle Last"
 	}), numberField = createLabeledInput({
 		id: "pay-number",
 		label: "Card number",
-		placeholder: "6969 0420 6969 0420",
+		placeholder: "0000 0000 0000 0000",
 		maxLength: 19
 	}), expField = createLabeledInput({
 		id: "pay-exp",
 		label: "Expiry (MM/YY)",
-		placeholder: "12/28",
+		placeholder: "00/00",
 		maxLength: 5
 	}), cvcField = createLabeledInput({
 		id: "pay-cvc",
 		label: "CVC",
-		placeholder: "123",
+		placeholder: "000",
 		maxLength: 4
 	}), errorMsg = document.createElement("p"),
 	payBtn = document.createElement("button");
@@ -82,7 +82,7 @@ const updateTotal = () => {
 	header.append(heading, closeBtn);
 	heading.id = "payment-heading", heading.textContent = "Card Payment";
 	closeBtn.id = "close-button", closeBtn.textContent = "X";
-	closeBtn.setAttribute("onclick", `this.parentNode.parentNode.remove();`);
+	closeBtn.setAttribute("onclick", `document.getElementById("payment-modal").remove();`);
 	totalLine.id = "total-line";
 	totalLine.append("Total: ", totalValue);
 	totalValue.id = "total", totalValue.textContent = document.getElementById("subtotal").textContent;
@@ -119,9 +119,9 @@ const updateTotal = () => {
 			doneBtn = document.createElement("button");
 
 			doneTitle.id = "payment-done-title", doneTitle.textContent = "Order confirmed";
-			doneRef.textContent = `Reference: ORD-${Math.floor(100000 + Math.random() * 900000)}`;
+			doneRef.id = "payment-done-reference", doneRef.textContent = `Reference: ORD-${Math.floor(100000 + Math.random() * 900000)}`;
 			doneBtn.className = "btn", doneBtn.id = "payment-done-button", doneBtn.textContent = "Close";
-			doneBtn.setAttribute("onclick", `this.parentNode.parentNode.remove();`);
+			doneBtn.setAttribute("onclick", `document.getElementById("payment-modal").remove();`);
 
 			card.append(doneTitle, doneRef, doneBtn);
 		}, 1200);
