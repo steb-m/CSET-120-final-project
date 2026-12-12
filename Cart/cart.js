@@ -1,14 +1,13 @@
-const checkoutCart = document.getElementById("checkout-cart"), subtotalElem = document.getElementById("subtotal"), 
-orderButton = document.getElementById("order-button"), updateTotal = () => {
+const updateTotal = () => {
 	const cartDetails = document.getElementsByClassName("details-container");
 	let totalPrice = 0;
 	for (const cartDetail of cartDetails) {
 		totalPrice += Number(cartDetail.getElementsByClassName("item-price")[0].textContent.substring(1)) * cartDetail.getElementsByClassName("quantity-select")[0].value;
 	}
-	subtotalElem.textContent = `$${totalPrice.toFixed(2)}`;
+	document.getElementById("subtotal").textContent = `$${totalPrice.toFixed(2)}`;
 }, removeFromCart = (item) => {
 	cart.splice(cart.indexOf(item.getElementsByClassName("item-title")[0].textContent), 1);
-	if (cart.length === 0) orderButton.style.display = "none";
+	if (cart.length === 0) document.getElementById("order-button").style.display = "none";
 	updateCart();
 	item.remove();
 	updateTotal();
@@ -18,6 +17,17 @@ orderButton = document.getElementById("order-button"), updateTotal = () => {
 	updateTotal();
 }
 if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json()).then(data => {
+	document.getElementById("no-items").remove();
+	const checkoutCart = document.createElement("ul"),
+	orderButton = document.createElement("button"),
+	subtotalContainer = document.createElement("div"),
+	subtotalLabel = document.createElement("label"),
+	subtotalElem = document.createElement("p");
+	checkoutCart.id = "checkout-cart";
+	orderButton.className = "btn", orderButton.id = "order-button", orderButton.textContent = "Order";
+	subtotalContainer.id = "subtotal-container";
+	subtotalLabel.id = "subtotal-header", subtotalLabel.textContent = "Subtotal";
+	subtotalElem.id = "subtotal";
 	for (const cartItemTitle of cart) {
 		const cartItem = data.items.find(item => item.title === cartItemTitle), cartItemElem = document.createElement("li"),
 		itemContainer = document.createElement("span"), detailsContainer = document.createElement("span"), itemImgElem = document.createElement("img"),
@@ -39,8 +49,10 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 		cartItemElem.appendChild(itemContainer), cartItemElem.appendChild(detailsContainer);
 		checkoutCart.appendChild(cartItemElem);
 	}
+	subtotalContainer.appendChild(subtotalLabel), subtotalContainer.appendChild(subtotalElem);
+	const mainPage = document.getElementsByTagName("main")[0];
+	mainPage.appendChild(checkoutCart), mainPage.appendChild(subtotalContainer), mainPage.appendChild(orderButton);
 	updateTotal();
-	orderButton.style.display = "";
 });
 
 function createLabeledInput({ id, label, placeholder, maxLength }) {
@@ -268,10 +280,10 @@ function buildPaymentModal() {
 	};
 }
 
-if (orderButton) {
+if (document.getElementById("order-button")) {
 	const paymentModal = buildPaymentModal();
-	orderButton.addEventListener("click", () => {
+	document.getElementById("order-button").addEventListener("click", () => {
 		if (cart.length === 0) return;
-		paymentModal.open(subtotalElem.textContent);
+		paymentModal.open(document.getElementById("subtotal").textContent);
 	});
 }

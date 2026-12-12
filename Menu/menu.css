@@ -180,15 +180,15 @@ button.cart-button {
 	font-weight: 700;
 	margin: 12px auto 0 auto;
 	padding: 10px 24px;
-	transition: opacity 150ms ease, transform 150ms ease;
+	transition: scale 150ms ease, transform 150ms ease;
 }
 
 button.cart-button:hover {
-	opacity: 0.92;
+	scale: 1.05;
 }
 
 button.cart-button:active {
-	transform: scale(0.97);
+	scale: 0.95;
 }
 
 .hidden-cust h3, .hidden-cust p {

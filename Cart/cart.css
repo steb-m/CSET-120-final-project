@@ -28,7 +28,7 @@ main {
 } span.details-container {
 	float: right;
 	height: inherit;
-} h2.item-title, p.item-price, input.quantity-select	 {
+} h2.item-title, p.item-price, input.quantity-select {
 	margin: 0 8px;
 } h2.item-title {
 	font-weight: bold;
