@@ -45,6 +45,7 @@ const updateTotal = () => {
 	requestsApply = document.createElement("button");
 
 	requestsContainer.id = "requests-container";
+	requestsContainer.setAttribute("onclick", "if (event.target === this) this.remove();");
 	requestsBox.id = "requests-box";
 	requestsTitle.id = "requests-title", requestsTitle.textContent = "Requests";
 	requestsInput.id = "requests-input", requestsInput.placeholder = "Specify requests here";
