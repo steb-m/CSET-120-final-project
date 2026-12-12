@@ -103,3 +103,22 @@
 .flexbox-item:hover .image.image-logo, .flexbox-item:hover .image.image-contact {
 	transform: scale(1.06);
 }
+[hidden] {
+    display: none !important;
+}
+.user-banner:not([hidden]) {
+    display: flex;
+}
+
+.user-banner div img {
+	width: 125px;
+	height:auto;
+}
+.user-banner {
+	background-color: goldenrod;
+	width:fit-content;
+	margin: 0 auto;
+	box-shadow: 2px 2px 10px black;
+	border-radius: 24px;
+	padding: 10px 20px;
+}

@@ -16,9 +16,23 @@
 					<li><p>Home</p></li>
 					<li><a href="Menu/menu.html">Menu</a></li>
 					<li><a href="Cart/cart.html" id="cart">Checkout</a></li>
-					<li><a href="SignIn/customerSignin.html">Sign-Up</a></li>
+					<li id="auth-menu">
+						<a href="SignIn/customerSignin.html" id="sign-in">Sign-Up</a>
+						<ul id="logout-menu" hidden>
+							<li style="list-style-type: none;"><a href="SignIn/customerSignin.html" id="sign-in">Sign-Out</a></li>
+						</ul>
+					</li>
 				</ul>
 			</nav>
+			<div class="user-banner" id="user-banner" hidden>
+				<div>
+					<img src="assets/img/logoOnly.png" alt="logo" class="banner-logo">
+				</div>
+				<div>
+					<h2 id="banner-name">Name: </h2>
+					<h3 id="banner-email">Email: </h3>
+				</div>
+			</div>
 		</header>
 
 		<section class="hero">
@@ -67,7 +81,9 @@
 			<p>&copy; 2042 The Golden Fork. All rights reserved.</p>
 		</footer>
 
+		<script src="Scripts/userData.js"></script>
 		<script src="assets/common.js"></script>
 		<script src="Index/script.js"></script>
+		<script src="Scripts/AdminMenu.js"></script>
 	</body>
 </html>

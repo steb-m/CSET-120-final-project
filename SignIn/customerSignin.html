@@ -1,39 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Golden Fork</title>
-    <link rel="stylesheet" href="signInStyle.css">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>The Golden Fork</title>
+	<link href="../assets/common.css" rel="stylesheet">
+	<link href="signinStyle.css" rel="stylesheet">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,100..900;1,100..900&family=Chewy&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Dosis:wght@200..800&family=Imperial+Script&display=swap" rel="stylesheet">
 </head>
-
 <body>
-    <img src="../assets/img/TheGoldenFork.jpg" alt="The Golden Fork Logo" class="logo-image">
-    <h2 class="signIn-heading">Sign in or create an account</h2>
-    <section class="signIn-items">
-        <div class="input-format" hidden>
-            <input type="text" placeholder="First Name" name="first-name-input" class="signIn-input" id="customer-firstName-input">
-        </div>
-        <div class="input-format" hidden>
-            <input type="text" placeholder="Last Name" name="last-name-input" class="signIn-input" id="customer-lastName-input">
-        </div>
-        <div class="input-format">
-            <input type="text" placeholder="Email" name="email-input" class="signIn-input" id="customer-email-input">
-        </div>
-        <div class="input-format">
-            <input type="password" placeholder="Password" name="password-input" class="signIn-input" id="customer-password-input">
-        </div>
-        <p class="signIn-message" id="customer-signIn-message"></p>
-        <div class="signIn-buttons">
-            <button class="signIn-button" id="customer-signIn-button" onclick="handleSignInSubmit(this)">Sign In</button>
-            <button class="signIn-button" id="customer-register-button">Register</button>
-        </div>
-    </section>
-    <footer>
-    </footer>
-    <script src="../Scripts/userData.js"></script>
-    <script src="signInScript.js"></script>
-</body> 
+	<header>
+		<nav>
+			<ul id="nav-links">
+				<li><a href="../index.html">Home</a></li>
+				<li><a href="../Menu/menu.html">Menu</a></li>
+				<li><a href="../Cart/cart.html" id="cart">Checkout</a></li>
+				<li><p>Sign-Up</p></li>
+			</ul>
+		</nav>
+	</header>
 
+	<main>
+		<img src="../assets/img/TheGoldenFork.jpg" alt="The Golden Fork Logo" class="logo-image">
+		<div id="signIn-container">
+			<h2 class="signIn-heading">Sign in or create an account</h2>
+			<section class="signIn-items">
+				<div class="input-format" hidden>
+					<input type="text" placeholder="First Name" name="first-name-input" class="signIn-input" id="customer-firstName-input">
+				</div>
+				<div class="input-format" hidden>
+					<input type="text" placeholder="Last Name" name="last-name-input" class="signIn-input" id="customer-lastName-input">
+				</div>
+				<div class="input-format">
+					<input type="email" placeholder="Email" name="email-input" class="signIn-input" id="customer-email-input">
+				</div>
+				<div class="input-format">
+					<input type="password" placeholder="Password" name="password-input" class="signIn-input" id="customer-password-input">
+				</div>
+				<p class="signIn-message" id="customer-signIn-message"></p>
+				<div class="signIn-buttons">
+					<button type="button" class="signIn-button" id="customer-signIn-button">Sign In</button>
+					<button type="button" class="signIn-button" id="customer-register-button">Register</button>
+				</div>
+			</section>
+		</div>
+	</main>
+
+	<footer>
+		<p>&copy; 2042 The Golden Fork. All rights reserved.</p>
+	</footer>
+
+	<script src="../Scripts/userData.js"></script>
+	<script src="../assets/common.js"></script>
+	<script src="signinScript.js"></script>
+</body>
 </html>

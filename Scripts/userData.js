@@ -1,82 +1,120 @@
 class UserProfile {
-	constructor(email, firstName, lastName, password, isAdmin = false) {
-		this.email = email.trim().toLowerCase();
-		this.firstName = firstName.trim().toLowerCase()
-		this.lastName = lastName.trim().toLowerCase();
-		this.password = password;
-		this.isAdmin = isAdmin;
-		this.orders = new Map();
-	}
+    orders = new Map();
 
-	getEmail() {
-		return this.email;
-	}
+    constructor(email, firstName, lastName, password, admin = false) {
+        this.email = email;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.password = password;
+        this.admin = admin;
+    }
 
-	getName() {
-		return `${this.firstName} ${this.lastName}`.trim();
-	}
+    getEmail() {
+        return this.email;
+    }
 
-	getPassword() {
-		return this.password;
-	}
+    getName() {
+        return `${this.firstName || ""} ${this.lastName || ""}`.trim();
+    }
 
-	getAdminStatus() {
-		return this.isAdmin;
-	}
+    getPassword() {
+        return this.password;
+    }
 
-	printInfo() {
-		console.log([`User: ${this.getName()}`, `Email: ${this.email}`, `Password: ${this.password}`, `Is an admin: ${this.isAdmin}`,].join('\n'));
-	}
+    isAdmin() {
+        return Boolean(this.admin);
+    }
+
+    printInfo() {
+        console.log(
+            `User: ${this.getName()}\nEmail: ${this.email}\nPassword: ${this.password}\nIs an admin: ${this.admin}`
+        );
+    }
 }
 
-const DEFAULT_ADMINS = [
-	['gavinmartin@thegoldenfork.com', 'Gavin', 'Martin', 'Password', true],
-	['jackmaher@thegoldenfork.com', 'Jack', 'Maher', 'Password', true],
-	['austinrabert@thegoldenfork.com', 'Austin', 'Rabert', 'Password', true],
-];
-
-function addDefaultAdmins(map) {
-	for (const [email, firstName, lastName, password, isAdmin] of DEFAULT_ADMINS) {
-		const profile = new UserProfile(email, firstName, lastName, password, isAdmin);
-		map.set(profile.getEmail(), profile);
-	}
+function getDefaultUsers() {
+    const defaults = new Map();
+    defaults.set(
+        "gavinmartin@thegoldenfork.com",
+        new UserProfile("gavinmartin@thegoldenfork.com", "Gavin", "Martin", "Password", true)
+    );
+    defaults.set(
+        "jackmaher@thegoldenfork.com",
+        new UserProfile("jackmaher@thegoldenfork.com", "Jack", "Maher", "Password", true)
+    );
+    defaults.set(
+        "austinrabert@thegoldenfork.com",
+        new UserProfile("austinrabert@thegoldenfork.com", "Austin", "Rabert", "Password", true)
+    );
+    return defaults;
 }
 
 function loadUsers() {
-	const map = new Map();
-	const saved = localStorage.getItem('userProfiles');
+    const map = getDefaultUsers();
+    const raw = localStorage.getItem("userProfiles");
+    if (!raw) return map;
 
-	if (saved) {
-		try {
-			const entries = JSON.parse(saved);
-			if (Array.isArray(entries)) {
-				for (const item of entries) {
-					if (!Array.isArray(item) || item.length < 2) continue;
-					const [, data] = item;
-					if (!data?.email) continue;
+    try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+            parsed.forEach(([email, profile]) => {
+                if (email && profile) {
+                    map.set(email.trim().toLowerCase(), new UserProfile(profile.email, profile.firstName, profile.lastName, profile.password, profile.admin));
+                }
+            });
+        }
+    } catch (err) {
+        console.error("Failed to parse userProfiles from localStorage:", err);
+    }
+    return map;
+}
 
-					const profile = new UserProfile(data.email, data.firstName, data.lastName, data.password, data.admin ?? data.isAdmin ?? false);
-					map.set(profile.getEmail(), profile);
-				}
-			}
-		} catch (error) {
-			console.warn('Could not load saved user profiles:', error);
-		}
-	}
+function saveUsers(userMap = users) {
+    localStorage.setItem("userProfiles", JSON.stringify(Array.from(userMap.entries())));
+}
 
-	addDefaultAdmins(map);
-	return map;
+function resetUserProfiles() {
+    users = getDefaultUsers();
+    saveUsers(users);
+}
+
+function loadCurrentUser() {
+    const response = localStorage.getItem("currentUser");
+    if (!response) return null;
+
+    try {
+        const data = JSON.parse(response);
+        if (!data || !data.email) return null;
+        return new UserProfile(data.email, data.firstName || "", data.lastName || "", data.password || "", data.admin);
+    } catch (err) {
+        console.error("Failed to parse currentUser from localStorage:", err);
+        localStorage.removeItem("currentUser");
+        return null;
+    }
+}
+
+function saveCurrentUser(user) {
+    localStorage.setItem("currentUser", JSON.stringify(user));
+}
+
+function clearCurrentUser() {
+    localStorage.removeItem("currentUser");
 }
 
 let users = loadUsers();
 
-function saveUsers() {
-	localStorage.setItem('userProfiles', JSON.stringify([...users.entries()]));
+function currentUserIsAdmin() {
+	
+		let currentUser = loadCurrentUser();
+		if (currentUser?.email) {
+			let email = currentUser.email.trim().toLowerCase();
+			if (users.has(email)) {
+				return users.get(email).isAdmin();
+			}
+			return currentUser.isAdmin();
+		}
+	
+	let email = localStorage.getItem('email')?.trim().toLowerCase();
+	if (!email) return false;
+	return Boolean(users.get(email).isAdmin());
 }
-
-function resetUserProfiles() {
-	users = new Map();
-	addDefaultAdmins(users);
-	saveUsers();
-}
-

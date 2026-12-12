@@ -1,137 +1,108 @@
-function onSubmit() {
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    const emailElement = document.getElementById('email-input');
-    const passwordElement = document.getElementById('password-input');
-    
-    let userEmail = EmailElement.value.trim().toLowerCase();
-    let emailPattern = /^ [^\s@]+ @ [^\s@]+ \. [^\s@]+ $/;
+const elements = {
+    signInBtn: document.querySelector("#customer-signIn-button") || document.querySelector("#manager-signIn-button"),
+    registerBtn: document.querySelector("#customer-register-button"),
+    firstName: document.querySelector("#customer-firstName-input"),
+    lastName: document.querySelector("#customer-lastName-input"),
+    email: document.querySelector("#customer-email-input") || document.querySelector("#manager-email-input"),
+    password: document.querySelector("#customer-password-input") || document.querySelector("#manager-password-input"),
+    statusMessage: document.querySelector("#customer-signIn-message") || document.querySelector("#manager-signIn-message"),
+    // status message is either customer or manager, depending on the account
+};
 
-    // /^ represents the start of a string
-    // [^\s@]+ represents any n number of letters
-    // @, \. represent characters that separate a sequence of characters.
-    // $ represents the end of the string
+const isManagerPage =
+    Boolean(document.querySelector(".manager")) ||
+    window.location.pathname.toLowerCase().includes("managersignin");
 
-    if (emailPattern.test(userEmail)) {
-        alert("good.");
-    } else {
-        alert("invalid email, please re-enter.");
-        userEmail.value = ""
-        emailElement.value = ""
-        emailElement.focus();
+let isRegisterMode = false;
+
+function toggleRegistrationFields(show) {
+    if (elements.firstName.parentElement) {
+        elements.firstName.parentElement.hidden = !show;
+    }
+    if (elements.lastName.parentElement) {
+        elements.lastName.parentElement.hidden = !show;
+    }
+}
+
+function clearFormInputs() {
+    if (elements.email) elements.email.value = "";
+    if (elements.password) elements.password.value = "";
+    if (elements.firstName) elements.firstName.value = "";
+    if (elements.lastName) elements.lastName.value = "";
+}
+
+function showStatus(text) {
+    if (elements.statusMessage) {
+        elements.statusMessage.textContent = text;
+    }
+}
+
+function validateNewUser(email, password) {
+    if (!email) return "Enter an email address.";
+    if (!EMAIL_REGEX.test(email)) return "Enter a valid email address.";
+    if (users.has(email)) return "User already exists.";
+    if (password.length < 8) return "Password must be at least 8 characters long.";
+    return null;
+}
+
+function handleRegister() {
+    if (!elements.email || !elements.password || !elements.statusMessage) return;
+
+    const email = elements.email.value.trim().toLowerCase();
+    const firstName = elements.firstName.value.trim() ?? "";
+    const lastName = elements.lastName.value.trim() ?? ""; 
+    const password = elements.password.value;
+
+    const validationError = validateNewUser(email, password);
+    if (validationError) {
+        showStatus(validationError);
         return;
     }
 
-    let password = passwordElement.value;
+    const createdUser = new UserProfile(email, firstName, lastName, password, false);
+    users.set(email, createdUser);
+    saveUsers(users);
 
-    if (password.length >= 8) {
-        alert("good.")
-        password.style.backgroundColor = 'default';
-    } else {
-        alert("password cannot be less than 8 characters.")
-        passwordElement.value = "";
-        passwordElement.style.backgroundColor = 'red';
-        passwordElement.focus();
-    }
-
-    return;
-}
-const signInButton = document.querySelector("#customer-signIn-button") || document.querySelector("#manager-signIn-button")
-const registerButton = document.querySelector("#customer-register-button")
-const firstNameInput = document.querySelector("#customer-firstName-input")
-const lastNameInput = document.querySelector("#customer-lastName-input")
-const emailInput = document.querySelector("#customer-email-input") || document.querySelector("#manager-email-input")
-const passwordInput = document.querySelector("#customer-password-input") || document.querySelector("#manager-password-input")
-const message = document.querySelector("#customer-signIn-message") || document.querySelector("#manager-signIn-message")
-
-let isAdminPage = false
-if (document.querySelector(".manager")) {
-    isAdminPage = true
-}
-console.log(`Admin page is ${isAdminPage}`)
-
-let registering = false
-
-function register() {
-    const firstName = firstNameInput.value.trim()
-    const lastName = lastNameInput.value.trim()
-    const email = emailInput.value.trim().toLowerCase()
-    const password = passwordInput.value;
-
-    firstNameInput.style.backgroundColor = "";
-    lastNameInput.style.backgroundColor = "";
-    emailInput.style.backgroundColor = "";
-    passwordInput.style.backgroundColor = "";
-
-    if (firstName.length < 1) {
-        message.innerHTML = "Enter a first name";
-        firstNameInput.style.backgroundColor = "red"
-        firstNameInput.focus()
-        return
-    }
-
-    if (lastName.length < 1) {
-        message.innerHTML = "Enter a last name"
-        lastNameInput.style.backgroundColor = "red"
-        lastNameInput.focus()
-        return
-    }
-
-    if (email.length == 0) {
-        message.innerHTML = "Enter an email."
-        emailInput.style.backgroundColor = 'red'
-        emailInput.focus()
-        return
-    }
-
-    if (password.length < 8) {
-        message.innerHTML = "Password must be at least 8 characters long."
-        passwordInput.style.backgroundColor = 'red';
-        passwordInput.focus()
-        return
-    }
-
-    if (users.has(email)) {
-        message.innerHTML = "User already exists."
-        return
-    }
-
-    users.set(email, new UserProfile(email, firstName, lastName, passwordInput.value, false))
-    console.log(Array.from(users.entries()))
-    localStorage.setItem('email', email);
-
-    message.innerHTML = "Successfully created new user."
+    clearFormInputs();
+    isRegisterMode = false;
+    toggleRegistrationFields(false);
+    showStatus("Successfully created new user.");
 }
 
-function signIn() {
-    if (!users.has(emailInput.value) || passwordInput.value != users.get(emailInput.value).getPassword() || users.get(emailInput.value).isAdmin() != isAdminPage) {
-        message.innerHTML = "Username or password is incorrect."
-    } else {
-        currentUser = users.get(emailInput.value)
-        localStorage.setItem("currentUser", JSON.stringify(users.get(emailInput.value)))
-        message.innerHTML = "Login successful!"
-        window.location.href = "../index.html"
+function handleSignIn() {
+    if (!elements.email || !elements.password || !elements.statusMessage) return;
+
+    const email = elements.email.value.trim().toLowerCase();
+    const password = elements.password.value;
+    const account = users.get(email);
+
+    if (!account || account.getPassword() !== password) {
+        showStatus("Username or password is incorrect.");
+        return;
     }
-    console.log(users.get(emailInput.value).isAdmin())
+
+    if (isManagerPage && !account.isAdmin()) {
+        showStatus("Manager credentials required for this sign-in page.");
+        return;
+    }
+
+    saveCurrentUser(account);
+    showStatus("Login successful!");
+    updateAuthDisplay();
+    window.location.href = "../index.html";
 }
-console.log(users)
-signInButton.addEventListener("click", () => {
-    console.log("hi")
-    if (registering) {
-        registering = false
-        firstNameInput.parentElement.hidden = true;
-        lastNameInput.parentElement.hidden = true;
+
+elements.signInBtn?.addEventListener("click", () => {
+    if (isRegisterMode) {
+        isRegisterMode = false;
+        toggleRegistrationFields(false);
     }
-    signIn()
-})
+    handleSignIn();
+});
 
-registerButton.addEventListener("click", () => {
-    if (registering) {
-        register()
-    } else {
-        registering = true
-        firstNameInput.parentElement.hidden = false
-        lastNameInput.parentElement.hidden = false
-    }
-})
-
-
+elements.registerBtn.addEventListener("click", () => {
+    isRegisterMode = !isRegisterMode;
+    toggleRegistrationFields(isRegisterMode);
+});
