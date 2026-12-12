@@ -1,3 +1,6 @@
+const mainContent = document.getElementsByTagName("main")[0], noItems = document.createElement("h2");
+noItems.id = "no-items", noItems.textContent = "You have no items in the cart!";
+
 const updateTotal = () => {
 	const cartDetails = document.getElementsByClassName("details-container");
 	let totalPrice = 0;
@@ -7,26 +10,33 @@ const updateTotal = () => {
 	document.getElementById("subtotal").textContent = `$${totalPrice.toFixed(2)}`;
 }, removeFromCart = (item) => {
 	cart.splice(cart.indexOf(item.getElementsByClassName("item-title")[0].textContent), 1);
-	if (cart.length === 0) document.getElementById("order-button").style.display = "none";
+	if (cart.length === 0) {
+		document.getElementById("checkout-cart").remove();
+		document.getElementById("subtotal-container").remove();
+		document.getElementById("order-button").remove();
+		const noItems = document.createElement("h2");
+		noItems.id = "no-items", noItems.textContent = "You have no items in the cart!";
+		mainContent.append(noItems);
+	} else updateTotal();
 	updateCart();
 	item.remove();
-	updateTotal();
 }, updateQuantity = (input) => {
-	if (input.value > 99) input.value = 99;
-	else if (input.value < 1) input.value = 1;
+	const inputValue = Number(input.value), inputMax = Number(input.max);
+	if (inputValue > inputMax) input.value = inputMax;
+	else {
+		const inputMin = Number(input.min);
+		if (inputValue < inputMin) input.value = inputMin;
+	}
 	updateTotal();
 }, createLabeledInput = ({ id, label, placeholder, maxLength }) => {
 	const wrapper = document.createElement("div"),
 	labelEl = document.createElement("label"),
 	inputEl = document.createElement("input");
 	wrapper.append(labelEl, inputEl);
-
 	wrapper.className = "payment-input-wrapper";
 	labelEl.className = "payment-input-label", labelEl.htmlFor = id, labelEl.textContent = label;
 	inputEl.className = "payment-input", inputEl.id = id, inputEl.placeholder = placeholder, inputEl.required = true, inputEl.type = "text";
-
 	if (maxLength) inputEl.maxLength = maxLength;
-
 	return { wrapper, inputEl };
 }, formatCardNumber = (value) => {
 	const digitsOnly = value.replace(/\D/g, "").slice(0, 16), groups = digitsOnly.match(/.{1,4}/g);
@@ -72,28 +82,16 @@ const updateTotal = () => {
 	header.append(heading, closeBtn);
 	heading.id = "payment-heading", heading.textContent = "Card Payment";
 	closeBtn.id = "close-button", closeBtn.textContent = "X";
-	closeBtn.setAttribute("onclick", `document.getElementById("payment-modal").style.display = "";`);
+	closeBtn.setAttribute("onclick", `this.parentNode.parentNode.remove();`);
 	totalLine.id = "total-line";
 	totalLine.append("Total: ", totalValue);
-	totalValue.id = "total", totalValue.textContent = "$0.00";
+	totalValue.id = "total", totalValue.textContent = document.getElementById("subtotal").textContent;
 	form.append(nameField.wrapper, numberField.wrapper, expField.wrapper, cvcField.wrapper, errorMsg, payBtn);
 	errorMsg.id = "error";
 	payBtn.id = "payment-button", payBtn.textContent = "Submit payment", payBtn.type = "submit";
 
-	for (const field of [nameField, numberField, expField, cvcField]) {
-		field.wrapper.firstChild.style.color = "#f2c14e";
-		field.inputEl.style.border = "1px solid #a56a24";
-		field.inputEl.style.borderRadius = "6px";
-		field.inputEl.style.background = "#fff8e7";
-		field.inputEl.style.color = "#3b1010";
-	}
-
-	numberField.inputEl.addEventListener("input", (e) => {
-		e.target.value = formatCardNumber(e.target.value);
-	});
-	expField.inputEl.addEventListener("input", (e) => {
-		e.target.value = formatExpiry(e.target.value);
-	});
+	numberField.inputEl.addEventListener("input", (e) => { e.target.value = formatCardNumber(e.target.value); });
+	expField.inputEl.addEventListener("input", (e) => { e.target.value = formatExpiry(e.target.value); });
 
 	form.addEventListener("submit", (e) => {
 		e.preventDefault();
@@ -108,31 +106,22 @@ const updateTotal = () => {
 			cart.splice(0, cart.length);
 			updateCart();
 			document.getElementById("checkout-cart").remove();
-			updateTotal();
+			document.getElementById("subtotal-container").remove();
 			document.getElementById("order-button").remove();
+			const noItems = document.createElement("h2");
+			noItems.id = "no-items", noItems.textContent = "You have no items in the cart!";
+			mainContent.append(noItems);
 
-			card.remove();
-			const doneTitle = document.createElement("h4");
-			doneTitle.textContent = "Order confirmed";
-			doneTitle.style.marginTop = "0";
-			doneTitle.style.color = "goldenrod";
+			card.innerHTML = "";
 
-			const doneRef = document.createElement("p");
+			const doneTitle = document.createElement("h4"),
+			doneRef = document.createElement("p"),
+			doneBtn = document.createElement("button");
+
+			doneTitle.id = "payment-done-title", doneTitle.textContent = "Order confirmed";
 			doneRef.textContent = `Reference: ORD-${Math.floor(100000 + Math.random() * 900000)}`;
-
-			const doneBtn = document.createElement("button");
-			doneBtn.type = "button";
-			doneBtn.textContent = "Close";
-			doneBtn.style.padding = "9px 18px";
-			doneBtn.style.border = "1px solid goldenrod";
-			doneBtn.style.borderRadius = "7px";
-			doneBtn.style.background = "goldenrod";
-			doneBtn.style.color = "#3b1010";
-			doneBtn.style.fontWeight = "bold";
-			doneBtn.style.cursor = "pointer";
-			doneBtn.addEventListener("click", () => {
-				backdrop.style.display = "none";
-			});
+			doneBtn.className = "btn", doneBtn.id = "payment-done-button", doneBtn.textContent = "Close";
+			doneBtn.setAttribute("onclick", `this.parentNode.parentNode.remove();`);
 
 			card.append(doneTitle, doneRef, doneBtn);
 		}, 1200);
@@ -141,17 +130,9 @@ const updateTotal = () => {
 	card.append(header, totalLine, form);
 	backdrop.appendChild(card);
 	document.body.appendChild(backdrop);
-
-	return {
-		open(amountText) {
-			totalValue.textContent = amountText;
-			errorMsg.style.display = "none";
-			backdrop.style.display = "flex";
-		}
-	};
 }
+
 if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json()).then(data => {
-	document.getElementById("no-items").remove();
 	const checkoutCart = document.createElement("ul"),
 	orderButton = document.createElement("button"),
 	subtotalContainer = document.createElement("div"),
@@ -159,10 +140,11 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 	subtotalElem = document.createElement("p");
 	checkoutCart.id = "checkout-cart";
 	orderButton.className = "btn", orderButton.id = "order-button", orderButton.textContent = "Order";
-	orderButton.setAttribute("onclick", `paymentModal.open(document.getElementById("subtotal").textContent);`);
+	orderButton.setAttribute("onclick", `buildPaymentModal();`);
 	subtotalContainer.id = "subtotal-container";
 	subtotalLabel.id = "subtotal-header", subtotalLabel.textContent = "Subtotal";
 	subtotalElem.id = "subtotal";
+
 	for (const cartItemTitle of cart) {
 		const cartItem = data.items.find(item => item.title === cartItemTitle), cartItemElem = document.createElement("li"),
 		itemContainer = document.createElement("span"), detailsContainer = document.createElement("span"), itemImgElem = document.createElement("img"),
@@ -184,10 +166,9 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 		cartItemElem.appendChild(itemContainer), cartItemElem.appendChild(detailsContainer);
 		checkoutCart.appendChild(cartItemElem);
 	}
+
 	subtotalContainer.appendChild(subtotalLabel), subtotalContainer.appendChild(subtotalElem);
-	const mainPage = document.getElementsByTagName("main")[0];
-	mainPage.appendChild(checkoutCart), mainPage.appendChild(subtotalContainer), mainPage.appendChild(orderButton);
+	mainContent.appendChild(checkoutCart), mainContent.appendChild(subtotalContainer), mainContent.appendChild(orderButton);
 	updateTotal();
 });
-
-const paymentModal = buildPaymentModal();
+else mainContent.append(noItems);
