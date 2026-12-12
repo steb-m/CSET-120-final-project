@@ -34,6 +34,20 @@ const updateTotal = () => {
 	}
 
 	updateTotal();
+}, loadRequests = () => {
+	const requestsContainer = document.createElement("div"),
+	requestsBox = document.createElement("div"),
+	requestsTitle = document.createElement("h1"),
+	requestsInput = document.createElement("input");
+
+	requestsContainer.id = "requests-container";
+	requestsBox.id = "requests-box";
+	requestsTitle.id = "requests-title", requestsTitle.textContent = "Requests";
+	requestsInput.id = "requests-input", requestsInput.placeholder = "Specify requests here", requestsInput.type = "text";
+
+	requestsBox.appendChild(requestsTitle), requestsBox.appendChild(requestsInput);
+	requestsContainer.appendChild(requestsBox);
+	mainContent.appendChild(requestsContainer);
 }, createLabeledInput = ({ id, label, placeholder, maxLength }) => {
 	const wrapper = document.createElement("div"),
 	labelEl = document.createElement("label"),
@@ -143,11 +157,14 @@ const updateTotal = () => {
 
 if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json()).then(data => {
 	const checkoutCart = document.createElement("ul"),
+	requestButton = document.createElement("button"),
 	orderButton = document.createElement("button"),
 	subtotalContainer = document.createElement("div"),
 	subtotalLabel = document.createElement("label"),
 	subtotalElem = document.createElement("p");
 	checkoutCart.id = "checkout-cart";
+	requestButton.className = "btn", requestButton.id = "request-button", requestButton.textContent = "Requests";
+	requestButton.setAttribute("onclick", "loadRequests();");
 	orderButton.className = "btn", orderButton.id = "order-button", orderButton.textContent = "Order";
 	orderButton.setAttribute("onclick", `buildPaymentModal();`);
 	subtotalContainer.id = "subtotal-container";
@@ -179,7 +196,8 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 	}
 
 	subtotalContainer.appendChild(subtotalLabel), subtotalContainer.appendChild(subtotalElem);
-	mainContent.appendChild(checkoutCart), mainContent.appendChild(subtotalContainer), mainContent.appendChild(orderButton);
+	mainContent.appendChild(checkoutCart), mainContent.appendChild(subtotalContainer),
+	mainContent.appendChild(requestButton), mainContent.appendChild(orderButton);
 	updateTotal();
 });
 else mainContent.append(noItems);

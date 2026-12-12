@@ -74,10 +74,42 @@ main {
 	border: none;
 	font-size: 150%;
 	margin-top: 8px;
+} div#requests-container {
+	animation: fadeIn 333.333ms;
+	backdrop-filter: blur(4px);
+	background-color: #03071ea6;
+	inset: 0;
+	padding: 16px;
+	position: fixed;
+	z-index: 100;
+} div#requests-box {
+	animation: fadeSlideUp 333.333ms;
+	background-color: #7f1f1f;
+	border: 1px solid goldenrod;
+	border-radius: 15px;
+	box-shadow: 0 12px 28px #00000080;
+	gap: 12px;
+	justify-self: center;
+	max-height: calc(100vh - 32px);
+	max-width: 640px;
+	min-height: 256px;
+	padding: 24px;
+	width: 100%;
+	z-index: 101;
+} h1#requests-title {
+	color: #fff;
+	font-family: "Bitter", serif;
+	font-size: clamp(1.75rem, 6vw, 2.5rem);
+	font-weight: bold;
+} input#requests-input {
+	font-size: 125%;
+	height: 66.667%;
+	text-align: top;
+	width: 100%;
 } button#order-button {
 	border: none;
 	display: block;
-	margin-top: 64px;
+	margin-top: 8px;
 	justify-self: center;
 } div#payment-modal {
 	align-items: center;
