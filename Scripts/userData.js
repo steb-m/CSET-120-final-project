@@ -79,20 +79,13 @@ function resetUserProfiles() {
 }
 
 function loadCurrentUser() {
-    const raw = localStorage.getItem("currentUser");
-    if (!raw) return null;
+    const response = localStorage.getItem("currentUser");
+    if (!response) return null;
 
     try {
-        const data = JSON.parse(raw);
+        const data = JSON.parse(response);
         if (!data || !data.email) return null;
-
-        return new UserProfile(
-            data.email,
-            data.firstName || "",
-            data.lastName || "",
-            data.password || "",
-            Boolean(data.admin)
-        );
+        return new UserProfile(data.email, data.firstName || "", data.lastName || "", data.password || "", data.admin);
     } catch (err) {
         console.error("Failed to parse currentUser from localStorage:", err);
         localStorage.removeItem("currentUser");

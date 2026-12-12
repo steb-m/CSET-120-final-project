@@ -83,15 +83,15 @@ const INITIAL_MENU = {
 let menu = getSavedMenu();
 
 function getSavedMenu() {
-	const raw = localStorage.getItem('menuData');
-	if (!raw) {
+	const response = localStorage.getItem('menuData');
+	if (!response) {
 		const copy = JSON.parse(JSON.stringify(INITIAL_MENU));
 		localStorage.setItem('menuData', JSON.stringify(copy));
 		return copy;
 	}
 
 	try {
-		const parsed = JSON.parse(raw);
+		const parsed = JSON.parse(response);
 		if (Array.isArray(parsed?.items)) return parsed;
 	} catch (e) {
 		console.warn('Bad menuData in localStorage, resetting to default:', e);
@@ -109,7 +109,7 @@ function saveMenu() {
 function currentUserIsAdmin() {
 	const email = localStorage.getItem('email')?.trim().toLowerCase();
 	if (!email) return false;
-	return Boolean(users.get(email)?.getAdminStatus());
+	return Boolean(users?.get(email)?.isAdmin?.());
 }
 
 function refreshMenuViews() {
@@ -154,6 +154,7 @@ function renderAdminBanner() {
 
 		menu.items.push({title: dishTitle, price: dishPrice, description: dishDesc, image: dishImage, category: dishCategory});
 		saveMenu();
+		form.reset();
 		refreshMenuViews();
 	});
 
@@ -176,13 +177,14 @@ function renderAdminBanner() {
 		delBtn.addEventListener('click', () => {
 			menu.items.splice(idx, 1);
 			saveMenu();
-            refreshMenuViews();
-        });
+			refreshMenuViews();
+		});
 
 		row.append(text, delBtn);
 		list.appendChild(row);
 	});
 
 	banner.append(title, form, listHeading, list);
-	document.body?.appendChild(banner);
+	document.body.appendChild(banner);
 }
+renderAdminBanner();
