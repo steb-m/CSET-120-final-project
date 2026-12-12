@@ -22,9 +22,6 @@ function updateAuthDisplay() {
     const user = typeof loadCurrentUser === "function" ? loadCurrentUser() : null;
     const isLoggedIn = Boolean(user);
     const isAdmin = isLoggedIn && typeof user.isAdmin === "function" && user.isAdmin();
-
-    const navLinks = document.getElementById("nav-links");
-    const authMenu = document.getElementById("auth-menu");
     const signInLink = document.getElementById("sign-in");
     const logoutMenu = document.getElementById("logout-menu");
     const logOutButton = document.getElementById("log-out");
@@ -33,21 +30,6 @@ function updateAuthDisplay() {
     const bannerEmail = document.getElementById("banner-email");
 
     let adminNavItem = document.getElementById("admin-nav-item");
-    if (!adminNavItem && navLinks) {
-        adminNavItem = document.createElement("li");
-        adminNavItem.id = "admin-nav-item";
-
-        const adminLink = document.createElement("a");
-        adminLink.id = "admin-link";
-        adminLink.textContent = "Admin Portal";
-        adminNavItem.appendChild(adminLink);
-
-        if (authMenu && authMenu.parentNode === navLinks) {
-            navLinks.insertBefore(adminNavItem, authMenu);
-        } else {
-            navLinks.appendChild(adminNavItem);
-        }
-    }
 
     if (adminNavItem) {
         adminNavItem.hidden = !isAdmin;
