@@ -4,12 +4,15 @@ noItems.id = "no-items", noItems.textContent = "You have no items in the cart!";
 const updateTotal = () => {
 	const cartDetails = document.getElementsByClassName("details-container");
 	let totalPrice = 0;
+
 	for (const cartDetail of cartDetails) {
 		totalPrice += Number(cartDetail.getElementsByClassName("item-price")[0].textContent.substring(1)) * cartDetail.getElementsByClassName("quantity-select")[0].value;
 	}
+
 	document.getElementById("subtotal").textContent = `$${totalPrice.toFixed(2)}`;
 }, removeFromCart = (item) => {
 	cart.splice(cart.indexOf(item.getElementsByClassName("item-title")[0].textContent), 1);
+
 	if (cart.length === 0) {
 		document.getElementById("checkout-cart").remove();
 		document.getElementById("subtotal-container").remove();
@@ -18,25 +21,31 @@ const updateTotal = () => {
 		noItems.id = "no-items", noItems.textContent = "You have no items in the cart!";
 		mainContent.append(noItems);
 	} else updateTotal();
+
 	updateCart();
 	item.remove();
 }, updateQuantity = (input) => {
 	const inputValue = Number(input.value), inputMax = Number(input.max);
+
 	if (inputValue > inputMax) input.value = inputMax;
 	else {
 		const inputMin = Number(input.min);
 		if (inputValue < inputMin) input.value = inputMin;
 	}
+
 	updateTotal();
 }, createLabeledInput = ({ id, label, placeholder, maxLength }) => {
 	const wrapper = document.createElement("div"),
 	labelEl = document.createElement("label"),
 	inputEl = document.createElement("input");
-	wrapper.append(labelEl, inputEl);
+
 	wrapper.className = "payment-input-wrapper";
 	labelEl.className = "payment-input-label", labelEl.htmlFor = id, labelEl.textContent = label;
 	inputEl.className = "payment-input", inputEl.id = id, inputEl.placeholder = placeholder, inputEl.required = true, inputEl.type = "text";
 	if (maxLength) inputEl.maxLength = maxLength;
+
+	wrapper.append(labelEl, inputEl);
+
 	return { wrapper, inputEl };
 }, formatCardNumber = (value) => {
 	const digitsOnly = value.replace(/\D/g, "").slice(0, 16), groups = digitsOnly.match(/.{1,4}/g);
@@ -150,6 +159,7 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 		itemContainer = document.createElement("span"), detailsContainer = document.createElement("span"), itemImgElem = document.createElement("img"),
 		itemTitleElem = document.createElement("h2"), itemPriceElem = document.createElement("p"), quantitySelect = document.createElement("input"),
 		removeButton = document.createElement("button");
+
 		cartItemElem.className = "cart-item";
 		itemContainer.className = "item-container";
 		detailsContainer.className = "details-container";
@@ -161,6 +171,7 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 		quantitySelect.setAttribute("onchange", "updateQuantity(this);");
 		removeButton.className = "remove-button", removeButton.textContent = "Remove",
 		removeButton.setAttribute("onclick", "removeFromCart(this.parentNode.parentNode);");
+
 		itemContainer.appendChild(itemImgElem), itemContainer.appendChild(itemTitleElem);
 		detailsContainer.appendChild(itemPriceElem), detailsContainer.appendChild(quantitySelect), detailsContainer.appendChild(removeButton);
 		cartItemElem.appendChild(itemContainer), cartItemElem.appendChild(detailsContainer);
