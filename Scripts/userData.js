@@ -102,3 +102,19 @@ function clearCurrentUser() {
 }
 
 let users = loadUsers();
+
+function currentUserIsAdmin() {
+	
+		let currentUser = loadCurrentUser();
+		if (currentUser?.email) {
+			let email = currentUser.email.trim().toLowerCase();
+			if (users.has(email)) {
+				return users.get(email).isAdmin();
+			}
+			return currentUser.isAdmin();
+		}
+	
+	let email = localStorage.getItem('email')?.trim().toLowerCase();
+	if (!email) return false;
+	return Boolean(users.get(email).isAdmin());
+}
