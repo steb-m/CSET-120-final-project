@@ -79,6 +79,76 @@ main {
 	display: block;
 	margin-top: 8px;
 	justify-self: center;
+} div#payment-modal {
+	align-items: center;
+	backdrop-filter: blur(4px);
+	background-color: #230000c6;
+	display: none;
+	inset: 0;
+	justify-content: center;
+	padding: 16px;
+	position: fixed;
+	z-index: 200;
+} div#payment-card {
+	background: linear-gradient(145deg, #541414, #2b0b0b);
+	border: 2px solid goldenrod;
+	border-radius: 14px;
+	box-shadow: 0 18px 50px #0000008c;
+	box-sizing: border-box;
+	color: #fff4d6;
+	font-family: "Arial", sans-serif;
+	max-width: 360px;
+	padding: 24px;
+	width: 100%;
+} div#payment-header {
+	align-items: center;
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 12px;
+} h3#payment-heading {
+	color: goldenrod;
+	margin: 0;
+} button#close-button {
+	aspect-ratio: 1;
+	background-color: #7b1717;
+	border: 1px solid goldenrod;
+	border-radius: 6px;
+	color: #fff4d6;
+	cursor: pointer;
+	padding: 5px 7.5px;
+	vertical-align: baseline;
+} p#total-line {
+	background-color: #00000038;
+	border-radius: 7px;
+	margin: 0 0 14px;
+	padding: 10px 12px;
+} strong#total {
+	color: goldenrod;
+} div.payment-input-wrapper {
+	margin-bottom: 10px;
+} label.payment-input-label {
+	display: block;
+	font-size: 14px;
+	margin-bottom: 4px;
+} input.payment-input {
+	box-sizing: border-box;
+	padding: 8px;
+	width: 100%;
+} p#error {
+	color: #f77;
+	display: none;
+	font-size: 13px;
+	margin: 6px 0;
+} button#payment-button {
+	background-color: goldenrod;
+	border: 1px solid goldenrod;
+	border-radius: 7px;
+	color: #3b1010;
+	cursor: pointer;
+	font-weight: bold;
+	margin-top: 6px;
+	padding: 10px;
+	width: 100%;
 } /* Engine-dependent properties
 WebKit (Chromium, Safari) */
 input.quantity-select::-webkit-inner-spin-button, input.quantity-select::-webkit-outer-spin-button {
