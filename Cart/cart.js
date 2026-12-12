@@ -124,7 +124,7 @@ const updateTotal = () => {
 	totalValue.id = "total", totalValue.textContent = document.getElementById("subtotal").textContent;
 	form.append(nameField.wrapper, numberField.wrapper, expField.wrapper, cvcField.wrapper, errorMsg, payBtn);
 	errorMsg.id = "error";
-	payBtn.id = "payment-button", payBtn.textContent = "Submit payment", payBtn.type = "submit";
+	payBtn.className = "btn", payBtn.id = "payment-button", payBtn.textContent = "Submit payment", payBtn.type = "submit";
 
 	numberField.inputEl.addEventListener("input", (e) => { e.target.value = formatCardNumber(e.target.value); });
 	expField.inputEl.addEventListener("input", (e) => { e.target.value = formatExpiry(e.target.value); });

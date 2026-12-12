@@ -185,10 +185,12 @@ main {
 	border-radius: 7px;
 	color: #3b1010;
 	cursor: pointer;
+	display: block;
+	font-size: 125%;
 	font-weight: bold;
-	margin-top: 6px;
+	justify-self: center;
+	margin-top: 16px;
 	padding: 10px;
-	width: 100%;
 } h4#payment-done-title {
 	color: goldenrod;
 	font-size: 200%;
