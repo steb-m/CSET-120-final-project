@@ -29,16 +29,6 @@ function updateAuthDisplay() {
     const bannerName = document.getElementById("banner-name");
     const bannerEmail = document.getElementById("banner-email");
 
-    let adminNavItem = document.getElementById("admin-nav-item");
-
-    if (adminNavItem) {
-        adminNavItem.hidden = !isAdmin;
-        const adminLink = document.getElementById("admin-link");
-        if (adminLink && isAdmin) {
-            adminLink.href = `${getSitePrefix()}SignIn/managerSignin.html`;
-        }
-    }
-
     if (signInLink) {
         signInLink.hidden = isLoggedIn;
     }

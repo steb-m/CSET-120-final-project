@@ -112,3 +112,15 @@ elements.registerBtn.addEventListener("click", () => {
     isRegisterMode = !isRegisterMode;
     toggleRegistrationFields(isRegisterMode);
 });
+
+function onSignOut() {
+    clearCurrentUser();
+    localStorage.removeItem("email");
+    localStorage.removeItem("password");
+    localStorage.removeItem("isAdmin");
+    localStorage.removeItem("firstName");
+    localStorage.removeItem("lastName");
+    localStorage.removeItem("currentUser");
+    
+    updateAuthDisplay();
+}

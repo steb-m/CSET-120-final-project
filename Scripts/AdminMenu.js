@@ -104,7 +104,7 @@ function renderAdminBanner() {
 			editingItemId = null;
 		} else {
 			menu.items.push({
-				id: crypto.randomUUID(),
+				id: crypto.randomUUID(), //random number generator for unique id
 				title: dishTitle,
 				price: dishPrice,
 				description: dishDescription,

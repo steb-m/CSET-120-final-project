@@ -90,7 +90,7 @@
 	padding: 5px 10px;
 	position: relative;
 	text-decoration: none;
-	font-family: 
+	font-family: "Dosis", system-ui;
 } #nav-links p {
 	margin-top: -5px;
 } #nav-links a:after {
@@ -116,3 +116,11 @@
 	bottom: 0;
 	pointer-events: none;
 }
+
+@media (max-width: 768px) {
+	#nav-links {
+		flex-direction: column;
+		align-items: center;
+	}
+
+	
