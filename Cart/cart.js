@@ -16,6 +16,7 @@ const updateTotal = () => {
 	if (cart.length === 0) {
 		document.getElementById("checkout-cart").remove();
 		document.getElementById("subtotal-container").remove();
+		document.getElementById("requests-button").remove();
 		document.getElementById("order-button").remove();
 		const noItems = document.createElement("h2");
 		noItems.id = "no-items", noItems.textContent = "You have no items in the cart!";
@@ -87,7 +88,6 @@ const updateTotal = () => {
 	card = document.createElement("div"),
 	header = document.createElement("div"),
 	heading = document.createElement("h3"),
-	closeBtn = document.createElement("button"),
 	totalLine = document.createElement("p"),
 	totalValue = document.createElement("strong"),
 	form = document.createElement("form"),
@@ -114,12 +114,11 @@ const updateTotal = () => {
 	payBtn = document.createElement("button");
 
 	backdrop.id = "payment-modal";
+	backdrop.setAttribute("onclick", "if (event.target === this) this.remove();");
 	card.id = "payment-card";
 	header.id = "payment-header";
-	header.append(heading, closeBtn);
+	header.append(heading);
 	heading.id = "payment-heading", heading.textContent = "Card Payment";
-	closeBtn.id = "close-button", closeBtn.textContent = "X";
-	closeBtn.setAttribute("onclick", `document.getElementById("payment-modal").remove();`);
 	totalLine.id = "total-line";
 	totalLine.append("Total: ", totalValue);
 	totalValue.id = "total", totalValue.textContent = document.getElementById("subtotal").textContent;

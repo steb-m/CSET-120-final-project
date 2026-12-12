@@ -122,6 +122,7 @@ main {
 	margin-top: 8px;
 	justify-self: center;
 } div#payment-modal {
+	animation: fadeIn 333.333ms;
 	align-items: center;
 	backdrop-filter: blur(4px);
 	background-color: #230000c6;
@@ -132,6 +133,7 @@ main {
 	position: fixed;
 	z-index: 200;
 } div#payment-card {
+	animation: fadeSlideUp 333.333ms;
 	background: linear-gradient(145deg, #541414, #2b0b0b);
 	border: 2px solid goldenrod;
 	border-radius: 14px;
@@ -150,15 +152,6 @@ main {
 } h3#payment-heading {
 	color: goldenrod;
 	margin: 0;
-} button#close-button {
-	aspect-ratio: 1;
-	background-color: #7b1717;
-	border: 1px solid goldenrod;
-	border-radius: 6px;
-	color: #fff4d6;
-	cursor: pointer;
-	padding: 5px 7.5px;
-	vertical-align: baseline;
 } p#total-line {
 	background-color: #00000038;
 	border-radius: 7px;
