@@ -113,9 +113,9 @@ const menuCards = document.getElementsByClassName("menu-item"), showCategory = (
 
 // if user is a manager
 const email = localStorage.getItem('email');
-const user = email ? users.get(email) : null;
+const user = localStorage.getItem('currentUser') ? JSON.parse(localStorage.getItem('currentUser')) : null;
 
-if (user?.getAdminStatus()) {
+if (user.isAdmin()) {
 	const h = document.createElement('h1');
 	h.textContent = 'ijafhjklfakjlfankjlfnlfda';
 	document.body?.appendChild(h);
