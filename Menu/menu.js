@@ -1,43 +1,51 @@
 const menuTag = document.getElementsByTagName("menu")[0];
 
+function renderMenu(items) {
+	if (!menuTag) return;
+	menuTag.innerHTML = '';
+
+	for (const item of items) {
+		const menuItemElem = document.createElement('button');
+		const itemInfoElem = document.createElement('div');
+		const itemTitleElem = document.createElement('h2');
+		const itemDescElem = document.createElement('p');
+		const itemPriceElem = document.createElement('p');
+
+		const safeCategory = String(item.category || '').trim().toLowerCase().replace(/\s+/g, '-');
+		menuItemElem.className = safeCategory ? `menu-item ${safeCategory}` : 'menu-item';
+		menuItemElem.style.backgroundImage = `url("../assets/img/${item.image}")`;
+		menuItemElem.setAttribute('onclick', 'showItemDetails(this);');
+
+		itemInfoElem.className = 'item-info';
+
+		itemTitleElem.className = 'item-title';
+		itemTitleElem.textContent = item.title;
+
+		itemDescElem.className = 'item-desc';
+		itemDescElem.textContent = item.description;
+
+		itemPriceElem.className = 'item-price';
+		itemPriceElem.style.display = 'none';
+		itemPriceElem.textContent = Number(item.price).toFixed(2);
+
+		itemInfoElem.append(itemTitleElem, itemDescElem, itemPriceElem);
+		menuItemElem.appendChild(itemInfoElem);
+		menuTag.appendChild(menuItemElem);
+	}
+}
+
 async function loadMenu() {
 	try {
-		const response = await fetch("../assets/menu.json");
+		const response = await fetch('../assets/menu.json');
 		if (!response.ok) {
 			throw new Error("Couldn't load menu.");
 		}
 		const data = await response.json();
-		for (const item of data.items) {
-			const menuItemElem = document.createElement("button");
-			const itemInfoElem = document.createElement("div");
-			const itemTitleElem = document.createElement("h2");
-			const itemDescElem = document.createElement("p");
-			const itemPriceElem = document.createElement("p");
-
-			menuItemElem.className = `menu-item ${item.category}`;
-			menuItemElem.style.backgroundImage = `url("../assets/img/${item.image}")`;
-			menuItemElem.setAttribute("onclick", "showItemDetails(this);");
-
-			itemInfoElem.className = "item-info";
-
-			itemTitleElem.className = "item-title";
-			itemTitleElem.textContent = item.title;
-
-			itemDescElem.className = "item-desc";
-			itemDescElem.textContent = item.description;
-			
-			itemPriceElem.className = "item-price";
-			itemPriceElem.style.display = "none";
-			itemPriceElem.textContent = item.price;
-
-			itemInfoElem.appendChild(itemTitleElem);
-			itemInfoElem.appendChild(itemDescElem);
-			itemInfoElem.appendChild(itemPriceElem);
-			menuItemElem.appendChild(itemInfoElem);
-			menuTag.appendChild(menuItemElem);
+		if (Array.isArray(data?.items)) {
+			renderMenu(data.items);
 		}
 	} catch (error) {
-		console.error("Unable to load menu:", error);
+		console.error('Unable to load menu:', error);
 	}
 }
 
@@ -110,13 +118,3 @@ const menuCards = document.getElementsByClassName("menu-item"), showCategory = (
 	detailsContainer.appendChild(detailsBox);
 	document.body.appendChild(detailsContainer);
 };
-
-// if user is a manager
-const email = localStorage.getItem('email');
-const user = localStorage.getItem('currentUser') ? JSON.parse(localStorage.getItem('currentUser')) : null;
-
-if (user.isAdmin()) {
-	const h = document.createElement('h1');
-	h.textContent = 'ijafhjklfakjlfankjlfnlfda';
-	document.body?.appendChild(h);
-}

@@ -26,9 +26,7 @@ class UserProfile {
     }
 
     printInfo() {
-        console.log(
-            `User: ${this.getName()}\nEmail: ${this.email}\nPassword: ${this.password}\nIs an admin: ${this.admin}`
-        );
+        console.log(`User: ${this.getName()}\nEmail: ${this.email}\nPassword: ${this.password}\nIs an admin: ${this.admin}`);
     }
 }
 

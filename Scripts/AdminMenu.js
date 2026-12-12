@@ -1,6 +1,9 @@
 let menu = { items: [] };
+let editingItemId = null;
 
-async function loadMenu() {
+async function loadAdminMenu() {
+	let loadedFromFile = false;
+
 	try {
 		const response = await fetch('../assets/menu.json');
 		if (!response.ok) throw new Error(`Could not load menu.json (${response.status})`);
@@ -8,36 +11,25 @@ async function loadMenu() {
 		const savedMenu = await response.json();
 		if (!Array.isArray(savedMenu.items)) throw new Error('menu.json has no items array');
 		menu = savedMenu;
+		loadedFromFile = true;
 	} catch (error) {
 		console.warn('Using stored menu because menu.json could not be loaded:', error);
 		try {
-			menu = JSON.parse(localStorage.getItem('menuData')) || { items: [] };
+			const parsed = JSON.parse(localStorage.getItem('menuData'));
+			menu = Array.isArray(parsed?.items) ? parsed : { items: [] };
 		} catch {
 			menu = { items: [] };
 		}
 	}
 
-	localStorage.setItem('menuData', JSON.stringify(menu));
+	if (loadedFromFile || menu.items.length > 0) {
+		localStorage.setItem('menuData', JSON.stringify(menu));
+	}
 	renderAdminBanner();
 }
 
 async function saveMenu() {
-	const menuJson = JSON.stringify(menu, null, 2);
-	localStorage.setItem('menuData', menuJson);
-
-	try {
-		const response = await fetch('../assets/menu.json', {
-			method: 'PUT',
-			headers: { 'Content-Type': 'application/json' },
-			body: menuJson,
-		});
-
-		if (!response.ok) {
-			throw new Error(`Could not update menu.json (${response.status})`);
-		}
-	} catch (error) {
-		console.warn('Menu changed in this browser, but menu.json could not be rewritten:', error);
-	}
+	localStorage.setItem('menuData', JSON.stringify(menu, null, 2));
 }
 
 function refreshMenuViews() {
@@ -66,8 +58,23 @@ function renderAdminBanner() {
 		<input name="category" placeholder="Category (beef, chicken, pork, rice, seafood, soup)" required />
 		<input name="image" placeholder="Image file (optional)" />
 		<textarea name="description" rows="2" placeholder="Short description" required></textarea>
-		<button type="submit">Add Item</button>
+		<div style="display: flex; gap: 8px;">
+			<button type="submit">Add Item</button>
+			<button type="button" id="cancel-edit-btn" style="display: none;">Cancel</button>
+		</div>
 	`;
+
+	const submitButton = form.querySelector('button[type="submit"]');
+	const cancelButton = form.querySelector('#cancel-edit-btn');
+
+	function resetFormState() {
+		editingItemId = null;
+		form.reset();
+		submitButton.textContent = 'Add Item';
+		cancelButton.style.display = 'none';
+	}
+
+	cancelButton.addEventListener('click', resetFormState);
 
 	form.addEventListener('submit', async (event) => {
 		event.preventDefault();
@@ -81,16 +88,33 @@ function renderAdminBanner() {
 
 		if (!dishTitle || !Number.isFinite(dishPrice) || !dishCategory || !dishDescription) return;
 
-		menu.items.push({
-			title: dishTitle,
-			price: dishPrice,
-			description: dishDescription,
-			image: dishImage,
-			category: dishCategory,
-		});
+		if (editingItemId !== null) {
+			const targetIndex = menu.items.findIndex((entry) => entry.id === editingItemId);
+			if (targetIndex !== -1) {
+				menu.items[targetIndex] = {
+					...menu.items[targetIndex],
+					id: editingItemId,
+					title: dishTitle,
+					price: dishPrice,
+					description: dishDescription,
+					image: dishImage,
+					category: dishCategory,
+				};
+			}
+			editingItemId = null;
+		} else {
+			menu.items.push({
+				id: crypto.randomUUID(),
+				title: dishTitle,
+				price: dishPrice,
+				description: dishDescription,
+				image: dishImage,
+				category: dishCategory,
+			});
+		}
 
 		await saveMenu();
-		form.reset();
+		resetFormState();
 		refreshMenuViews();
 	});
 
@@ -100,23 +124,50 @@ function renderAdminBanner() {
 	const list = document.createElement('ul');
 	list.style.cssText = 'list-style: none; padding: 0; margin: 0;';
 
-	menu.items.forEach((item, index) => {
+	menu.items.forEach((item) => {
 		const row = document.createElement('li');
 		row.style.cssText = 'display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #fde68a;';
 
 		const text = document.createElement('span');
 		text.textContent = `${item.title} - $${Number(item.price).toFixed(2)} (${item.category})`;
 
+		const actions = document.createElement('div');
+		actions.style.cssText = 'display: flex; gap: 6px;';
+
+		const editButton = document.createElement('button');
+		editButton.type = 'button';
+		editButton.textContent = 'Edit';
+		editButton.addEventListener('click', () => {
+			editingItemId = item.id ?? null;
+			form.elements.title.value = item.title ?? '';
+			form.elements.price.value = item.price ?? '';
+			form.elements.category.value = item.category ?? '';
+			form.elements.image.value = item.image === 'default.webp' ? '' : (item.image ?? '');
+			form.elements.description.value = item.description ?? '';
+			submitButton.textContent = 'Update Item';
+			cancelButton.style.display = 'inline-block';
+			form.elements.title.focus();
+		});
+
 		const removeButton = document.createElement('button');
 		removeButton.type = 'button';
 		removeButton.textContent = 'Remove';
 		removeButton.addEventListener('click', async () => {
-			menu.items.splice(index, 1);
-			await saveMenu();
-			refreshMenuViews();
+			const currentIndex = menu.items.findIndex((entry) =>
+				item.id ? entry.id === item.id : entry === item
+			);
+			if (currentIndex !== -1) {
+				if (editingItemId && menu.items[currentIndex].id === editingItemId) {
+					resetFormState();
+				}
+				menu.items.splice(currentIndex, 1);
+				await saveMenu();
+				refreshMenuViews();
+			}
 		});
 
-		row.append(text, removeButton);
+		actions.append(editButton, removeButton);
+		row.append(text, actions);
 		list.appendChild(row);
 	});
 
@@ -124,4 +175,4 @@ function renderAdminBanner() {
 	document.body.appendChild(banner);
 }
 
-loadMenu();
+loadAdminMenu();
