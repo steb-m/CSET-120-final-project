@@ -101,11 +101,21 @@ main {
 	font-family: "Bitter", serif;
 	font-size: clamp(1.75rem, 6vw, 2.5rem);
 	font-weight: bold;
-} input#requests-input {
+} textarea#requests-input {
+	font-family: "Arial", sans-serif;
 	font-size: 125%;
-	height: 66.667%;
-	text-align: top;
+	height: 160px;
+	margin-top: 8px;
+	padding: 8px;
+	resize: none;
 	width: 100%;
+} button#requests-apply {
+	animation: none;
+	border: none;
+	display: block;
+	font-size: 150%;
+	justify-self: center;
+	margin-top: 16px;
 } button#order-button {
 	border: none;
 	display: block;

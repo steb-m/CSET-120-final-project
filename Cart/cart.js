@@ -34,18 +34,31 @@ const updateTotal = () => {
 	}
 
 	updateTotal();
+}, saveRequests = () => {
+	localStorage.setItem("request", document.getElementById("requests-input").value);
+	document.getElementById("requests-container").remove();
 }, loadRequests = () => {
 	const requestsContainer = document.createElement("div"),
 	requestsBox = document.createElement("div"),
 	requestsTitle = document.createElement("h1"),
-	requestsInput = document.createElement("input");
+	requestsInput = document.createElement("textarea"),
+	requestsApply = document.createElement("button");
 
 	requestsContainer.id = "requests-container";
 	requestsBox.id = "requests-box";
 	requestsTitle.id = "requests-title", requestsTitle.textContent = "Requests";
-	requestsInput.id = "requests-input", requestsInput.placeholder = "Specify requests here", requestsInput.type = "text";
+	requestsInput.id = "requests-input", requestsInput.placeholder = "Specify requests here";
+	requestsApply.className = "btn", requestsApply.id = "requests-apply", requestsApply.textContent = "Apply";
+	requestsApply.setAttribute("onclick", `saveRequests();`)
 
-	requestsBox.appendChild(requestsTitle), requestsBox.appendChild(requestsInput);
+	try {
+		const request = localStorage.getItem("request");
+		requestsInput.textContent = request;
+	} catch {
+		requestsInput.textContent = "";
+	}
+
+	requestsBox.appendChild(requestsTitle), requestsBox.appendChild(requestsInput), requestsBox.appendChild(requestsApply);
 	requestsContainer.appendChild(requestsBox);
 	mainContent.appendChild(requestsContainer);
 }, createLabeledInput = ({ id, label, placeholder, maxLength }) => {
