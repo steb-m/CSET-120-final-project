@@ -77,7 +77,7 @@ main {
 } button#order-button {
 	border: none;
 	display: block;
-	margin-top: 8px;
+	margin-top: 64px;
 	justify-self: center;
 } div#payment-modal {
 	align-items: center;
