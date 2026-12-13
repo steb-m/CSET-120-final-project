@@ -1,7 +1,9 @@
 main {
 	animation: fadeIn 667ms;
-	margin: 4px 2%;
+	margin: 0 2% 80px;
 } #checkout-cart {
+	background-color: #03071ea6;
+	backdrop-filter: blur(4px);
 	border: 1px solid #fff;
 	border-bottom: unset;
 	border-radius: 12px;
@@ -21,14 +23,20 @@ main {
 	height: inherit;
 } .item-title, .item-price, .quantity-select {
 	margin: 0 8px;
+} .item-title {
+	font-weight: bold;
 } .details-container {
 	float: right;
 	height: inherit;
 } .item-price, .quantity-select, .remove-button {
 	font-size: 150%;
 } .quantity-select {
-	height: 50%;
-	padding: 2px;
+	background-color: #03071e;
+	border-color: goldenrod;
+	border-radius: 5px;
+	color: #f0f0f0;
+	font-family: inherit;
+	text-align: center;
 	width: 64px;
 } .remove-button {
 	background-color: #8b0000;
@@ -51,26 +59,28 @@ main {
 	float: right;
 } #subtotal, #subtotal-header, #order-button {
 	font-size: 200%;
-} #subtotal-header {
-	margin-right: 24px;
 	font-weight: bold;
+} #subtotal-header {
+	color: #fff;
+	margin-right: 24px;
+} #subtotal {
+	margin-top: 0;
 } #order-button {
-	background-color: #ffca4b;
 	border-color: #03071e;
-	border-radius: 50px;
 	border-style: solid;
-	color: #03071e;
 	display: block;
-	font-family: inherit;
+	margin-top: 64px;
 	justify-self: center;
-	margin-top: 48px;
-	padding: 12px 28px;
-	transition: scale 333.333ms;
-} #order-button:hover {
-	cursor: pointer;
-	scale: 105%;
-	transition: scale 333.333ms;
-} #order-button:active {
-	scale: 95%;
-	transition: scale 111.111ms;
+} /* #order-button:hover {
+	transform: scale(2000%);
+	transition-duration: 2s;
+} */
+/* Browser-dependent properties
+Chromium */
+.quantity-select::-webkit-inner-spin-button, .quantity-select::-webkit-outer-spin-button {
+	opacity: 1;
+}
+/* Firefox */
+.quantity-select::-moz-focus-inner, .quantity-select::-moz-focus-outer {
+	opacity: 1;
 }

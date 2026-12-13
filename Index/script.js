@@ -1,21 +1,19 @@
-const cards = document.querySelectorAll(".flexbox-item"),
+document.addEventListener("DOMContentLoaded", () => {
+    const items = document.querySelectorAll(".flexbox-item");
 
-observerOptions = {
-	threshold: 0.15
-},
-
-cardObserver = new IntersectionObserver((entries, observer) => {
-	entries.forEach((entry) => {
-		if (entry.isIntersecting) {
-			const index = Array.from(cards).indexOf(entry.target);
-
-			setTimeout(() => {entry.target.classList.add("visible");}, index * 200);
-
-			observer.unobserve(entry.target);
-		}
-	});
-}, observerOptions);
-
-cards.forEach((card) => {
-	cardObserver.observe(card);
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+			},{threshold: 0.15}
+        );
+        items.forEach((item) => observer.observe(item));
+    } else {
+        items.forEach((item) => item.classList.add("visible"));
+    }
 });
