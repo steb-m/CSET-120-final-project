@@ -109,7 +109,7 @@ const updateTotal = () => {
 	if (inputNum < Number(paymentTipField.min)) inputNum = Number(paymentTipField.min);
 	document.getElementById("payment-tip-field").value = inputNum.toFixed(2);
 	document.getElementById("payment-tip").textContent = "$" + document.getElementById("payment-tip-field").value;
-	const paymentTotal = Number(document.getElementById("payment-subtotal").textContent.slice(1)) + Number(input);
+	const paymentTotal = Number(document.getElementById("payment-subtotal").textContent.slice(1)) + inputNum;
 	document.getElementById("payment-total").textContent = "$" + paymentTotal.toFixed(2);
 }, buildPaymentModal = () => {
 	const backdrop = document.createElement("div"),
