@@ -1,0 +1,28 @@
+{
+	"users": [
+		{
+			"email": "gavinmartin@thegoldenfork.com",
+			"firstName": "Gavin",
+			"lastName": "Martin",
+			"password": "Password",
+			"isAdmin": true,
+			"orders": []
+		},
+		{
+			"email": "jackmaher@thegoldenfork.com",
+			"firstName": "Jack",
+			"lastName": "Maher",
+			"password": "Password",
+			"isAdmin": true,
+			"orders": []
+		},
+		{
+			"email": "austinrabert@thegoldenfork.com",
+			"firstName": "Austin",
+			"lastName": "Rabert",
+			"password": "Password",
+			"isAdmin": true,
+			"orders": []
+		}
+	]
+}
