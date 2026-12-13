@@ -3,6 +3,7 @@
 		opacity: 0;
 		transform: translateY(6px);
 	}
+
 	to {
 		opacity: 1;
 		transform: translateY(0);
@@ -84,9 +85,23 @@ div.item-info {
 	width: 100%;
 }
 
+
+
 button.menu-item:hover div.item-info {
 	background-color: #03071eeb;
 	border-top-color: goldenrod;
+}
+
+.special {
+	.item-info {
+
+		background-color: #714e03a6;
+	}
+
+	item-info:hover {
+		background-color: #714e03a6;
+		border-top-color: goldenrod;
+	}
 }
 
 h2.item-title {
@@ -145,7 +160,9 @@ div#details-box {
 	z-index: 101;
 }
 
-h1#details-title, h2#details-price, p#details-desc {
+h1#details-title,
+h2#details-price,
+p#details-desc {
 	color: #fff8e7;
 	margin: 0;
 }
@@ -191,7 +208,8 @@ button.cart-button:active {
 	scale: 0.95;
 }
 
-.hidden-cust h3, .hidden-cust p {
+.hidden-cust h3,
+.hidden-cust p {
 	color: #03071e;
 	font-family: "Dosis", system-ui, sans-serif;
 	margin: 8px 0;

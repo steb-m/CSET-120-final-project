@@ -1,4 +1,4 @@
-const menuTag = document.getElementsByTagName("menu")[0];
+const menuTag = document.querySelector("menu")
 
 function renderMenu(items) {
 	if (!menuTag) return;
@@ -30,7 +30,14 @@ function renderMenu(items) {
 
 		itemInfoElem.append(itemTitleElem, itemDescElem, itemPriceElem);
 		menuItemElem.appendChild(itemInfoElem);
-		menuTag.appendChild(menuItemElem);
+		if (item.type == "special") {
+			menuItemElem.classList.add("special")
+			itemTitleElem.textContent = "SPECIAL - " + itemTitleElem.textContent
+			menuTag.prepend(menuItemElem)
+		}else{
+			menuTag.appendChild(menuItemElem);
+		}
+		
 	}
 }
 
@@ -72,11 +79,11 @@ const menuCards = document.getElementsByClassName("menu-item"), showCategory = (
 	button.textContent = "Add to Cart";
 }, showItemDetails = (button) => {
 	const detailsContainer = document.createElement("div"),
-	detailsBox = document.createElement("div"),
-	detailsTitle = document.createElement("h1"),
-	detailsPrice = document.createElement("h2"),
-	detailsDesc = document.createElement("p"),
-	cartButton = document.createElement("button");
+		detailsBox = document.createElement("div"),
+		detailsTitle = document.createElement("h1"),
+		detailsPrice = document.createElement("h2"),
+		detailsDesc = document.createElement("p"),
+		cartButton = document.createElement("button");
 
 	detailsContainer.id = "details-container";
 	detailsContainer.setAttribute("onclick", "if (event.target === this) this.remove();");
