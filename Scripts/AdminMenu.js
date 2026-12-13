@@ -1,115 +1,35 @@
-const INITIAL_MENU = {
-	items: [
-		{
-			title: 'Beef & Broccoli',
-			price: 8.99,
-			description: 'Tender beef and crisp broccoli tossed in a savory garlic-soy sauce.',
-			image: 'beefAndBroccoli.webp',
-			category: 'beef',
-		},
-		{
-			title: 'Beef Chow Fun',
-			price: 7.99,
-			description: 'Smoky rice noodles stir-fried with tender beef and fresh scallions.',
-			image: 'beefChowFun.webp',
-			category: 'beef',
-		},
-		{
-			title: 'Beef Lo Mein',
-			price: 9.99,
-			description: 'This is a bowl of beef lo mein.',
-			image: 'beefLoMein.webp',
-			category: 'beef',
-		},
-		{
-			title: 'Char Siu Pork',
-			price: 5.99,
-			description: 'Barbecue-glazed pork roasted until tender, juicy, and caramelized.',
-			image: 'charSiuPork.webp',
-			category: 'pork',
-		},
-		{
-			title: 'Chicken Lo Mein',
-			price: 6.99,
-			description: 'Stir-fried egg noodles with tender chicken, crisp vegetables, and a savory garlic-soy glaze.',
-			image: 'chickenLoMein.jpg',
-			category: 'chicken',
-		},
-		{
-			title: 'Vegetable Fried Rice',
-			price: 4.69,
-			description: 'Fluffy rice tossed with garden vegetables, egg, and a touch of sesame.',
-			image: 'friedRice.webp',
-			category: 'rice',
-		},
-		{
-			title: 'Kung Pao Chicken',
-			price: 7.49,
-			description: 'Wok-seared chicken, peanuts, and peppers in a lively sweet-and-spicy sauce.',
-			image: 'kungPaoChicken.webp',
-			category: 'chicken',
-		},
-		{
-			title: 'Orange Chicken',
-			price: 7.69,
-			description: 'Crispy chicken glazed with a bright, sweet orange sauce.',
-			image: 'orangeChicken.webp',
-			category: 'chicken',
-		},
-		{
-			title: 'Pork Dumplings',
-			price: 5.79,
-			description: 'Juicy pork dumplings with ginger and scallions, served with tangy dipping sauce.',
-			image: 'porkDumpling.webp',
-			category: 'pork',
-		},
-		{
-			title: 'Shrimp Lo Mein',
-			price: 8.49,
-			description: 'Soft noodles and plump shrimp tossed with crisp vegetables in savory sauce.',
-			image: 'shrimpLoMein.webp',
-			category: 'seafood',
-		},
-		{
-			title: 'Hot & Sour Soup',
-			price: 4.69,
-			description: 'A warming, tangy broth with tofu, mushrooms, and a gentle peppery kick.',
-			image: 'sourSoup.webp',
-			category: 'soup',
-		},
-	],
-};
+let menu = { items: [] };
+let editingItemId = null;
 
-let menu = getSavedMenu();
-
-function getSavedMenu() {
-	const raw = localStorage.getItem('menuData');
-	if (!raw) {
-		const copy = JSON.parse(JSON.stringify(INITIAL_MENU));
-		localStorage.setItem('menuData', JSON.stringify(copy));
-		return copy;
-	}
+async function loadAdminMenu() {
+	let loadedFromFile = false;
 
 	try {
-		const parsed = JSON.parse(raw);
-		if (Array.isArray(parsed?.items)) return parsed;
-	} catch (e) {
-		console.warn('Bad menuData in localStorage, resetting to default:', e);
+		const response = await fetch('../assets/menu.json');
+		if (!response.ok) throw new Error(`Could not load menu.json (${response.status})`);
+
+		const savedMenu = await response.json();
+		if (!Array.isArray(savedMenu.items)) throw new Error('menu.json has no items array');
+		menu = savedMenu;
+		loadedFromFile = true;
+	} catch (error) {
+		console.warn('Using stored menu because menu.json could not be loaded:', error);
+		try {
+			const parsed = JSON.parse(localStorage.getItem('menuData'));
+			menu = Array.isArray(parsed?.items) ? parsed : { items: [] };
+		} catch {
+			menu = { items: [] };
+		}
 	}
 
-	const fallback = JSON.parse(JSON.stringify(INITIAL_MENU));
-	localStorage.setItem('menuData', JSON.stringify(fallback));
-	return fallback;
+	if (loadedFromFile || menu.items.length > 0) {
+		localStorage.setItem('menuData', JSON.stringify(menu));
+	}
+	renderAdminBanner();
 }
 
-function saveMenu() {
-	localStorage.setItem('menuData', JSON.stringify(menu));
-}
-
-function currentUserIsAdmin() {
-	const email = localStorage.getItem('email')?.trim().toLowerCase();
-	if (!email) return false;
-	return Boolean(users.get(email)?.getAdminStatus());
+async function saveMenu() {
+	localStorage.setItem('menuData', JSON.stringify(menu, null, 2));
 }
 
 function refreshMenuViews() {
@@ -125,7 +45,7 @@ function renderAdminBanner() {
 
 	const banner = document.createElement('div');
 	banner.id = 'admin-banner';
-	banner.style.cssText = 'border: 2px solid #d97706; background: #fffbeb; padding: 16px; margin: 16px 0;';
+	banner.style.cssText = 'border: 2px solid #d97706; background: #fffbeb; padding: 16px; margin: 16px auto; width: 50%; max-width: 600px; box-sizing: border-box; display: block;';
 
 	const title = document.createElement('h2');
 	title.textContent = 'Manage Menu Items';
@@ -138,22 +58,63 @@ function renderAdminBanner() {
 		<input name="category" placeholder="Category (beef, chicken, pork, rice, seafood, soup)" required />
 		<input name="image" placeholder="Image file (optional)" />
 		<textarea name="description" rows="2" placeholder="Short description" required></textarea>
-		<button type="submit">Add Item</button>
+		<div style="display: flex; gap: 8px;">
+			<button type="submit">Add Item</button>
+			<button type="button" id="cancel-edit-btn" style="display: none;">Cancel</button>
+		</div>
 	`;
 
-	form.addEventListener('submit', (e) => {
-		e.preventDefault();
+	const submitButton = form.querySelector('button[type="submit"]');
+	const cancelButton = form.querySelector('#cancel-edit-btn');
+
+	function resetFormState() {
+		editingItemId = null;
+		form.reset();
+		submitButton.textContent = 'Add Item';
+		cancelButton.style.display = 'none';
+	}
+
+	cancelButton.addEventListener('click', resetFormState);
+
+	form.addEventListener('submit', async (event) => {
+		event.preventDefault();
+
 		const data = new FormData(form);
 		const dishTitle = String(data.get('title') || '').trim();
-		const dishPrice = parseFloat(data.get('price'));
+		const dishPrice = Number(data.get('price'));
 		const dishCategory = String(data.get('category') || '').trim().toLowerCase();
 		const dishImage = String(data.get('image') || '').trim() || 'default.webp';
-		const dishDesc = String(data.get('description') || '').trim();
+		const dishDescription = String(data.get('description') || '').trim();
 
-		if (!dishTitle || Number.isNaN(dishPrice) || !dishCategory || !dishDesc) return;
+		if (!dishTitle || !Number.isFinite(dishPrice) || !dishCategory || !dishDescription) return;
 
-		menu.items.push({title: dishTitle, price: dishPrice, description: dishDesc, image: dishImage, category: dishCategory});
-		saveMenu();
+		if (editingItemId !== null) {
+			const targetIndex = menu.items.findIndex((entry) => entry.id === editingItemId);
+			if (targetIndex !== -1) {
+				menu.items[targetIndex] = {
+					...menu.items[targetIndex],
+					id: editingItemId,
+					title: dishTitle,
+					price: dishPrice,
+					description: dishDescription,
+					image: dishImage,
+					category: dishCategory,
+				};
+			}
+			editingItemId = null;
+		} else {
+			menu.items.push({
+				id: crypto.randomUUID(), //random number generator for unique id
+				title: dishTitle,
+				price: dishPrice,
+				description: dishDescription,
+				image: dishImage,
+				category: dishCategory,
+			});
+		}
+
+		await saveMenu();
+		resetFormState();
 		refreshMenuViews();
 	});
 
@@ -163,26 +124,55 @@ function renderAdminBanner() {
 	const list = document.createElement('ul');
 	list.style.cssText = 'list-style: none; padding: 0; margin: 0;';
 
-	menu.items.forEach((item, idx) => {
+	menu.items.forEach((item) => {
 		const row = document.createElement('li');
 		row.style.cssText = 'display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #fde68a;';
 
 		const text = document.createElement('span');
 		text.textContent = `${item.title} - $${Number(item.price).toFixed(2)} (${item.category})`;
 
-		const delBtn = document.createElement('button');
-		delBtn.type = 'button';
-		delBtn.textContent = 'Remove';
-		delBtn.addEventListener('click', () => {
-			menu.items.splice(idx, 1);
-			saveMenu();
-            refreshMenuViews();
-        });
+		const actions = document.createElement('div');
+		actions.style.cssText = 'display: flex; gap: 6px;';
 
-		row.append(text, delBtn);
+		const editButton = document.createElement('button');
+		editButton.type = 'button';
+		editButton.textContent = 'Edit';
+		editButton.addEventListener('click', () => {
+			editingItemId = item.id ?? null;
+			form.elements.title.value = item.title ?? '';
+			form.elements.price.value = item.price ?? '';
+			form.elements.category.value = item.category ?? '';
+			form.elements.image.value = item.image === 'default.webp' ? '' : (item.image ?? '');
+			form.elements.description.value = item.description ?? '';
+			submitButton.textContent = 'Update Item';
+			cancelButton.style.display = 'inline-block';
+			form.elements.title.focus();
+		});
+
+		const removeButton = document.createElement('button');
+		removeButton.type = 'button';
+		removeButton.textContent = 'Remove';
+		removeButton.addEventListener('click', async () => {
+			const currentIndex = menu.items.findIndex((entry) =>
+				item.id ? entry.id === item.id : entry === item
+			);
+			if (currentIndex !== -1) {
+				if (editingItemId && menu.items[currentIndex].id === editingItemId) {
+					resetFormState();
+				}
+				menu.items.splice(currentIndex, 1);
+				await saveMenu();
+				refreshMenuViews();
+			}
+		});
+
+		actions.append(editButton, removeButton);
+		row.append(text, actions);
 		list.appendChild(row);
 	});
 
 	banner.append(title, form, listHeading, list);
-	document.body?.appendChild(banner);
+	document.body.appendChild(banner);
 }
+
+loadAdminMenu();
