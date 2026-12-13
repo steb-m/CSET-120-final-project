@@ -17,3 +17,36 @@ document.addEventListener("DOMContentLoaded", () => {
         items.forEach((item) => item.classList.add("visible"));
     }
 });
+
+const signOutButton = document.getElementById("sign-out");
+const signInButton = document.getElementById("sign-in");
+
+if (signOutButton) {
+    signOutButton.addEventListener("click", async function (event) {
+        event.preventDefault();
+
+        if (typeof window.signOut === "function") {
+            await window.signOut();
+        }
+
+        const sessionKeys = [
+            "currentUser",
+            "loggedInUser",
+            "currentUserData",
+            "authUser",
+            "signedIn",
+            "isLoggedIn",
+            "user"
+        ];
+
+        sessionKeys.forEach(function (key) {
+            localStorage.removeItem(key);
+            sessionStorage.removeItem(key);
+        });
+
+        const userBanner = document.getElementById("user-banner");
+        if (userBanner) {
+            userBanner.hidden = true;
+        }
+    });
+}
