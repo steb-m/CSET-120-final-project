@@ -48,7 +48,6 @@ async function loadMenu() {
 		console.error('Unable to load menu:', error);
 	}
 }
-
 void loadMenu();
 const menuCards = document.getElementsByClassName("menu-item"), showCategory = (category) => {
 	if (category === "all") {
@@ -59,31 +58,28 @@ const menuCards = document.getElementsByClassName("menu-item"), showCategory = (
 		}
 	}
 }, addToCart = (button) => {
-	const title = document.getElementById("details-title").textContent;
-	cart.push(title);
+	cart.push(document.getElementById("details-title").textContent);
 	updateCart();
 	button.setAttribute("onclick", "removeFromCart(this);");
+	button.style.animation = "none";
 	button.textContent = "Remove from Cart";
 }, removeFromCart = (button) => {
-	const title = document.getElementById("details-title").textContent;
-	const index = cart.indexOf(title);
+	const index = cart.indexOf(document.getElementById("details-title").textContent);
 	if (index !== -1) cart.splice(index, 1);
 	updateCart();
 	button.setAttribute("onclick", "addToCart(this);");
+	button.style.animation = "pulseGlow 2.5s infinite";
 	button.textContent = "Add to Cart";
 }, showItemDetails = (button) => {
-	const detailsContainer = document.createElement("div");
-	const detailsBox = document.createElement("div");
-	const detailsTitle = document.createElement("h1");
-	const detailsPrice = document.createElement("h2");
-	const detailsDesc = document.createElement("p");
-	const cartButton = document.createElement("button");
-
-
-
+	const detailsContainer = document.createElement("div"),
+	detailsBox = document.createElement("div"),
+	detailsTitle = document.createElement("h1"),
+	detailsPrice = document.createElement("h2"),
+	detailsDesc = document.createElement("p"),
+	cartButton = document.createElement("button");
 
 	detailsContainer.id = "details-container";
-	detailsContainer.setAttribute("onclick", `if (event.target === this) this.remove();`);
+	detailsContainer.setAttribute("onclick", "if (event.target === this) this.remove();");
 
 	detailsBox.id = "details-box";
 
@@ -98,22 +94,15 @@ const menuCards = document.getElementsByClassName("menu-item"), showCategory = (
 
 	cartButton.className = "cart-button btn";
 	if (cart.includes(detailsTitle.textContent)) {
-		cartButton.textContent = "Remove from Cart";
+		cartButton.style.animation = "none", cartButton.textContent = "Remove from Cart";
 		cartButton.setAttribute("onclick", "removeFromCart(this);");
 	} else {
-		cartButton.textContent = "Add to Cart";
+		cartButton.style.animation = "pulseGlow 2.5s infinite", cartButton.textContent = "Add to Cart";
 		cartButton.setAttribute("onclick", "addToCart(this);");
 	}
 
-	detailsContainer.style.margin = "0 auto";
-	detailsBox.style.margin = "0 auto";
-	cartButton.style.display = "block";
-	cartButton.style.margin = "0 auto";
-
-	detailsBox.appendChild(detailsTitle);
-	detailsBox.appendChild(detailsPrice);
-	detailsBox.appendChild(detailsDesc);
-	detailsBox.appendChild(cartButton);
+	detailsBox.appendChild(detailsTitle), detailsBox.appendChild(detailsPrice);
+	detailsBox.appendChild(detailsDesc), detailsBox.appendChild(cartButton);
 
 	detailsContainer.appendChild(detailsBox);
 	document.body.appendChild(detailsContainer);
