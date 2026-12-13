@@ -38,6 +38,7 @@ main {
 	background-color: #03071e;
 	border-color: goldenrod;
 	border-radius: 5px;
+	border-style: solid;
 	color: #f0f0f0;
 } input.quantity-select {
 	font-family: inherit;
