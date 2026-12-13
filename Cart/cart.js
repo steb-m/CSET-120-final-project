@@ -83,14 +83,23 @@ const updateTotal = () => {
 	const digits = value.replace(/\D/g, "").slice(0, 4);
 	if (digits.length <= 2) return digits;
 	return `${digits.slice(0, 2)}/${digits.slice(2)}`;
+}, toggleTip = (input) => {
+	if (input.checked) {
+		const tipPercentage = .2, tipAmount = (Number(document.getElementById("subtotal").textContent.slice(1)) * tipPercentage).toFixed(2);
+		console.log(tipAmount);
+	}
 }, buildPaymentModal = () => {
 	const backdrop = document.createElement("div"),
 	card = document.createElement("div"),
 	header = document.createElement("div"),
 	heading = document.createElement("h3"),
+	totalContainer = document.createElement("div"),
 	subtotalLine = document.createElement("p"),
 	tipLine = document.createElement("p"),
+	totalLine = document.createElement("p"),
 	subtotalValue = document.createElement("strong"),
+	tipValue = document.createElement("strong"),
+	totalValue = document.createElement("strong"),
 	form = document.createElement("form"),
 	nameField = createLabeledInput({
 		id: "pay-name",
@@ -111,7 +120,10 @@ const updateTotal = () => {
 		label: "CVC",
 		placeholder: "000",
 		maxLength: 4
-	}), errorMsg = document.createElement("p"),
+	}), tipContainer = document.createElement("div"),
+	tipCheckbox = document.createElement("input"),
+	tipLabel = document.createElement("label"),
+	errorMsg = document.createElement("p"),
 	payBtn = document.createElement("button");
 
 	backdrop.id = "payment-modal";
@@ -123,9 +135,26 @@ const updateTotal = () => {
 	subtotalLine.id = "subtotal-line";
 	subtotalLine.append("Subtotal: ", subtotalValue);
 	tipLine.id = "tip-line";
-	tipLine.append("Tip: ", .2);
+	tipLine.append("Tip: ", tipValue);
+	totalLine.id = "total-line";
+	totalLine.append("Total: ", totalValue);
 	subtotalValue.id = "payment-subtotal", subtotalValue.textContent = document.getElementById("subtotal").textContent;
-	form.append(nameField.wrapper, numberField.wrapper, expField.wrapper, cvcField.wrapper, errorMsg, payBtn);
+	tipValue.id = "payment-tip", tipValue.textContent = "$" + Number(subtotalValue.textContent.slice(1) * .2).toFixed(2);
+
+	/* Can't convert & add the 2 numbers on same line */
+	const subtotalValueNum = Number(subtotalValue.textContent.slice(1)),
+	tipValueNum = Number(tipValue.textContent.slice(1)),
+	totalValueNum = (subtotalValueNum + tipValueNum).toFixed(2);
+
+	totalValue.id = "payment-total", totalValue.textContent = "$" + totalValueNum;
+	totalContainer.id = "total-container";
+	totalContainer.append(subtotalLine, tipLine, totalLine);
+	tipContainer.id = "payment-tip-container";
+	tipCheckbox.checked = true, tipCheckbox.id = "payment-tip-checkbox", tipCheckbox.type = "checkbox";
+	tipCheckbox.setAttribute("onchange", "toggleTip(this);");
+	tipLabel.id = "payment-tip-label", tipLabel.textContent = "Add tip?";
+	tipContainer.append(tipCheckbox, tipLabel);
+	form.append(nameField.wrapper, numberField.wrapper, expField.wrapper, cvcField.wrapper, tipContainer, errorMsg, payBtn);
 	errorMsg.id = "error";
 	payBtn.className = "btn", payBtn.id = "payment-button", payBtn.textContent = "Submit payment", payBtn.type = "submit";
 
@@ -166,7 +195,7 @@ const updateTotal = () => {
 		}, 1200);
 	});
 
-	card.append(header, subtotalLine, form);
+	card.append(header, totalContainer, form);
 	backdrop.appendChild(card);
 	document.body.appendChild(backdrop);
 }

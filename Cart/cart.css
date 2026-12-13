@@ -155,12 +155,16 @@ main {
 } h3#payment-heading {
 	color: goldenrod;
 	margin: 0;
-} p#subtotal-line {
+} div#total-container {
 	background-color: #00000038;
 	border-radius: 7px;
 	margin: 0 0 14px;
 	padding: 10px 12px;
-} strong#payment-subtotal {
+} p#subtotal-line, p#tip-line, p#total-line {
+	margin: 0;
+} p#total-line {
+	font-size: 125%;
+} strong#payment-total {
 	color: goldenrod;
 } div.payment-input-wrapper {
 	margin-bottom: 10px;
@@ -182,6 +186,18 @@ main {
 	display: none;
 	font-size: 13px;
 	margin: 6px 0;
+} div#payment-tip-container {
+	display: flex;
+	justify-content: center;
+} input#payment-tip-checkbox {
+	aspect-ratio: 1;
+	margin-right: 8px;
+	width: 24px;
+} label#payment-tip-label {
+	align-items: center;
+	display: inline-flex;
+	font-family: "Dosis", system-ui, sans-serif;
+	font-size: 125%;
 } button#payment-button {
 	border: none;
 	border-radius: 7px;
