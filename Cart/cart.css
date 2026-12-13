@@ -34,12 +34,14 @@ main {
 	font-weight: bold;
 } p.item-price, input.quantity-select, button.remove-button {
 	font-size: 150%;
-} input.quantity-select {
+} input {
 	background-color: #03071e;
 	border-color: goldenrod;
 	border-radius: 5px;
 	color: #f0f0f0;
+} input.quantity-select {
 	font-family: inherit;
+	font-size: 150%;
 	text-align: center;
 	width: 64px;
 } button.remove-button {
@@ -171,15 +173,15 @@ main {
 } label.payment-input-label {
 	color: #f2c14e;
 	display: block;
+	font-family: "Dosis", system-ui, sans-serif;
 	font-size: 14px;
-	margin-bottom: 4px;
+	margin-bottom: 2px;
 } input.payment-input {
-	background-color: #fff8e7;
 	border: 1px solid #a56a24;
 	border-radius: 6px;
 	box-sizing: border-box;
-	color: #3b1010;
-	padding: 8px;
+	font-size: 120%;
+	padding: 0 4px;
 	width: 100%;
 } p#error {
 	color: #f77;
