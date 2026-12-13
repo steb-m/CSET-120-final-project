@@ -139,7 +139,7 @@ const updateTotal = () => {
 		id: "pay-cvc",
 		label: "CVC",
 		placeholder: "000",
-		maxLength: 4
+		maxLength: 3
 	}), tipContainer = document.createElement("div"),
 	tipCheckbox = document.createElement("input"),
 	tipLabel = document.createElement("label"),
