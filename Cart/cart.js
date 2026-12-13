@@ -88,8 +88,9 @@ const updateTotal = () => {
 	card = document.createElement("div"),
 	header = document.createElement("div"),
 	heading = document.createElement("h3"),
-	totalLine = document.createElement("p"),
-	totalValue = document.createElement("strong"),
+	subtotalLine = document.createElement("p"),
+	tipLine = document.createElement("p"),
+	subtotalValue = document.createElement("strong"),
 	form = document.createElement("form"),
 	nameField = createLabeledInput({
 		id: "pay-name",
@@ -119,9 +120,11 @@ const updateTotal = () => {
 	header.id = "payment-header";
 	header.append(heading);
 	heading.id = "payment-heading", heading.textContent = "Card Payment";
-	totalLine.id = "total-line";
-	totalLine.append("Total: ", totalValue);
-	totalValue.id = "total", totalValue.textContent = document.getElementById("subtotal").textContent;
+	subtotalLine.id = "subtotal-line";
+	subtotalLine.append("Subtotal: ", subtotalValue);
+	tipLine.id = "tip-line";
+	tipLine.append("Tip: ", .2);
+	subtotalValue.id = "payment-subtotal", subtotalValue.textContent = document.getElementById("subtotal").textContent;
 	form.append(nameField.wrapper, numberField.wrapper, expField.wrapper, cvcField.wrapper, errorMsg, payBtn);
 	errorMsg.id = "error";
 	payBtn.className = "btn", payBtn.id = "payment-button", payBtn.textContent = "Submit payment", payBtn.type = "submit";
@@ -163,7 +166,7 @@ const updateTotal = () => {
 		}, 1200);
 	});
 
-	card.append(header, totalLine, form);
+	card.append(header, subtotalLine, form);
 	backdrop.appendChild(card);
 	document.body.appendChild(backdrop);
 }

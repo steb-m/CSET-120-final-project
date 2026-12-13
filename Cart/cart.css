@@ -75,21 +75,23 @@ main {
 	font-size: 150%;
 	margin-top: 8px;
 } div#requests-container {
+	align-items: center;
 	animation: fadeIn 333.333ms;
 	backdrop-filter: blur(4px);
 	background-color: #03071ea6;
+	display: flex;
 	inset: 0;
+	justify-content: center;
 	padding: 16px;
 	position: fixed;
 	z-index: 100;
 } div#requests-box {
 	animation: fadeSlideUp 333.333ms;
-	background-color: #7f1f1f;
+	background: linear-gradient(145deg, #7f1f1f, #541414);
 	border: 1px solid goldenrod;
 	border-radius: 15px;
 	box-shadow: 0 12px 28px #00000080;
 	gap: 12px;
-	justify-self: center;
 	max-height: calc(100vh - 32px);
 	max-width: 640px;
 	min-height: 256px;
@@ -125,7 +127,7 @@ main {
 	animation: fadeIn 333.333ms;
 	align-items: center;
 	backdrop-filter: blur(4px);
-	background-color: #230000c6;
+	background-color: #03071ea6;
 	display: flex;
 	inset: 0;
 	justify-content: center;
@@ -134,7 +136,7 @@ main {
 	z-index: 200;
 } div#payment-card {
 	animation: fadeSlideUp 333.333ms;
-	background: linear-gradient(145deg, #541414, #2b0b0b);
+	background: linear-gradient(145deg, #7f1f1f, #541414);
 	border: 2px solid goldenrod;
 	border-radius: 14px;
 	box-shadow: 0 18px 50px #0000008c;
@@ -152,12 +154,12 @@ main {
 } h3#payment-heading {
 	color: goldenrod;
 	margin: 0;
-} p#total-line {
+} p#subtotal-line {
 	background-color: #00000038;
 	border-radius: 7px;
 	margin: 0 0 14px;
 	padding: 10px 12px;
-} strong#total {
+} strong#payment-subtotal {
 	color: goldenrod;
 } div.payment-input-wrapper {
 	margin-bottom: 10px;

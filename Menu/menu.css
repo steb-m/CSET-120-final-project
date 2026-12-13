@@ -129,7 +129,7 @@ div#details-container {
 
 div#details-box {
 	animation: fadeSlideUp 333.333ms;
-	background-color: #7f1f1f;
+	background: linear-gradient(145deg, #7f1f1f, #541414);
 	border: 1px solid goldenrod;
 	border-radius: 15px;
 	box-shadow: 0 12px 28px #00000080;
