@@ -91,6 +91,12 @@ function handleSignIn() {
     saveCurrentUser(account);
     showStatus("Login successful!");
     updateAuthDisplay();
+    localStorage.setItem("email", email);
+    localStorage.setItem("password", password);
+    localStorage.setItem("isAdmin", account.isAdmin());
+    localStorage.setItem("firstName", account.firstName);
+    localStorage.setItem("lastName", account.lastName);
+    localStorage.setItem("currentUser", JSON.stringify(account));
     window.location.href = "../index.html";
 }
 
@@ -106,3 +112,15 @@ elements.registerBtn.addEventListener("click", () => {
     isRegisterMode = !isRegisterMode;
     toggleRegistrationFields(isRegisterMode);
 });
+
+function onSignOut() {
+    clearCurrentUser();
+    localStorage.removeItem("email");
+    localStorage.removeItem("password");
+    localStorage.removeItem("isAdmin");
+    localStorage.removeItem("firstName");
+    localStorage.removeItem("lastName");
+    localStorage.removeItem("currentUser");
+    
+    updateAuthDisplay();
+}
