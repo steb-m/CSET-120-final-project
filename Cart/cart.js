@@ -85,9 +85,29 @@ const updateTotal = () => {
 	return `${digits.slice(0, 2)}/${digits.slice(2)}`;
 }, toggleTip = (input) => {
 	if (input.checked) {
-		const tipPercentage = .2, tipAmount = (Number(document.getElementById("subtotal").textContent.slice(1)) * tipPercentage).toFixed(2);
-		console.log(tipAmount);
+		const tipAmountField = document.createElement("input"),
+		tipAmountLabel = document.createElement("label"),
+		paymentSubtotal = Number(document.getElementById("payment-subtotal").textContent.slice(1)),
+		tipAmount = Number((paymentSubtotal * .15).toFixed(2)),
+		paymentTotal = paymentSubtotal + tipAmount;
+		tipAmountField.id = "payment-tip-field", tipAmountField.step = .01, tipAmountField.type = "number", tipAmountField.value = tipAmount;
+		tipAmountField.setAttribute("onchange", "changeTip(this.value);");
+		tipAmountLabel.id = "payment-tip-amount-label", tipAmountLabel.textContent = "Tip amount: $";
+		document.getElementById("payment-tip-container").append(tipAmountLabel, tipAmountField);
+		document.getElementById("payment-tip").textContent = "$" + tipAmount;
+		document.getElementById("payment-total").textContent = "$" + paymentTotal;
+	} else {
+		document.getElementById("payment-tip").textContent = "$0.00";
+		document.getElementById("payment-total").textContent = document.getElementById("payment-subtotal").textContent;
+		document.getElementById("payment-tip-amount-label").remove();
+		document.getElementById("payment-tip-field").remove();
 	}
+}, changeTip = (input) => {
+	const inputNum = Number(input);
+	document.getElementById("payment-tip-field").value = inputNum.toFixed(2);
+	document.getElementById("payment-tip").textContent = "$" + inputNum.toFixed(2);
+	const paymentTotal = Number(document.getElementById("payment-subtotal").textContent.slice(1)) + Number(input);
+	document.getElementById("payment-total").textContent = "$" + paymentTotal.toFixed(2);
 }, buildPaymentModal = () => {
 	const backdrop = document.createElement("div"),
 	card = document.createElement("div"),
@@ -139,7 +159,7 @@ const updateTotal = () => {
 	totalLine.id = "total-line";
 	totalLine.append("Total: ", totalValue);
 	subtotalValue.id = "payment-subtotal", subtotalValue.textContent = document.getElementById("subtotal").textContent;
-	tipValue.id = "payment-tip", tipValue.textContent = "$" + Number(subtotalValue.textContent.slice(1) * .2).toFixed(2);
+	tipValue.id = "payment-tip", tipValue.textContent = "$" + Number(subtotalValue.textContent.slice(1) * .15).toFixed(2);
 
 	/* Can't convert & add the 2 numbers on same line */
 	const subtotalValueNum = Number(subtotalValue.textContent.slice(1)),
@@ -170,11 +190,13 @@ const updateTotal = () => {
 		}
 
 		payBtn.disabled = true, payBtn.textContent = "Processing...";
+		payBtn.style.animation = "none", payBtn.style.pointerEvents = "none";
 		setTimeout(() => {
 			cart.splice(0, cart.length);
 			updateCart();
 			document.getElementById("checkout-cart").remove();
 			document.getElementById("subtotal-container").remove();
+			document.getElementById("request-button").remove();
 			document.getElementById("order-button").remove();
 			const noItems = document.createElement("h2");
 			noItems.id = "no-items", noItems.textContent = "You have no items in the cart!";
@@ -198,6 +220,7 @@ const updateTotal = () => {
 	card.append(header, totalContainer, form);
 	backdrop.appendChild(card);
 	document.body.appendChild(backdrop);
+	toggleTip(tipCheckbox);
 }
 
 if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json()).then(data => {

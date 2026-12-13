@@ -32,9 +32,9 @@ main {
 	margin: 0 8px;
 } h2.item-title {
 	font-weight: bold;
-} p.item-price, input.quantity-select	, button.remove-button {
+} p.item-price, input.quantity-select, button.remove-button {
 	font-size: 150%;
-} .quantity-select {
+} input.quantity-select {
 	background-color: #03071e;
 	border-color: goldenrod;
 	border-radius: 5px;
@@ -193,11 +193,22 @@ main {
 	aspect-ratio: 1;
 	margin-right: 8px;
 	width: 24px;
-} label#payment-tip-label {
+} label#payment-tip-label, label#payment-tip-amount-label {
 	align-items: center;
 	display: inline-flex;
 	font-family: "Dosis", system-ui, sans-serif;
 	font-size: 125%;
+} label#payment-tip-amount-label {
+	margin-left: auto;
+} input#payment-tip-field {
+	background-color: #03071e;
+	border-color: goldenrod;
+	border-radius: 5px;
+	color: #f0f0f0;
+	font-family: "Dosis", system-ui, sans-serif;
+	font-size: 150%;
+	text-align: center;
+	width: 64px;
 } button#payment-button {
 	border: none;
 	border-radius: 7px;
@@ -228,7 +239,11 @@ main {
 WebKit (Chromium, Safari) */
 input.quantity-select::-webkit-inner-spin-button, input.quantity-select::-webkit-outer-spin-button {
 	opacity: 1;
+} input#payment-tip-field::-webkit-inner-spin-button, input#payment-tip-field::-webkit-outer-spin-button {
+	display: none;
 } /* Gecko (Firefox) */
 input.quantity-select::-moz-focus-inner, input.quantity-select::-moz-focus-outer {
 	opacity: 1;
+} input#payment-tip-field::-moz-focus-inner, input#payment-tip-field::-moz-focus-outer {
+	display: none;
 }
