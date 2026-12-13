@@ -200,7 +200,8 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 		itemTitleElem.className = "item-title", itemTitleElem.textContent = cartItemTitle;
 		itemPriceElem.className = "item-price";
 		itemPriceElem.textContent = `$${cartItem.price.toFixed(2)}`;
-		quantitySelect.className = "quantity-select", quantitySelect.type = "number", quantitySelect.value = 1;
+		quantitySelect.className = "quantity-select", quantitySelect.max = 99, quantitySelect.min = 1,
+		quantitySelect.type = "number", quantitySelect.value = 1;
 		quantitySelect.setAttribute("onchange", "updateQuantity(this);");
 		removeButton.className = "remove-button", removeButton.textContent = "Remove",
 		removeButton.setAttribute("onclick", "removeFromCart(this.parentNode.parentNode);");
