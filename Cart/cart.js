@@ -16,7 +16,7 @@ const updateTotal = () => {
 	if (cart.length === 0) {
 		document.getElementById("checkout-cart").remove();
 		document.getElementById("subtotal-container").remove();
-		document.getElementById("requests-button").remove();
+		document.getElementById("request-button").remove();
 		document.getElementById("order-button").remove();
 		const noItems = document.createElement("h2");
 		noItems.id = "no-items", noItems.textContent = "You have no items in the cart!";
