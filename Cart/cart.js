@@ -104,8 +104,8 @@ const updateTotal = () => {
 		document.getElementById("payment-tip-field").remove();
 	}
 }, changeTip = (input) => {
-	let inputNum = Number(input),
-	paymentTipField = document.getElementById("payment-tip-field");
+	let inputNum = Number(input);
+	const paymentTipField = document.getElementById("payment-tip-field");
 	if (inputNum < Number(paymentTipField.min)) inputNum = Number(paymentTipField.min);
 	document.getElementById("payment-tip-field").value = inputNum.toFixed(2);
 	document.getElementById("payment-tip").textContent = "$" + document.getElementById("payment-tip-field").value;
