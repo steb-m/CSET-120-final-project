@@ -49,7 +49,7 @@ const updateTotal = () => {
 	requestsContainer.setAttribute("onclick", "if (event.target === this) this.remove();");
 	requestsBox.id = "requests-box";
 	requestsTitle.id = "requests-title", requestsTitle.textContent = "Requests";
-	requestsInput.id = "requests-input", requestsInput.placeholder = "Specify requests here";
+	requestsInput.id = "requests-input", requestsInput.maxLength = 200, requestsInput.placeholder = "Specify requests here";
 	requestsApply.className = "btn", requestsApply.id = "requests-apply", requestsApply.textContent = "Apply";
 	requestsApply.setAttribute("onclick", `saveRequests();`)
 
