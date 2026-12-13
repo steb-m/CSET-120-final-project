@@ -76,6 +76,41 @@
 			"description": "A warming, tangy broth with tofu, mushrooms, and a gentle peppery kick.",
 			"image": "sourSoup.webp",
 			"category": "soup"
+		},
+		{
+			"title": "Shrimp Egg Roll",
+			"price": 400.69,
+			"description": "A savory appetizer made with fried shrimp and shredded vegetables wrapped in a wheat-based wrapper.",
+			"image": "shrimpEggRoll.jpg",
+			"category": "shrimp"
+		},
+		{
+			"title": "Fried Wonton",
+			"price": 3.69,
+			"description": "Ground pork, vegetables, and cream cheese—in thin wonton wrappers and deep-frying until golden brown.",
+			"image": "friedWontons.jpg",
+			"category": "pork"
+		},
+		{
+			"title": "Teriyaki Chicken",
+			"price": 8.29,
+			"description": "A dish of chicken glazed with a savory-sweet sauce made from soy sauce, mirin, sake, and sugar.",
+			"image": "teriyakiChicken.jpg",
+			"category": "chicken"
+		},
+		{
+			"title": "BBQ Spare Ribs",
+			"price": 9.89,
+			"description": "Glazed in a sweet, savory, and slightly smoky red sauce with hoisin, five-spice, honey/sugar, and soy sauce.",
+			"image": "bbqSpareRibs.jpg",
+			"category": "pork"
+		},
+		{
+			"title": "Chicken Fried Rice",
+			"price": 7.53,
+			"description": "Savory stir-fried dish made with cooked rice, shredded chicken, eggs, vegetables, and seasonings.",
+			"image": "chickenFriedRice.webp",
+			"category": "chicken"
 		}
 	]
 }
