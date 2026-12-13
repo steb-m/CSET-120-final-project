@@ -1,8 +1,8 @@
 main {
 	animation: fadeIn 667ms;
 	margin: 0 auto 80px;
-	max-width: 1280px;
-	min-width: 400px;
+	max-width: 1080px;
+	min-width: 360px;
 	padding: 0 5%;
 } h2#no-items {
 	font-weight: bold;
