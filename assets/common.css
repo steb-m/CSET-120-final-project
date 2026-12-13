@@ -125,9 +125,11 @@
 	pointer-events: none;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 480px) {
 	#nav-links {
-		flex-direction: column;
 		align-items: center;
+		flex-direction: column;
+	} #nav-links li {
+		margin: 8px 0;
 	}
 }
