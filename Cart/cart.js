@@ -105,7 +105,7 @@ const updateTotal = () => {
 }, changeTip = (input) => {
 	const inputNum = Number(input);
 	document.getElementById("payment-tip-field").value = inputNum.toFixed(2);
-	document.getElementById("payment-tip").textContent = "$" + inputNum.toFixed(2);
+	document.getElementById("payment-tip").textContent = "$" + document.getElementById("payment-tip-field").value;
 	const paymentTotal = Number(document.getElementById("payment-subtotal").textContent.slice(1)) + Number(input);
 	document.getElementById("payment-total").textContent = "$" + paymentTotal.toFixed(2);
 }, buildPaymentModal = () => {

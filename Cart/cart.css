@@ -207,7 +207,6 @@ main {
 	color: #f0f0f0;
 	font-family: "Dosis", system-ui, sans-serif;
 	font-size: 150%;
-	text-align: center;
 	width: 64px;
 } button#payment-button {
 	border: none;
