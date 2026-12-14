@@ -39,6 +39,8 @@
 } header {
 	animation: fadeSlideDown 0.8s ease-out forwards;
 	background: linear-gradient(to bottom, #03071e, transparent);
+	backdrop-filter: blur(4px);
+	mask: linear-gradient(black, black, transparent);
 	color: #f0f0f0;
 	font-weight: 200;
 	min-width: 400px;
@@ -49,6 +51,7 @@
 	z-index: 100;
 } h1, h2, h3, h4, h5, h6, p {
 	color: #d06f00;
+	width: fit-content;
 	font-family: "Dosis", system-ui;
 	font-weight: 400;
 	text-align: center;
@@ -91,7 +94,6 @@
 	pointer-events: visibleFill;
 	transition: border-color 300ms ease, color 300ms ease;
 } #nav-links a, #nav-links p {
-	background-color: #000000bf;
 	font-size: 1.2rem;
 	overflow: hidden;
 	padding: 5px 10px;
@@ -121,6 +123,8 @@
 	position: fixed;
 	width: 100%;
 	background: linear-gradient(to top, #000000, transparent);
+	backdrop-filter: blur(4px);
+	mask: linear-gradient(transparent, black, black);
 	bottom: 0;
 	pointer-events: none;
 }
