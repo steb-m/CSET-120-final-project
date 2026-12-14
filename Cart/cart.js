@@ -116,8 +116,8 @@ const updateSubtotal = () => {
 }, buildPaymentModal = () => {
 	const backdrop = document.createElement("div"),
 	card = document.createElement("div"),
-	header = document.createElement("div"),
-	heading = document.createElement("h3"),
+	cardHeader = document.createElement("button"),
+	cashHeader = document.createElement("button"),
 	totalContainer = document.createElement("div"),
 	subtotalLine = document.createElement("p"),
 	tipLine = document.createElement("p"),
@@ -154,9 +154,8 @@ const updateSubtotal = () => {
 	backdrop.id = "payment-modal";
 	backdrop.setAttribute("onclick", "if (event.target === this) this.remove();");
 	card.id = "payment-card";
-	header.id = "payment-header";
-	header.append(heading);
-	heading.id = "payment-heading", heading.textContent = "Card Payment";
+	cardHeader.className = "active-header", cardHeader.id = "payment-card-header", cardHeader.textContent = "Card Payment";
+	cashHeader.id = "payment-cash-header", cashHeader.textContent = "Cash Payment";
 	subtotalLine.id = "subtotal-line";
 	subtotalLine.append("Subtotal: ", subtotalValue);
 	tipLine.id = "tip-line";
@@ -219,7 +218,7 @@ const updateSubtotal = () => {
 		}, 1200);
 	});
 
-	card.append(header, totalContainer, form);
+	card.append(cardHeader, cashHeader, totalContainer, form);
 	backdrop.appendChild(card);
 	document.body.appendChild(backdrop);
 	toggleTip(tipCheckbox);

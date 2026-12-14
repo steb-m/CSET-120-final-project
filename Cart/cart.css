@@ -158,14 +158,24 @@ main {
 	max-width: 360px;
 	padding: 24px;
 	width: 100%;
-} div#payment-header {
-	align-items: center;
-	display: flex;
-	justify-content: space-between;
-	margin-bottom: 12px;
-} h3#payment-heading {
+} button#payment-card-header, button#payment-cash-header {
+	border: none;
+	border-radius: 7px;
 	color: goldenrod;
-	margin: 0;
+	font-family: "Dosis", system-ui, sans-serif;
+	font-size: 125%;
+	margin-bottom: 12px;
+	padding: 10px 12px;
+} button#payment-card-header:hover, button#payment-cash-header:hover {
+	background-color: #00000054;
+	cursor: pointer;
+	transition: background-color 333.333ms ease;
+} button#payment-cash-header {
+	float: right;
+} button.active-header {
+	background-color: #00000076;
+} button.inactive-header {
+	background-color: #00000038;
 } div#total-container {
 	background-color: #00000038;
 	border-radius: 7px;
