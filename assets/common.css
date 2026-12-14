@@ -115,9 +115,11 @@
 } #nav-links a:hover:after {
 	width: 100%;
 } footer {
+	animation: fadeSlideUp 800ms ease;
 	color: #d00000;
 	text-align: center;
 	padding: 25px 0 50px 0;
+	position: fixed;
 	width: 100%;
 	background: linear-gradient(to top, #000000, transparent);
 	bottom: 0;
