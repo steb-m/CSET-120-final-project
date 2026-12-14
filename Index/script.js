@@ -1,52 +1,45 @@
 document.addEventListener("DOMContentLoaded", () => {
     const items = document.querySelectorAll(".flexbox-item");
+    items.forEach((item) => item.classList.add("visible"));
 
-    if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("visible");
-                        observer.unobserve(entry.target);
-                    }
+    let x = 1;
+    const userBanner = document.getElementById("user-banner");
+    const signInButton = document.getElementById("sign-in");
+    if (signInButton) {
+        if (!userBanner.hidden) {
+            signInButton.textContent = 'Sign-Out';
+            x--;
+        }
+        signInButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (x == 1) {
+                signInButton.textContent = 'Sign-Out';
+                x--;
+                window.location.href = '../SignIn/customerSignin.html'
+            } else {
+                signInButton.textContent = 'Sign-In';
+
+                const sessionKeys = [
+                    "currentUser",
+                    "loggedInUser",
+                    "currentUserData",
+                    "authUser",
+                    "signedIn",
+                    "isLoggedIn",
+                    "user"
+                ];
+
+                sessionKeys.forEach(function (key) {
+                    localStorage.removeItem(key);
+                    sessionStorage.removeItem(key);
                 });
-			},{threshold: 0.15}
-        );
-        items.forEach((item) => observer.observe(item));
-    } else {
-        items.forEach((item) => item.classList.add("visible"));
+
+                if (userBanner) {
+                    userBanner.hidden = true;
+                }
+                x++;
+                signInButton.textContent = "Sign-In"            }
+        });
     }
 });
 
-const signOutButton = document.getElementById("sign-out");
-const signInButton = document.getElementById("sign-in");
-
-if (signOutButton) {
-    signOutButton.addEventListener("click", async function (event) {
-        event.preventDefault();
-
-        
-
-        const sessionKeys = [
-            "currentUser",
-            "loggedInUser",
-            "currentUserData",
-            "authUser",
-            "signedIn",
-            "isLoggedIn",
-            "user"
-        ];
-
-        sessionKeys.forEach(function (key) {
-            localStorage.removeItem(key);
-            sessionStorage.removeItem(key);
-        });
-
-        const userBanner = document.getElementById("user-banner");
-        if (userBanner) {
-            userBanner.hidden = true;
-            signInButton.hidden = true
-            signOutButton.hidden = false
-        }
-    });
-}

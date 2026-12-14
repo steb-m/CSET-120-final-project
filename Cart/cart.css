@@ -74,7 +74,7 @@ main {
 	margin-right: 24px;
 } p#subtotal {
 	margin-top: 0;
-} button#request-button {
+} button#requests-button {
 	animation: none;
 	border: none;
 	font-size: 150%;
@@ -158,7 +158,7 @@ main {
 	max-width: 360px;
 	padding: 24px;
 	width: 100%;
-} button#payment-card-header, button#payment-cash-header {
+} button.active-header, button.inactive-header {
 	border: none;
 	border-radius: 7px;
 	color: goldenrod;
@@ -166,23 +166,25 @@ main {
 	font-size: 125%;
 	margin-bottom: 12px;
 	padding: 10px 12px;
-} button#payment-card-header:hover, button#payment-cash-header:hover {
-	background-color: #00000054;
-	cursor: pointer;
-	transition: background-color 333.333ms ease;
-} button#payment-cash-header {
-	float: right;
 } button.active-header {
 	background-color: #00000076;
 } button.inactive-header {
 	background-color: #00000038;
+} button.inactive-header:hover {
+	background-color: #00000054;
+	cursor: pointer;
+	transition: background-color 333.333ms ease;
+} button.inactive-header:active {
+	background-color: #00000076;
+} button#payment-cash-header {
+	float: right;
 } div#total-container {
 	background-color: #00000038;
 	border-radius: 7px;
 	margin: 0 0 14px;
 	padding: 10px 12px;
 } p#subtotal-line, p#tip-line, p#total-line {
-	margin: 0;
+	margin: 0 auto;
 } p#total-line {
 	font-size: 125%;
 } strong#payment-total {
@@ -210,7 +212,6 @@ main {
 } div#payment-tip-container {
 	display: flex;
 	height: 32px;
-	justify-content: center;
 } input#payment-tip-checkbox {
 	aspect-ratio: 1;
 	margin-right: 8px;
@@ -230,6 +231,8 @@ main {
 	font-family: "Dosis", system-ui, sans-serif;
 	font-size: 150%;
 	width: 64px;
+} p#payment-cash-notice {
+	display: none;
 } button#payment-button {
 	border: none;
 	border-radius: 7px;
@@ -256,15 +259,7 @@ main {
 	justify-self: center;
 	margin-top: 16px;
 	padding: 9px 18px;
-} button#clear-button {
-	background-color: rgb(150, 114, 23);
-	display: block;
-	justify-self: center;
-	border: none;
-	animation: none;
-}
-
-/* Engine-dependent properties
+} /* Engine-dependent properties
 WebKit (Chromium, Safari) */
 input.quantity-select::-webkit-inner-spin-button, input.quantity-select::-webkit-outer-spin-button {
 	opacity: 1;
