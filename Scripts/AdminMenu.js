@@ -158,9 +158,24 @@ function renderAdminBanner() {
 		removeButton.type = 'button';
 		removeButton.textContent = 'Remove';
 		removeButton.addEventListener('click', async () => {
-			const currentIndex = menu.items.findIndex((entry) =>
-				item.id ? entry.id === item.id : entry === item
-			);
+			let currentIndex = -1;
+
+			if (item.id) {
+				for (let index = 0; index < menu.items.length; index++) {
+					if (menu.items[index].id === item.id) {
+						currentIndex = index;
+						break;
+					}
+				}
+			} else {
+				for (let index = 0; index < menu.items.length; index++) {
+					if (menu.items[index] === item) {
+						currentIndex = index;
+						break;
+					}
+				}
+			}
+
 			if (currentIndex !== -1) {
 				if (editingItemId && menu.items[currentIndex].id === editingItemId) {
 					resetFormState();

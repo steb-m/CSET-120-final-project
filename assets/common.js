@@ -68,7 +68,7 @@ function updateAuthDisplay() {
         const displayName = user.getName() || "Guest";
         const roleTag = isAdmin ? " [Manager]" : "";
         if (bannerName) {
-            bannerName.textContent = `Name: ${displayName}${roleTag}`;
+            bannerName.textContent = `Name: ${displayName} ${roleTag}`;
         }
         if (bannerEmail) {
             bannerEmail.textContent = `Email: ${user.getEmail()}`;
