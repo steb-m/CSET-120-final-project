@@ -1,4 +1,4 @@
-let menu = fetch("../assets/menu.json");
+let menu = { items: [] };
 let editingItemId = null;
 
 async function loadAdminMenu() {
@@ -90,7 +90,7 @@ function renderAdminBanner() {
 		const dishDescription = String(data.get('description') || '').trim();
 
 		if (!dishTitle || !Number.isFinite(dishPrice) || !dishCategory || !dishDescription) return;
-		
+
 		if (editingItemId !== null) {
 			const targetIndex = menu.items.findIndex((entry) => entry.id === editingItemId);
 			if (targetIndex !== -1) {
@@ -159,24 +159,9 @@ function renderAdminBanner() {
 		removeButton.type = 'button';
 		removeButton.textContent = 'Remove';
 		removeButton.addEventListener('click', async () => {
-			let currentIndex = -1;
-
-			if (item.id) {
-				for (let index = 0; index < menu.items.length; index++) {
-					if (menu.items[index].id === item.id) {
-						currentIndex = index;
-						break;
-					}
-				}
-			} else {
-				for (let index = 0; index < menu.items.length; index++) {
-					if (menu.items[index] === item) {
-						currentIndex = index;
-						break;
-					}
-				}
-			}
-
+			const currentIndex = menu.items.findIndex((entry) =>
+				item.id ? entry.id === item.id : entry === item
+			);
 			if (currentIndex !== -1) {
 				if (editingItemId && menu.items[currentIndex].id === editingItemId) {
 					resetFormState();

@@ -28,7 +28,7 @@ function renderMenu(items) {
 		itemPriceElem.style.display = 'none';
 		itemPriceElem.textContent = Number(item.price).toFixed(2);
 
-		itemInfoElem.append(itemTitleElem, itemDescElem, itemPriceElem		);
+		itemInfoElem.append(itemTitleElem, itemDescElem, itemPriceElem);
 		menuItemElem.appendChild(itemInfoElem);
 		if (item.type == "special") {
 			menuItemElem.classList.add("special")
