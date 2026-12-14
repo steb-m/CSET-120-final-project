@@ -18,13 +18,13 @@ const updateSubtotal = () => {
 	if (cart.length === 0) {
 		document.getElementById("checkout-cart").remove();
 		document.getElementById("subtotal-container").remove();
-		document.getElementById("requests-button").remove();
+		document.getElementById("request-button").remove();
 		document.getElementById("order-button").remove();
 		const noItems = document.createElement("h2");
 		noItems.id = "no-items", noItems.textContent = "You have no items in the cart!";
 		mainContent.append(noItems);
 		clearButton.style.display = "none"
-	} else updateTotal();
+	} else updateSubtotal();
 
 	updateCart();
 
@@ -306,7 +306,7 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 	subtotalContainer.appendChild(subtotalLabel), subtotalContainer.appendChild(subtotalElem);
 	mainContent.appendChild(checkoutCart), mainContent.appendChild(subtotalContainer),
 		mainContent.appendChild(requestButton), mainContent.appendChild(orderButton);
-	updateTotal();
+	updateSubtotal();
 });
 else {
 	mainContent.append(noItems)
