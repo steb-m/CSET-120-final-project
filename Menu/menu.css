@@ -3,6 +3,7 @@
 		opacity: 0;
 		transform: translateY(6px);
 	}
+
 	to {
 		opacity: 1;
 		transform: translateY(0);
@@ -40,7 +41,7 @@ menu {
 	display: grid;
 	gap: 24px;
 	grid-template-columns: repeat(3, 1fr);
-	margin: 0 auto 128px auto;
+	margin: 0 auto 120px auto;
 	max-width: 1400px;
 	padding: 0;
 	width: 90%;
@@ -84,9 +85,23 @@ div.item-info {
 	width: 100%;
 }
 
+
+
 button.menu-item:hover div.item-info {
 	background-color: #03071eeb;
 	border-top-color: goldenrod;
+}
+
+.special {
+	.item-info {
+
+		background-color: #714e03a6;
+	}
+
+	item-info:hover {
+		background-color: #714e03a6;
+		border-top-color: goldenrod;
+	}
 }
 
 h2.item-title {
@@ -129,7 +144,7 @@ div#details-container {
 
 div#details-box {
 	animation: fadeSlideUp 333.333ms;
-	background-color: #7f1f1f;
+	background: linear-gradient(145deg, #7f1f1f, #541414);
 	border: 1px solid goldenrod;
 	border-radius: 15px;
 	box-shadow: 0 12px 28px #00000080;
@@ -145,26 +160,28 @@ div#details-box {
 	z-index: 101;
 }
 
-h1#details-title, h2#details-price, p#details-desc {
+h1#details-title,
+h2#details-price,
+p#details-desc {
 	color: #fff8e7;
 	margin: 0;
 }
 
 h1#details-title {
 	font-family: "Bitter", serif;
-	font-size: clamp(1.75rem, 3vw, 2.5rem);
+	font-size: clamp(1.75rem, 6vw, 2.5rem);
 	font-weight: bold;
 }
 
 h2#details-price {
 	color: #ffd166;
-	font-size: clamp(1.25rem, 2vw, 1.65rem);
+	font-size: clamp(1.25rem, 4vw, 1.65rem);
 }
 
 p#details-desc {
 	color: #f0f0f0;
 	font-family: "Dosis", system-ui, sans-serif;
-	font-size: clamp(1rem, 1.5vw, 1.25rem);
+	font-size: clamp(1rem, 3vw, 1.25rem);
 	line-height: 1.5;
 }
 
@@ -175,23 +192,24 @@ button.cart-button {
 	color: #03071e;
 	cursor: pointer;
 	display: block;
-	font-family: "Dosis", system-ui, sans-serif;
+	font-family: inherit;
 	font-size: 1.05rem;
 	font-weight: 700;
 	margin: 12px auto 0 auto;
 	padding: 10px 24px;
-	transition: opacity 150ms ease, transform 150ms ease;
+	transition: scale 150ms ease, transform 150ms ease;
 }
 
 button.cart-button:hover {
-	opacity: 0.92;
+	scale: 1.05;
 }
 
 button.cart-button:active {
-	transform: scale(0.97);
+	scale: 0.95;
 }
 
-.hidden-cust h3, .hidden-cust p {
+.hidden-cust h3,
+.hidden-cust p {
 	color: #03071e;
 	font-family: "Dosis", system-ui, sans-serif;
 	margin: 8px 0;

@@ -1,34 +1,38 @@
 main {
 	animation: fadeIn 667ms;
 	margin: 0 2% 80px;
-} #checkout-cart {
+	min-width: 400px;
+} h2#no-items {
+	font-weight: bold;
+} ul#checkout-cart {
 	background-color: #03071ea6;
 	backdrop-filter: blur(4px);
 	border: 1px solid #fff;
 	border-bottom: unset;
 	border-radius: 12px;
 	list-style: none;
+	min-width: 640px;
 	overflow: hidden;
-} .cart-item {
+} li.cart-item {
 	border-bottom: 1px solid #fff;
 	height: 64px;
 	overflow: hidden;
-} .item-container, .details-container {
+} span.item-container, span.details-container {
 	align-items: center;
 	display: inline-flex;
 	height: inherit;
-} .item-container img {
+} span.item-container img {
 	aspect-ratio: 1.5;
 	border-right: 1px solid #fff;
 	height: inherit;
-} .item-title, .item-price, .quantity-select {
-	margin: 0 8px;
-} .item-title {
-	font-weight: bold;
-} .details-container {
+} span.details-container {
 	float: right;
 	height: inherit;
-} .item-price, .quantity-select, .remove-button {
+} h2.item-title, p.item-price, input.quantity-select {
+	margin: 0 8px;
+} h2.item-title {
+	font-weight: bold;
+} p.item-price, input.quantity-select	, button.remove-button {
 	font-size: 150%;
 } .quantity-select {
 	background-color: #03071e;
@@ -38,7 +42,7 @@ main {
 	font-family: inherit;
 	text-align: center;
 	width: 64px;
-} .remove-button {
+} button.remove-button {
 	background-color: #8b0000;
 	border: unset;
 	color: #f0f0f0;
@@ -46,41 +50,168 @@ main {
 	height: 100%;
 	margin-left: 16px;
 	padding: 8px;
-} .remove-button:hover {
+} button.remove-button:hover {
 	background-color: #dc0617;
 	cursor: pointer;
 	transition: background-color 333.333ms;
-} .remove-button:active {
+} button.remove-button:active {
 	background-color: #6e0617;
 	transition: background-color 111.111ms;
-} #subtotal-container {
+} div#subtotal-container {
 	align-items: center;
 	display: flex;
 	float: right;
-} #subtotal, #subtotal-header, #order-button {
+} p#subtotal, label#subtotal-header, button#order-button {
 	font-size: 200%;
 	font-weight: bold;
-} #subtotal-header {
+} label#subtotal-header {
 	color: #fff;
 	margin-right: 24px;
-} #subtotal {
+} p#subtotal {
 	margin-top: 0;
-} #order-button {
-	border-color: #03071e;
-	border-style: solid;
+} button#request-button {
+	animation: none;
+	border: none;
+	font-size: 150%;
+	margin-top: 8px;
+} div#requests-container {
+	align-items: center;
+	animation: fadeIn 333.333ms;
+	backdrop-filter: blur(4px);
+	background-color: #03071ea6;
+	display: flex;
+	inset: 0;
+	justify-content: center;
+	padding: 16px;
+	position: fixed;
+	z-index: 100;
+} div#requests-box {
+	animation: fadeSlideUp 333.333ms;
+	background: linear-gradient(145deg, #7f1f1f, #541414);
+	border: 1px solid goldenrod;
+	border-radius: 15px;
+	box-shadow: 0 12px 28px #00000080;
+	gap: 12px;
+	max-height: calc(100vh - 32px);
+	max-width: 640px;
+	min-height: 256px;
+	padding: 24px;
+	width: 100%;
+	z-index: 101;
+} h1#requests-title {
+	color: #fff;
+	font-family: "Bitter", serif;
+	font-size: clamp(1.75rem, 6vw, 2.5rem);
+	font-weight: bold;
+} textarea#requests-input {
+	font-family: "Arial", sans-serif;
+	font-size: 125%;
+	height: 160px;
+	margin-top: 8px;
+	padding: 8px;
+	resize: none;
+	width: 100%;
+} button#requests-apply {
+	animation: none;
+	border: none;
 	display: block;
-	margin-top: 64px;
+	font-size: 150%;
 	justify-self: center;
-} /* #order-button:hover {
-	transform: scale(2000%);
-	transition-duration: 2s;
-} */
-/* Browser-dependent properties
-Chromium */
-.quantity-select::-webkit-inner-spin-button, .quantity-select::-webkit-outer-spin-button {
+	margin-top: 16px;
+} button#order-button {
+	border: none;
+	display: block;
+	margin-top: 8px;
+	justify-self: center;
+} div#payment-modal {
+	animation: fadeIn 333.333ms;
+	align-items: center;
+	backdrop-filter: blur(4px);
+	background-color: #03071ea6;
+	display: flex;
+	inset: 0;
+	justify-content: center;
+	padding: 16px;
+	position: fixed;
+	z-index: 200;
+} div#payment-card {
+	animation: fadeSlideUp 333.333ms;
+	background: linear-gradient(145deg, #7f1f1f, #541414);
+	border: 2px solid goldenrod;
+	border-radius: 14px;
+	box-shadow: 0 18px 50px #0000008c;
+	box-sizing: border-box;
+	color: #fff4d6;
+	font-family: "Arial", sans-serif;
+	max-width: 360px;
+	padding: 24px;
+	width: 100%;
+} div#payment-header {
+	align-items: center;
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 12px;
+} h3#payment-heading {
+	color: goldenrod;
+	margin: 0;
+} p#subtotal-line {
+	background-color: #00000038;
+	border-radius: 7px;
+	margin: 0 0 14px;
+	padding: 10px 12px;
+} strong#payment-subtotal {
+	color: goldenrod;
+} div.payment-input-wrapper {
+	margin-bottom: 10px;
+} label.payment-input-label {
+	color: #f2c14e;
+	display: block;
+	font-size: 14px;
+	margin-bottom: 4px;
+} input.payment-input {
+	background-color: #fff8e7;
+	border: 1px solid #a56a24;
+	border-radius: 6px;
+	box-sizing: border-box;
+	color: #3b1010;
+	padding: 8px;
+	width: 100%;
+} p#error {
+	color: #f77;
+	display: none;
+	font-size: 13px;
+	margin: 6px 0;
+} button#payment-button {
+	border: none;
+	border-radius: 7px;
+	display: block;
+	font-size: 125%;
+	font-weight: bold;
+	justify-self: center;
+	margin-top: 16px;
+} h4#payment-done-title {
+	color: goldenrod;
+	font-size: 200%;
+	margin-top: 0;
+} p#payment-done-reference {
+	font-size: 150%;
+} button#payment-done-button {
+	background-color: goldenrod;
+	border: 1px solid goldenrod;
+	border-radius: 7px;
+	color: #3b1010;
+	cursor: pointer;
+	display: block;
+	font-size: 150%;
+	font-weight: bold;
+	justify-self: center;
+	margin-top: 16px;
+	padding: 9px 18px;
+} /* Engine-dependent properties
+WebKit (Chromium, Safari) */
+input.quantity-select::-webkit-inner-spin-button, input.quantity-select::-webkit-outer-spin-button {
 	opacity: 1;
-}
-/* Firefox */
-.quantity-select::-moz-focus-inner, .quantity-select::-moz-focus-outer {
+} /* Gecko (Firefox) */
+input.quantity-select::-moz-focus-inner, input.quantity-select::-moz-focus-outer {
 	opacity: 1;
 }

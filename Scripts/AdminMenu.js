@@ -56,6 +56,7 @@ function renderAdminBanner() {
 		<input name="title" placeholder="Dish name" required />
 		<input name="price" type="number" step="0.01" min="0" placeholder="Price" required />
 		<input name="category" placeholder="Category (beef, chicken, pork, rice, seafood, soup)" required />
+		<input name="type" placeholder="Type (normal, special)" required />
 		<input name="image" placeholder="Image file (optional)" />
 		<textarea name="description" rows="2" placeholder="Short description" required></textarea>
 		<div style="display: flex; gap: 8px;">
@@ -63,6 +64,7 @@ function renderAdminBanner() {
 			<button type="button" id="cancel-edit-btn" style="display: none;">Cancel</button>
 		</div>
 	`;
+
 
 	const submitButton = form.querySelector('button[type="submit"]');
 	const cancelButton = form.querySelector('#cancel-edit-btn');
@@ -83,6 +85,7 @@ function renderAdminBanner() {
 		const dishTitle = String(data.get('title') || '').trim();
 		const dishPrice = Number(data.get('price'));
 		const dishCategory = String(data.get('category') || '').trim().toLowerCase();
+		const dishType = String(data.get('type') || '').trim().toLowerCase();
 		const dishImage = String(data.get('image') || '').trim() || 'default.webp';
 		const dishDescription = String(data.get('description') || '').trim();
 
@@ -99,6 +102,7 @@ function renderAdminBanner() {
 					description: dishDescription,
 					image: dishImage,
 					category: dishCategory,
+					type: dishType
 				};
 			}
 			editingItemId = null;
@@ -110,6 +114,7 @@ function renderAdminBanner() {
 				description: dishDescription,
 				image: dishImage,
 				category: dishCategory,
+				type: dishType
 			});
 		}
 
