@@ -232,6 +232,8 @@ main {
 	font-family: "Dosis", system-ui, sans-serif;
 	font-size: 150%;
 	width: 64px;
+} p#payment-cash-notice {
+	display: none;
 } button#payment-button {
 	border: none;
 	border-radius: 7px;

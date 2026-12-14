@@ -117,14 +117,21 @@ const updateSubtotal = () => {
 	const currentMethod = document.getElementsByClassName("active-header")[0];
 	input.className = "active-header";
 	currentMethod.className = "inactive-header";
-	const paymentWrappers = document.getElementsByClassName("payment-input-wrapper");
-	if (input.textContent === "Cash Payment") for (const paymentWrapper of paymentWrappers) paymentWrapper.style.display = "none";
-	else for (const paymentWrapper of paymentWrappers) paymentWrapper.style.display = "";
+	const paymentWrappers = document.getElementsByClassName("payment-input-wrapper"), cashNotice = document.getElementById("payment-cash-notice")
+	if (input.id === "payment-cash-header") for (const paymentWrapper of paymentWrappers) {
+		paymentWrapper.style.display = "none";
+		cashNotice.style.display = "block";
+	}
+	else for (const paymentWrapper of paymentWrappers) {
+		paymentWrapper.style.display = "";
+		cashNotice.style.display = "";
+	}
 }, buildPaymentModal = () => {
 	const backdrop = document.createElement("div"),
 	card = document.createElement("div"),
 	cardHeader = document.createElement("button"),
 	cashHeader = document.createElement("button"),
+	cashNotice = document.createElement("p"),
 	totalContainer = document.createElement("div"),
 	subtotalLine = document.createElement("p"),
 	tipLine = document.createElement("p"),
@@ -165,6 +172,7 @@ const updateSubtotal = () => {
 	cardHeader.setAttribute("onclick", "togglePayMethod(this)");
 	cashHeader.className = "inactive-header", cashHeader.id = "payment-cash-header", cashHeader.textContent = "Cash Payment";
 	cashHeader.setAttribute("onclick", "togglePayMethod(this)");
+	cashNotice.id = "payment-cash-notice", cashNotice.textContent = "Make sure to hand your cash to the register!";
 	subtotalLine.id = "subtotal-line";
 	subtotalLine.append("Subtotal: ", subtotalValue);
 	tipLine.id = "tip-line";
@@ -181,7 +189,7 @@ const updateSubtotal = () => {
 
 	totalValue.id = "payment-total", totalValue.textContent = "$" + totalValueNum;
 	totalContainer.id = "total-container";
-	totalContainer.append(subtotalLine, tipLine, totalLine);
+	totalContainer.append(subtotalLine, tipLine, totalLine, cashNotice);
 	tipContainer.id = "payment-tip-container";
 	tipCheckbox.checked = true, tipCheckbox.id = "payment-tip-checkbox", tipCheckbox.type = "checkbox";
 	tipCheckbox.setAttribute("onchange", "toggleTip(this);");
