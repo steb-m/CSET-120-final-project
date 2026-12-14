@@ -33,7 +33,8 @@ const updateSubtotal = () => {
 
 	updateSubtotal();
 }, saveRequests = () => { // Save request info for (re)use later
-	localStorage.setItem("request", document.getElementById("requests-input").value);
+	const requestsValue = document.getElementById("requests-input").value;
+	requestsValue ? localStorage.setItem("request", requestsValue) : localStorage.removeItem("request");
 	document.getElementById("requests-container").remove();
 }, loadRequests = () => { // Load the requests box above existing elems
 	const requestsContainer = document.createElement("div"),
