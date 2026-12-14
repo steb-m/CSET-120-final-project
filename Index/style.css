@@ -103,9 +103,7 @@
 .flexbox-item:hover .image.image-logo, .flexbox-item:hover .image.image-contact {
 	transform: scale(1.06);
 }
-[hidden] {
-    display: none !important;
-}
+
 .user-banner:not([hidden]) {
     display: flex;
 }

@@ -24,9 +24,10 @@ function register() {
     } else {
         users.set(emailInput.value, new UserProfile(emailInput.value, firstNameInput.value, lastNameInput.value, passwordInput.value, false))
         console.log(Array.from(users.entries()))
-        localStorage.setItem("userProfiles", JSON.stringify(Array.from(users.entries())))
 
         message.innerHTML = "Successfully created new user."
+        localStorage.setItem("userProfiles", JSON.stringify(Array.from(users.entries())))
+
     }
 
 }
