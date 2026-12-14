@@ -98,9 +98,8 @@ main {
 	border-radius: 15px;
 	box-shadow: 0 12px 28px #00000080;
 	gap: 12px;
-	max-height: calc(100vh - 32px);
+	height: 384px;
 	max-width: 640px;
-	min-height: 256px;
 	padding: 24px;
 	width: 100%;
 	z-index: 101;
