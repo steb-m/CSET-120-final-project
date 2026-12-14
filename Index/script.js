@@ -1,4 +1,3 @@
-let signedIn = false;
 let signOutButton = document.getElementById("sign-out"), signInButton = document.getElementById("sign-in");
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -21,11 +20,11 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 if (signedIn) {
-    signInButton.hidden = true;
-    signOutButton.hidden = false;
+    signInButton.style.display = "none";
+    signOutButton.style.display = "block";
 } else {
-    signInButton = false;
-    signOutButton = true;
+    signInButton.style.display = "block";
+    signOutButton.style.display = "none";
 }
 
 
@@ -57,6 +56,6 @@ if (signOutButton) {
         if (userBanner) {
             userBanner.hidden = true;
         }
-        signedIn = false;
+        
     });
 }

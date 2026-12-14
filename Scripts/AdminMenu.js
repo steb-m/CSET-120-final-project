@@ -1,4 +1,4 @@
-let menu = { items: [] };
+let menu = fetch("../assets/menu.json");
 let editingItemId = null;
 
 async function loadAdminMenu() {
@@ -90,7 +90,7 @@ function renderAdminBanner() {
 		const dishDescription = String(data.get('description') || '').trim();
 
 		if (!dishTitle || !Number.isFinite(dishPrice) || !dishCategory || !dishDescription) return;
-
+		
 		if (editingItemId !== null) {
 			const targetIndex = menu.items.findIndex((entry) => entry.id === editingItemId);
 			if (targetIndex !== -1) {

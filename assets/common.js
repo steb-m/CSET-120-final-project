@@ -57,7 +57,7 @@ function updateAuthDisplay() {
 
     if (logOutButton) {
         logOutButton.hidden = !isLoggedIn;
-        logOutButton.onclick = handleSignOut;
+        logOutButton.onclick = handleSignOut();
     }
 
     if (userBanner) {
@@ -79,4 +79,4 @@ function updateAuthDisplay() {
     }
 }
 
-document.addEventListener("DOMContentLoaded", updateAuthDisplay);
+document.addEventListener("DOMContentLoaded", updateAuthDisplay());
