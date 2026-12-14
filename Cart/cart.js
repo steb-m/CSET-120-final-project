@@ -40,25 +40,29 @@ const updateSubtotal = () => {
 	requestsBox = document.createElement("div"),
 	requestsTitle = document.createElement("h1"),
 	requestsInput = document.createElement("textarea"),
+	requestsLimit = document.createElement("p"),
 	requestsApply = document.createElement("button");
 
 	requestsContainer.id = "requests-container";
 	requestsContainer.setAttribute("onclick", "if (event.target === this) this.remove();");
 	requestsBox.id = "requests-box";
 	requestsTitle.id = "requests-title", requestsTitle.textContent = "Requests";
-	requestsInput.id = "requests-input", requestsInput.maxLength = 200, requestsInput.placeholder = "Specify requests here";
+	requestsInput.id = "requests-input", requestsInput.maxLength = 200, requestsInput.placeholder = "Specify requests here in a maximum of 200 characters.";
+	requestsInput.setAttribute("oninput", `document.getElementById("requests-limit").textContent = 200 - this.value.length;`);
 	requestsApply.className = "btn", requestsApply.id = "requests-apply", requestsApply.textContent = "Apply";
-	requestsApply.setAttribute("onclick", `saveRequests();`)
+	requestsApply.setAttribute("onclick", "saveRequests();")
 
 	try { // Getting from local storage throws error if item doesn't exist
 		const request = localStorage.getItem("request");
-		requestsInput.textContent = request;
+		requestsInput.value = request;
 	} catch {
-		requestsInput.textContent = "";
+		requestsInput.value = "";
 	}
 
+	requestsLimit.id = "requests-limit", requestsLimit.textContent = 200 - requestsInput.value.length;
 	// Assemble elems
-	requestsBox.appendChild(requestsTitle), requestsBox.appendChild(requestsInput), requestsBox.appendChild(requestsApply);
+	requestsBox.appendChild(requestsTitle), requestsBox.appendChild(requestsInput),
+	requestsBox.appendChild(requestsLimit), requestsBox.appendChild(requestsApply);
 	requestsContainer.appendChild(requestsBox);
 	mainContent.appendChild(requestsContainer);
 }, createLabeledInput = ({ id, label, placeholder, maxLength }) => { // Create multiple inputs for payment system
