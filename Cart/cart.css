@@ -142,6 +142,7 @@ main {
 	display: flex;
 	inset: 0;
 	justify-content: center;
+	min-width: 360px;
 	padding: 16px;
 	position: fixed;
 	z-index: 200;

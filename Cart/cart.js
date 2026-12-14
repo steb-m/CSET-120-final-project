@@ -177,7 +177,7 @@ const updateSubtotal = () => {
 	tipContainer.id = "payment-tip-container";
 	tipCheckbox.checked = true, tipCheckbox.id = "payment-tip-checkbox", tipCheckbox.type = "checkbox";
 	tipCheckbox.setAttribute("onchange", "toggleTip(this);");
-	tipLabel.id = "payment-tip-label", tipLabel.textContent = "Add tip?";
+	tipLabel.id = "payment-tip-label", tipLabel.textContent = "Add tip";
 	tipContainer.append(tipCheckbox, tipLabel);
 	form.append(nameField.wrapper, numberField.wrapper, expField.wrapper, cvcField.wrapper, tipContainer, errorMsg, payBtn);
 	errorMsg.id = "error";
