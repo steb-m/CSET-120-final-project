@@ -57,7 +57,7 @@ function updateAuthDisplay() {
 
     if (logOutButton) {
         logOutButton.hidden = !isLoggedIn;
-        logOutButton.onclick = handleSignOut;
+        logOutButton.onclick = handleSignOut();
     }
 
     if (userBanner) {
@@ -68,7 +68,7 @@ function updateAuthDisplay() {
         const displayName = user.getName() || "Guest";
         const roleTag = isAdmin ? " [Manager]" : "";
         if (bannerName) {
-            bannerName.textContent = `Name: ${displayName}${roleTag}`;
+            bannerName.textContent = `Name: ${displayName} ${roleTag}`;
         }
         if (bannerEmail) {
             bannerEmail.textContent = `Email: ${user.getEmail()}`;
@@ -79,4 +79,4 @@ function updateAuthDisplay() {
     }
 }
 
-document.addEventListener("DOMContentLoaded", updateAuthDisplay);
+document.addEventListener("DOMContentLoaded", updateAuthDisplay());

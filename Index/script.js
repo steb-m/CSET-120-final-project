@@ -1,6 +1,7 @@
+let signOutButton = document.getElementById("sign-out"), signInButton = document.getElementById("sign-in");
+
 document.addEventListener("DOMContentLoaded", () => {
     const items = document.querySelectorAll(".flexbox-item");
-
     if ("IntersectionObserver" in window) {
         const observer = new IntersectionObserver(
             (entries) => {
@@ -18,15 +19,22 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
-const signOutButton = document.getElementById("sign-out");
-const signInButton = document.getElementById("sign-in");
+if (signedIn) {
+    signInButton.style.display = "none";
+    signOutButton.style.display = "block";
+} else {
+    signInButton.style.display = "block";
+    signOutButton.style.display = "none";
+}
+
+
 
 if (signOutButton) {
     signOutButton.addEventListener("click", async function (event) {
         event.preventDefault();
 
         if (typeof window.signOut === "function") {
-            await window.signOut();
+            await window.onSignOut();
         }
 
         const sessionKeys = [
@@ -48,5 +56,6 @@ if (signOutButton) {
         if (userBanner) {
             userBanner.hidden = true;
         }
+        
     });
 }

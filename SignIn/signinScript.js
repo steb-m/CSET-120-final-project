@@ -90,6 +90,7 @@ function handleSignIn() {
 
     saveCurrentUser(account);
     showStatus("Login successful!");
+
     updateAuthDisplay();
     localStorage.setItem("email", email);
     localStorage.setItem("password", password);
@@ -97,6 +98,7 @@ function handleSignIn() {
     localStorage.setItem("firstName", account.firstName);
     localStorage.setItem("lastName", account.lastName);
     localStorage.setItem("currentUser", JSON.stringify(account));
+    signedIn = true;
     window.location.href = "../index.html";
 }
 
@@ -121,6 +123,6 @@ function onSignOut() {
     localStorage.removeItem("firstName");
     localStorage.removeItem("lastName");
     localStorage.removeItem("currentUser");
-    
+    signedIn = false;
     updateAuthDisplay();
 }
