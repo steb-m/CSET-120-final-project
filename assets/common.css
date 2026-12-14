@@ -93,13 +93,12 @@
 } #nav-links a, #nav-links p {
 	font-size: 1.2rem;
 	overflow: hidden;
-	padding: 5px 10px;
+	padding: 0 10px 5px 10px;
 	position: relative;
 	text-decoration: none;
 	font-family: "Dosis", system-ui;
 } #nav-links p {
-	margin: -5px 0;
-	padding: inherit 0;
+	margin: 0;
 } #nav-links a:after {
 	content: '';
 	position: absolute;
