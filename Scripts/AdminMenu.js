@@ -147,6 +147,7 @@ function renderAdminBanner() {
 			form.elements.title.value = item.title ?? '';
 			form.elements.price.value = item.price ?? '';
 			form.elements.category.value = item.category ?? '';
+			form.elements.type.value = item.type ?? '';
 			form.elements.image.value = item.image === 'default.webp' ? '' : (item.image ?? '');
 			form.elements.description.value = item.description ?? '';
 			submitButton.textContent = 'Update Item';

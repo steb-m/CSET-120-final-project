@@ -1,5 +1,6 @@
 const mainContent = document.getElementsByTagName("main")[0], noItems = document.createElement("h2");
 noItems.id = "no-items", noItems.textContent = "You have no items in the cart!";
+const clearButton = document.querySelector("#clear-button")
 
 const updateTotal = () => {
 	const cartDetails = document.getElementsByClassName("details-container");
@@ -21,6 +22,7 @@ const updateTotal = () => {
 		const noItems = document.createElement("h2");
 		noItems.id = "no-items", noItems.textContent = "You have no items in the cart!";
 		mainContent.append(noItems);
+		clearButton.style.display = "none"
 	} else updateTotal();
 
 	updateCart();
@@ -40,10 +42,10 @@ const updateTotal = () => {
 	document.getElementById("requests-container").remove();
 }, loadRequests = () => {
 	const requestsContainer = document.createElement("div"),
-	requestsBox = document.createElement("div"),
-	requestsTitle = document.createElement("h1"),
-	requestsInput = document.createElement("textarea"),
-	requestsApply = document.createElement("button");
+		requestsBox = document.createElement("div"),
+		requestsTitle = document.createElement("h1"),
+		requestsInput = document.createElement("textarea"),
+		requestsApply = document.createElement("button");
 
 	requestsContainer.id = "requests-container";
 	requestsContainer.setAttribute("onclick", "if (event.target === this) this.remove();");
@@ -65,8 +67,8 @@ const updateTotal = () => {
 	mainContent.appendChild(requestsContainer);
 }, createLabeledInput = ({ id, label, placeholder, maxLength }) => {
 	const wrapper = document.createElement("div"),
-	labelEl = document.createElement("label"),
-	inputEl = document.createElement("input");
+		labelEl = document.createElement("label"),
+		inputEl = document.createElement("input");
 
 	wrapper.className = "payment-input-wrapper";
 	labelEl.className = "payment-input-label", labelEl.htmlFor = id, labelEl.textContent = label;
@@ -85,34 +87,34 @@ const updateTotal = () => {
 	return `${digits.slice(0, 2)}/${digits.slice(2)}`;
 }, buildPaymentModal = () => {
 	const backdrop = document.createElement("div"),
-	card = document.createElement("div"),
-	header = document.createElement("div"),
-	heading = document.createElement("h3"),
-	subtotalLine = document.createElement("p"),
-	tipLine = document.createElement("p"),
-	subtotalValue = document.createElement("strong"),
-	form = document.createElement("form"),
-	nameField = createLabeledInput({
-		id: "pay-name",
-		label: "Name on card",
-		placeholder: "First Middle Last"
-	}), numberField = createLabeledInput({
-		id: "pay-number",
-		label: "Card number",
-		placeholder: "0000 0000 0000 0000",
-		maxLength: 19
-	}), expField = createLabeledInput({
-		id: "pay-exp",
-		label: "Expiry (MM/YY)",
-		placeholder: "00/00",
-		maxLength: 5
-	}), cvcField = createLabeledInput({
-		id: "pay-cvc",
-		label: "CVC",
-		placeholder: "000",
-		maxLength: 4
-	}), errorMsg = document.createElement("p"),
-	payBtn = document.createElement("button");
+		card = document.createElement("div"),
+		header = document.createElement("div"),
+		heading = document.createElement("h3"),
+		subtotalLine = document.createElement("p"),
+		tipLine = document.createElement("p"),
+		subtotalValue = document.createElement("strong"),
+		form = document.createElement("form"),
+		nameField = createLabeledInput({
+			id: "pay-name",
+			label: "Name on card",
+			placeholder: "First Middle Last"
+		}), numberField = createLabeledInput({
+			id: "pay-number",
+			label: "Card number",
+			placeholder: "0000 0000 0000 0000",
+			maxLength: 19
+		}), expField = createLabeledInput({
+			id: "pay-exp",
+			label: "Expiry (MM/YY)",
+			placeholder: "00/00",
+			maxLength: 5
+		}), cvcField = createLabeledInput({
+			id: "pay-cvc",
+			label: "CVC",
+			placeholder: "000",
+			maxLength: 4
+		}), errorMsg = document.createElement("p"),
+		payBtn = document.createElement("button");
 
 	backdrop.id = "payment-modal";
 	backdrop.setAttribute("onclick", "if (event.target === this) this.remove();");
@@ -150,12 +152,13 @@ const updateTotal = () => {
 			const noItems = document.createElement("h2");
 			noItems.id = "no-items", noItems.textContent = "You have no items in the cart!";
 			mainContent.append(noItems);
+			clearButton.style.display = "none"
 
 			card.innerHTML = "";
 
 			const doneTitle = document.createElement("h4"),
-			doneRef = document.createElement("p"),
-			doneBtn = document.createElement("button");
+				doneRef = document.createElement("p"),
+				doneBtn = document.createElement("button");
 
 			doneTitle.id = "payment-done-title", doneTitle.textContent = "Order confirmed";
 			doneRef.id = "payment-done-reference", doneRef.textContent = `Reference: ORD-${Math.floor(100000 + Math.random() * 900000)}`;
@@ -173,11 +176,11 @@ const updateTotal = () => {
 
 if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json()).then(data => {
 	const checkoutCart = document.createElement("ul"),
-	requestButton = document.createElement("button"),
-	orderButton = document.createElement("button"),
-	subtotalContainer = document.createElement("div"),
-	subtotalLabel = document.createElement("label"),
-	subtotalElem = document.createElement("p");
+		requestButton = document.createElement("button"),
+		orderButton = document.createElement("button"),
+		subtotalContainer = document.createElement("div"),
+		subtotalLabel = document.createElement("label"),
+		subtotalElem = document.createElement("p");
 	checkoutCart.id = "checkout-cart";
 	requestButton.className = "btn", requestButton.id = "request-button", requestButton.textContent = "Requests";
 	requestButton.setAttribute("onclick", "loadRequests();");
@@ -189,10 +192,10 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 
 	for (const cartItemTitle of cart) {
 		const cartItem = data.items.find(item => item.title === cartItemTitle), cartItemElem = document.createElement("li"),
-		itemContainer = document.createElement("span"), detailsContainer = document.createElement("span"), itemImgElem = document.createElement("img"),
-		itemTitleElem = document.createElement("h2"), itemPriceElem = document.createElement("p"), quantitySelect = document.createElement("input"),
-		removeButton = document.createElement("button");
-
+			itemContainer = document.createElement("span"), detailsContainer = document.createElement("span"), itemImgElem = document.createElement("img"),
+			itemTitleElem = document.createElement("h2"), itemPriceElem = document.createElement("p"), quantitySelect = document.createElement("input"),
+			removeButton = document.createElement("button");
+		console.log(cart)
 		cartItemElem.className = "cart-item";
 		itemContainer.className = "item-container";
 		detailsContainer.className = "details-container";
@@ -203,7 +206,7 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 		quantitySelect.className = "quantity-select", quantitySelect.type = "number", quantitySelect.value = 1;
 		quantitySelect.setAttribute("onchange", "updateQuantity(this);");
 		removeButton.className = "remove-button", removeButton.textContent = "Remove",
-		removeButton.setAttribute("onclick", "removeFromCart(this.parentNode.parentNode);");
+			removeButton.setAttribute("onclick", "removeFromCart(this.parentNode.parentNode);");
 
 		itemContainer.appendChild(itemImgElem), itemContainer.appendChild(itemTitleElem);
 		detailsContainer.appendChild(itemPriceElem), detailsContainer.appendChild(quantitySelect), detailsContainer.appendChild(removeButton);
@@ -213,7 +216,16 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 
 	subtotalContainer.appendChild(subtotalLabel), subtotalContainer.appendChild(subtotalElem);
 	mainContent.appendChild(checkoutCart), mainContent.appendChild(subtotalContainer),
-	mainContent.appendChild(requestButton), mainContent.appendChild(orderButton);
+		mainContent.appendChild(requestButton), mainContent.appendChild(orderButton);
 	updateTotal();
 });
-else mainContent.append(noItems);
+else {
+	mainContent.append(noItems)
+	clearButton.style.display = "none"
+}
+
+clearButton.addEventListener("click", (event) => {
+	localStorage.removeItem("cart")
+	localStorage.removeItem("request")
+	window.location.reload();
+})
