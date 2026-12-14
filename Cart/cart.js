@@ -98,7 +98,7 @@ const updateSubtotal = () => {
 		tipAmountLabel.id = "payment-tip-amount-label", tipAmountLabel.textContent = "Tip amount: $";
 		document.getElementById("payment-tip-container").append(tipAmountLabel, tipAmountField);
 		document.getElementById("payment-tip").textContent = "$" + tipAmount;
-		document.getElementById("payment-total").textContent = "$" + paymentTotal;
+		document.getElementById("payment-total").textContent = "$" + paymentTotal.toFixed(2);
 	} else { // Set tip to $0.00 & remove tip amount field
 		document.getElementById("payment-tip").textContent = "$0.00";
 		document.getElementById("payment-total").textContent = document.getElementById("payment-subtotal").textContent;
@@ -181,13 +181,7 @@ const updateSubtotal = () => {
 	totalLine.append("Total: ", totalValue);
 	subtotalValue.id = "payment-subtotal", subtotalValue.textContent = document.getElementById("subtotal").textContent;
 	tipValue.id = "payment-tip", tipValue.textContent = "$" + Number(subtotalValue.textContent.slice(1) * .15).toFixed(2);
-
-	// Can't convert & add the 2 numbers on same line
-	const subtotalValueNum = Number(subtotalValue.textContent.slice(1)),
-	tipValueNum = Number(tipValue.textContent.slice(1)),
-	totalValueNum = (subtotalValueNum + tipValueNum).toFixed(2);
-
-	totalValue.id = "payment-total", totalValue.textContent = "$" + totalValueNum;
+	totalValue.id = "payment-total";
 	totalContainer.id = "total-container";
 	totalContainer.append(subtotalLine, tipLine, totalLine, cashNotice);
 	tipContainer.id = "payment-tip-container";
@@ -250,7 +244,7 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 	subtotalLabel = document.createElement("label"),
 	subtotalElem = document.createElement("p");
 	checkoutCart.id = "checkout-cart";
-	requestButton.className = "btn", requestButton.id = "request-button", requestButton.textContent = "Requests";
+	requestButton.className = "btn", requestButton.id = "requests-button", requestButton.textContent = "Requests";
 	requestButton.setAttribute("onclick", "loadRequests();");
 	orderButton.className = "btn", orderButton.id = "order-button", orderButton.textContent = "Order";
 	orderButton.setAttribute("onclick", `buildPaymentModal();`);

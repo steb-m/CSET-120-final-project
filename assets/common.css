@@ -38,11 +38,13 @@
 	font-family: "Dosis", system-ui, sans-serif;
 } header {
 	animation: fadeSlideDown 0.8s ease-out forwards;
-	background: linear-gradient(to bottom, #03071e, transparent);
+	backdrop-filter: blur(4px);
+	background-color: #03071ebf;
+	border-bottom: 1px solid goldenrod;
 	color: #f0f0f0;
 	font-weight: 200;
 	min-width: 400px;
-	padding: 20px 0;
+	padding: 10px 0;
 	pointer-events: none;
 	position: sticky;
 	top: 0;
@@ -91,7 +93,6 @@
 	pointer-events: visibleFill;
 	transition: border-color 300ms ease, color 300ms ease;
 } #nav-links a, #nav-links p {
-	background-color: #000000bf;
 	font-size: 1.2rem;
 	overflow: hidden;
 	padding: 5px 10px;
@@ -118,7 +119,6 @@
 	color: #d00000;
 	text-align: center;
 	padding: 25px 0 50px 0;
-	position: fixed;
 	width: 100%;
 	background: linear-gradient(to top, #000000, transparent);
 	bottom: 0;
