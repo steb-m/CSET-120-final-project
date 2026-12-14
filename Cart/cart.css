@@ -212,7 +212,6 @@ main {
 } div#payment-tip-container {
 	display: flex;
 	height: 32px;
-	justify-content: center;
 } input#payment-tip-checkbox {
 	aspect-ratio: 1;
 	margin-right: 8px;

@@ -86,8 +86,6 @@
 	display: flex;
 	justify-content: space-around;
 	list-style: none;
-} #nav-links li {
-	margin: 0 10px;
 } #nav-links a {
 	color: #fff;
 	pointer-events: visibleFill;
@@ -100,7 +98,8 @@
 	text-decoration: none;
 	font-family: "Dosis", system-ui;
 } #nav-links p {
-	margin-top: -5px;
+	margin: -5px 0;
+	padding: inherit 0;
 } #nav-links a:after {
 	content: '';
 	position: absolute;
