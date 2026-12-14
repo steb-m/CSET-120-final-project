@@ -58,7 +58,6 @@ button.menu-item {
 	overflow: hidden;
 	padding: 0;
 	position: relative;
-	text-align: center;
 	transition: border-color 333.333ms ease, box-shadow 333.333ms ease, scale 333.333ms ease;
 }
 
