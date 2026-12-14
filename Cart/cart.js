@@ -113,6 +113,13 @@ const updateSubtotal = () => {
 	document.getElementById("payment-tip").textContent = "$" + paymentTipField.value;
 	const paymentTotal = Number(document.getElementById("payment-subtotal").textContent.slice(1)) + inputNum;
 	document.getElementById("payment-total").textContent = "$" + paymentTotal.toFixed(2);
+}, togglePayMethod = (input) => {
+	const currentMethod = document.getElementsByClassName("active-header")[0];
+	input.className = "active-header";
+	currentMethod.className = "inactive-header";
+	const paymentWrappers = document.getElementsByClassName("payment-input-wrapper");
+	if (input.textContent === "Cash Payment") for (const paymentWrapper of paymentWrappers) paymentWrapper.style.display = "none";
+	else for (const paymentWrapper of paymentWrappers) paymentWrapper.style.display = "";
 }, buildPaymentModal = () => {
 	const backdrop = document.createElement("div"),
 	card = document.createElement("div"),
@@ -155,7 +162,9 @@ const updateSubtotal = () => {
 	backdrop.setAttribute("onclick", "if (event.target === this) this.remove();");
 	card.id = "payment-card";
 	cardHeader.className = "active-header", cardHeader.id = "payment-card-header", cardHeader.textContent = "Card Payment";
-	cashHeader.id = "payment-cash-header", cashHeader.textContent = "Cash Payment";
+	cardHeader.setAttribute("onclick", "togglePayMethod(this)");
+	cashHeader.className = "inactive-header", cashHeader.id = "payment-cash-header", cashHeader.textContent = "Cash Payment";
+	cashHeader.setAttribute("onclick", "togglePayMethod(this)");
 	subtotalLine.id = "subtotal-line";
 	subtotalLine.append("Subtotal: ", subtotalValue);
 	tipLine.id = "tip-line";
