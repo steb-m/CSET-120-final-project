@@ -256,7 +256,15 @@ main {
 	justify-self: center;
 	margin-top: 16px;
 	padding: 9px 18px;
-} /* Engine-dependent properties
+} button#clear-button {
+	background-color: rgb(150, 114, 23);
+	display: block;
+	justify-self: center;
+	border: none;
+	animation: none;
+}
+
+/* Engine-dependent properties
 WebKit (Chromium, Safari) */
 input.quantity-select::-webkit-inner-spin-button, input.quantity-select::-webkit-outer-spin-button {
 	opacity: 1;

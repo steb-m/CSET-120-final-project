@@ -32,7 +32,7 @@ function renderMenu(items) {
 		menuItemElem.appendChild(itemInfoElem);
 		if (item.type == "special") {
 			menuItemElem.classList.add("special")
-			itemTitleElem.textContent = "SPECIAL - " + itemTitleElem.textContent
+			itemDescElem.textContent = "SPECIAL - " + itemDescElem.textContent
 			menuTag.prepend(menuItemElem)
 		}else{
 			menuTag.appendChild(menuItemElem);
