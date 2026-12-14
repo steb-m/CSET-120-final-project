@@ -111,7 +111,11 @@ function currentUserIsAdmin() {
 			return currentUser.isAdmin();
 		}
 	
-	let email = localStorage.getItem('email').trim().toLowerCase();
-	if (!email) return false;
+	try {
+        var email = localStorage.getItem('email').trim().toLowerCase();
+    } catch {
+        var email = "";
+    }
+	if (email === "") return false;
 	return users.get(email).isAdmin();
 }

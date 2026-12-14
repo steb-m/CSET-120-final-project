@@ -1,13 +1,14 @@
+// All JS operates within `main` tag; no items is default state
 const mainContent = document.getElementsByTagName("main")[0], noItems = document.createElement("h2");
 noItems.id = "no-items", noItems.textContent = "You have no items in the cart!";
 const clearButton = document.querySelector("#clear-button")
 
-const updateTotal = () => {
+const updateSubtotal = () => {
 	const cartDetails = document.getElementsByClassName("details-container");
 	let totalPrice = 0;
-
-	for (const cartDetail of cartDetails) {
-		totalPrice += Number(cartDetail.getElementsByClassName("item-price")[0].textContent.substring(1)) * cartDetail.getElementsByClassName("quantity-select")[0].value;
+	
+	for (const cartDetail of cartDetails) { // Add (price * quantity) to subtotal for each item
+		totalPrice += Number(cartDetail.getElementsByClassName("item-price")[0].textContent.slice(1)) * cartDetail.getElementsByClassName("quantity-select")[0].value;
 	}
 
 	document.getElementById("subtotal").textContent = `$${totalPrice.toFixed(2)}`;
@@ -26,8 +27,15 @@ const updateTotal = () => {
 	} else updateTotal();
 
 	updateCart();
-	item.remove();
-}, updateQuantity = (input) => {
+
+	if (cart.length === 0) { // Remove all contents & append "no items" if cart empty
+		mainContent.remove();
+		document.body.append(noItems);
+	} else { // Otherwise, remove just the menu item & update subtotal
+		item.remove();
+		updateSubtotal();
+	}
+}, updateQuantity = (input) => { // Make sure item quantity never goes below min or above max
 	const inputValue = Number(input.value), inputMax = Number(input.max);
 
 	if (inputValue > inputMax) input.value = inputMax;
@@ -36,36 +44,42 @@ const updateTotal = () => {
 		if (inputValue < inputMin) input.value = inputMin;
 	}
 
-	updateTotal();
-}, saveRequests = () => {
-	localStorage.setItem("request", document.getElementById("requests-input").value);
+	updateSubtotal();
+}, saveRequests = () => { // Save request info for (re)use later
+	const requestsValue = document.getElementById("requests-input").value;
+	requestsValue ? localStorage.setItem("request", requestsValue) : localStorage.removeItem("request");
 	document.getElementById("requests-container").remove();
-}, loadRequests = () => {
+}, loadRequests = () => { // Load the requests box above existing elems
 	const requestsContainer = document.createElement("div"),
-		requestsBox = document.createElement("div"),
-		requestsTitle = document.createElement("h1"),
-		requestsInput = document.createElement("textarea"),
-		requestsApply = document.createElement("button");
+	requestsBox = document.createElement("div"),
+	requestsTitle = document.createElement("h1"),
+	requestsInput = document.createElement("textarea"),
+	requestsLimit = document.createElement("p"),
+	requestsApply = document.createElement("button");
 
 	requestsContainer.id = "requests-container";
 	requestsContainer.setAttribute("onclick", "if (event.target === this) this.remove();");
 	requestsBox.id = "requests-box";
 	requestsTitle.id = "requests-title", requestsTitle.textContent = "Requests";
-	requestsInput.id = "requests-input", requestsInput.placeholder = "Specify requests here";
+	requestsInput.id = "requests-input", requestsInput.maxLength = 200, requestsInput.placeholder = "Specify requests here in a maximum of 200 characters.";
+	requestsInput.setAttribute("oninput", `document.getElementById("requests-limit").textContent = 200 - this.value.length;`);
 	requestsApply.className = "btn", requestsApply.id = "requests-apply", requestsApply.textContent = "Apply";
-	requestsApply.setAttribute("onclick", `saveRequests();`)
+	requestsApply.setAttribute("onclick", "saveRequests();")
 
-	try {
+	try { // Getting from local storage throws error if item doesn't exist
 		const request = localStorage.getItem("request");
-		requestsInput.textContent = request;
+		requestsInput.value = request;
 	} catch {
-		requestsInput.textContent = "";
+		requestsInput.value = "";
 	}
 
-	requestsBox.appendChild(requestsTitle), requestsBox.appendChild(requestsInput), requestsBox.appendChild(requestsApply);
+	requestsLimit.id = "requests-limit", requestsLimit.textContent = 200 - requestsInput.value.length;
+	// Assemble elems
+	requestsBox.appendChild(requestsTitle), requestsBox.appendChild(requestsInput),
+	requestsBox.appendChild(requestsLimit), requestsBox.appendChild(requestsApply);
 	requestsContainer.appendChild(requestsBox);
 	mainContent.appendChild(requestsContainer);
-}, createLabeledInput = ({ id, label, placeholder, maxLength }) => {
+}, createLabeledInput = ({ id, label, placeholder, maxLength }) => { // Create multiple inputs for payment system
 	const wrapper = document.createElement("div"),
 		labelEl = document.createElement("label"),
 		inputEl = document.createElement("input");
@@ -76,58 +90,108 @@ const updateTotal = () => {
 	if (maxLength) inputEl.maxLength = maxLength;
 
 	wrapper.append(labelEl, inputEl);
-
 	return { wrapper, inputEl };
-}, formatCardNumber = (value) => {
+}, formatCardNumber = (value) => { // Place space after every 4 digits of card number
 	const digitsOnly = value.replace(/\D/g, "").slice(0, 16), groups = digitsOnly.match(/.{1,4}/g);
 	return groups ? groups.join(" ") : "";
-}, formatExpiry = (value) => {
+}, formatExpiry = (value) => { // Place slash between month & year digits of expiration date
 	const digits = value.replace(/\D/g, "").slice(0, 4);
 	if (digits.length <= 2) return digits;
 	return `${digits.slice(0, 2)}/${digits.slice(2)}`;
+}, toggleTip = (input) => {
+	if (input.checked) { // If "add tip" box is checked
+		const tipAmountField = document.createElement("input"),
+		tipAmountLabel = document.createElement("label"),
+		paymentSubtotal = Number(document.getElementById("payment-subtotal").textContent.slice(1)),
+		tipAmount = Number((paymentSubtotal * .15).toFixed(2)), // Defaults to 15% of subtotal
+		paymentTotal = paymentSubtotal + tipAmount;
+		tipAmountField.id = "payment-tip-field", tipAmountField.min = .01,
+		tipAmountField.step = .01, tipAmountField.type = "number", tipAmountField.value = tipAmount;
+		tipAmountField.setAttribute("onchange", "changeTip(this.value);");
+		tipAmountLabel.id = "payment-tip-amount-label", tipAmountLabel.textContent = "Tip amount: $";
+		document.getElementById("payment-tip-container").append(tipAmountLabel, tipAmountField);
+		document.getElementById("payment-tip").textContent = "$" + tipAmount;
+		document.getElementById("payment-total").textContent = "$" + paymentTotal;
+	} else { // Set tip to $0.00 & remove tip amount field
+		document.getElementById("payment-tip").textContent = "$0.00";
+		document.getElementById("payment-total").textContent = document.getElementById("payment-subtotal").textContent;
+		document.getElementById("payment-tip-amount-label").remove();
+		document.getElementById("payment-tip-field").remove();
+	}
+}, changeTip = (input) => { // Update tip & total values in total container; make sure tip value is valid
+	let inputNum = Number(input);
+	const paymentTipField = document.getElementById("payment-tip-field");
+	if (inputNum < Number(paymentTipField.min)) inputNum = Number(paymentTipField.min);
+	paymentTipField.value = inputNum.toFixed(2);
+	document.getElementById("payment-tip").textContent = "$" + paymentTipField.value;
+	const paymentTotal = Number(document.getElementById("payment-subtotal").textContent.slice(1)) + inputNum;
+	document.getElementById("payment-total").textContent = "$" + paymentTotal.toFixed(2);
 }, buildPaymentModal = () => {
 	const backdrop = document.createElement("div"),
-		card = document.createElement("div"),
-		header = document.createElement("div"),
-		heading = document.createElement("h3"),
-		subtotalLine = document.createElement("p"),
-		tipLine = document.createElement("p"),
-		subtotalValue = document.createElement("strong"),
-		form = document.createElement("form"),
-		nameField = createLabeledInput({
-			id: "pay-name",
-			label: "Name on card",
-			placeholder: "First Middle Last"
-		}), numberField = createLabeledInput({
-			id: "pay-number",
-			label: "Card number",
-			placeholder: "0000 0000 0000 0000",
-			maxLength: 19
-		}), expField = createLabeledInput({
-			id: "pay-exp",
-			label: "Expiry (MM/YY)",
-			placeholder: "00/00",
-			maxLength: 5
-		}), cvcField = createLabeledInput({
-			id: "pay-cvc",
-			label: "CVC",
-			placeholder: "000",
-			maxLength: 4
-		}), errorMsg = document.createElement("p"),
-		payBtn = document.createElement("button");
+	card = document.createElement("div"),
+	cardHeader = document.createElement("button"),
+	cashHeader = document.createElement("button"),
+	totalContainer = document.createElement("div"),
+	subtotalLine = document.createElement("p"),
+	tipLine = document.createElement("p"),
+	totalLine = document.createElement("p"),
+	subtotalValue = document.createElement("strong"),
+	tipValue = document.createElement("strong"),
+	totalValue = document.createElement("strong"),
+	form = document.createElement("form"),
+	nameField = createLabeledInput({
+		id: "pay-name",
+		label: "Name on card",
+		placeholder: "First Middle Last"
+	}), numberField = createLabeledInput({
+		id: "pay-number",
+		label: "Card number",
+		placeholder: "0000 0000 0000 0000",
+		maxLength: 19
+	}), expField = createLabeledInput({
+		id: "pay-exp",
+		label: "Expiry (MM/YY)",
+		placeholder: "00/00",
+		maxLength: 5
+	}), cvcField = createLabeledInput({
+		id: "pay-cvc",
+		label: "CVC",
+		placeholder: "000",
+		maxLength: 3
+	}), tipContainer = document.createElement("div"),
+	tipCheckbox = document.createElement("input"),
+	tipLabel = document.createElement("label"),
+	errorMsg = document.createElement("p"),
+	payBtn = document.createElement("button");
 
 	backdrop.id = "payment-modal";
 	backdrop.setAttribute("onclick", "if (event.target === this) this.remove();");
 	card.id = "payment-card";
-	header.id = "payment-header";
-	header.append(heading);
-	heading.id = "payment-heading", heading.textContent = "Card Payment";
+	cardHeader.className = "active-header", cardHeader.id = "payment-card-header", cardHeader.textContent = "Card Payment";
+	cashHeader.id = "payment-cash-header", cashHeader.textContent = "Cash Payment";
 	subtotalLine.id = "subtotal-line";
 	subtotalLine.append("Subtotal: ", subtotalValue);
 	tipLine.id = "tip-line";
-	tipLine.append("Tip: ", .2);
+	tipLine.append("Tip: ", tipValue);
+	totalLine.id = "total-line";
+	totalLine.append("Total: ", totalValue);
 	subtotalValue.id = "payment-subtotal", subtotalValue.textContent = document.getElementById("subtotal").textContent;
-	form.append(nameField.wrapper, numberField.wrapper, expField.wrapper, cvcField.wrapper, errorMsg, payBtn);
+	tipValue.id = "payment-tip", tipValue.textContent = "$" + Number(subtotalValue.textContent.slice(1) * .15).toFixed(2);
+
+	// Can't convert & add the 2 numbers on same line
+	const subtotalValueNum = Number(subtotalValue.textContent.slice(1)),
+	tipValueNum = Number(tipValue.textContent.slice(1)),
+	totalValueNum = (subtotalValueNum + tipValueNum).toFixed(2);
+
+	totalValue.id = "payment-total", totalValue.textContent = "$" + totalValueNum;
+	totalContainer.id = "total-container";
+	totalContainer.append(subtotalLine, tipLine, totalLine);
+	tipContainer.id = "payment-tip-container";
+	tipCheckbox.checked = true, tipCheckbox.id = "payment-tip-checkbox", tipCheckbox.type = "checkbox";
+	tipCheckbox.setAttribute("onchange", "toggleTip(this);");
+	tipLabel.id = "payment-tip-label", tipLabel.textContent = "Add tip";
+	tipContainer.append(tipCheckbox, tipLabel);
+	form.append(nameField.wrapper, numberField.wrapper, expField.wrapper, cvcField.wrapper, tipContainer, errorMsg, payBtn);
 	errorMsg.id = "error";
 	payBtn.className = "btn", payBtn.id = "payment-button", payBtn.textContent = "Submit payment", payBtn.type = "submit";
 
@@ -135,15 +199,17 @@ const updateTotal = () => {
 	expField.inputEl.addEventListener("input", (e) => { e.target.value = formatExpiry(e.target.value); });
 
 	form.addEventListener("submit", (e) => {
-		e.preventDefault();
+		e.preventDefault(); // Avoid page reload
 
-		if (numberField.inputEl.value.replace(/\s+/g, "") === "0000000000000000") {
+		if (numberField.inputEl.value === "0000 0000 0000 0000") { // Block default card number
 			errorMsg.textContent = "Payment declined. Try another card number.", errorMsg.style.display = "block";
 			return;
 		}
 
+		// Credentials are valid, begin processing payment; reuse submit button for processing
 		payBtn.disabled = true, payBtn.textContent = "Processing...";
-		setTimeout(() => {
+		payBtn.style.animation = "none", payBtn.style.pointerEvents = "none";
+		setTimeout(() => { // Remove all cart items
 			cart.splice(0, cart.length);
 			updateCart();
 			document.getElementById("checkout-cart").remove();
@@ -160,20 +226,25 @@ const updateTotal = () => {
 				doneRef = document.createElement("p"),
 				doneBtn = document.createElement("button");
 
+			// Confirm order, randomly generate order number, remove payment card when clicking "Done"
 			doneTitle.id = "payment-done-title", doneTitle.textContent = "Order confirmed";
 			doneRef.id = "payment-done-reference", doneRef.textContent = `Reference: ORD-${Math.floor(100000 + Math.random() * 900000)}`;
 			doneBtn.className = "btn", doneBtn.id = "payment-done-button", doneBtn.textContent = "Close";
 			doneBtn.setAttribute("onclick", `document.getElementById("payment-modal").remove();`);
 
+			// Reuse payment card
+			card.innerHTML = "";
 			card.append(doneTitle, doneRef, doneBtn);
 		}, 1200);
 	});
 
-	card.append(header, subtotalLine, form);
+	card.append(cardHeader, cashHeader, totalContainer, form);
 	backdrop.appendChild(card);
 	document.body.appendChild(backdrop);
+	toggleTip(tipCheckbox);
 }
 
+// If cart not empty, pull menu data from JSON for each item
 if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json()).then(data => {
 	const checkoutCart = document.createElement("ul"),
 		requestButton = document.createElement("button"),
@@ -203,7 +274,8 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 		itemTitleElem.className = "item-title", itemTitleElem.textContent = cartItemTitle;
 		itemPriceElem.className = "item-price";
 		itemPriceElem.textContent = `$${cartItem.price.toFixed(2)}`;
-		quantitySelect.className = "quantity-select", quantitySelect.type = "number", quantitySelect.value = 1;
+		quantitySelect.className = "quantity-select", quantitySelect.max = 99, quantitySelect.min = 1,
+		quantitySelect.type = "number", quantitySelect.value = 1;
 		quantitySelect.setAttribute("onchange", "updateQuantity(this);");
 		removeButton.className = "remove-button", removeButton.textContent = "Remove",
 			removeButton.setAttribute("onclick", "removeFromCart(this.parentNode.parentNode);");
