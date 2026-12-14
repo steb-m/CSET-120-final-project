@@ -102,20 +102,13 @@ function clearCurrentUser() {
 let users = loadUsers();
 
 function currentUserIsAdmin() {
-		let currentUser = loadCurrentUser();
-		if (currentUser?.email) {
-			let email = currentUser.email.trim().toLowerCase();
-			if (users.has(email)) {
-				return users.get(email).isAdmin();
-			}
-			return currentUser.isAdmin();
-		}
-	
-	try {
-        var email = localStorage.getItem('email').trim().toLowerCase();
-    } catch {
-        var email = "";
+    const currentUser = loadCurrentUser();
+
+    if (currentUser?.email) {
+        const email = currentUser.email.trim().toLowerCase();
+        return users.get(email)?.isAdmin() ?? currentUser.isAdmin();
     }
-	if (email === "") return false;
-	return users.get(email).isAdmin();
+
+    const legacyEmail = localStorage.getItem("email")?.trim().toLowerCase();
+    return legacyEmail ? Boolean(users.get(legacyEmail)?.isAdmin()) : false;
 }
