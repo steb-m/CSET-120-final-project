@@ -114,17 +114,3 @@ const menuCards = document.getElementsByClassName("menu-item"), showCategory = (
 	detailsContainer.appendChild(detailsBox);
 	document.body.appendChild(detailsContainer);
 };
-
-// function writeToJSON(object) {
-// 	let response = fetch('../assets/menu.json').then(response => response.json()).then(data => {
-// 		for (const item of data.items) {
-// 			console.log(item);
-// 			if (data.items.includes(object.title)) {
-// 				let idx = data.items.indexOf(item.title);
-// 				console.log(idx + " " + data.items)
-// 				data.items.splice(idx, 1);
-// 			}
-// 		}
-// 	});
-// 	console.log(JSON.stringify(response));
-// }

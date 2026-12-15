@@ -29,6 +29,7 @@ async function loadAdminMenu() {
 }
 
 async function saveMenu() {
+	
 	localStorage.setItem('menuData', JSON.stringify(menu, null, 2));
 }
 
@@ -90,29 +91,19 @@ function renderAdminBanner() {
 		const dishDescription = String(data.get('description') || '').trim();
 
 		if (!dishTitle || !Number.isFinite(dishPrice) || !dishCategory || !dishDescription) return;
-		let index;
-		for (let item of menu.items) {
-			let dishName = item.title;
-			if (dishName === dishTitle) {
-				index = menu.items.indexOf(dishName);
-				break;
-			}
-		}
-		console.log(index)
-		if (index > -1) {
-			const targetIndex = menu.items.findIndex((entry) => entry.id === editingItemId);
-			if (targetIndex !== -1) {
-				menu.items[targetIndex] = {
-					...menu.items[targetIndex],
-					id: editingItemId,
-					title: dishTitle,
-					price: dishPrice,
-					description: dishDescription,
-					image: dishImage,
-					category: dishCategory,
-					type: dishType
-				};
-			}
+		
+		const targetIndex = menu.items.findIndex((entry) => entry.id === editingItemId);
+		if (targetIndex > -1) {
+			menu.items[targetIndex] = {
+			...menu.items[targetIndex],
+			id: editingItemId,
+			title: dishTitle,
+			price: dishPrice,
+			description: dishDescription,
+			image: dishImage,
+			category: dishCategory,
+			type: dishType
+		};
 			editingItemId = null;
 		} else {
 			menu.items.push({
@@ -125,14 +116,8 @@ function renderAdminBanner() {
 				type: dishType
 			});
 		}
-
-		writeToJSON({id: crypto.randomUUID(), //random number generator for unique id
-				title: dishTitle,
-				price: dishPrice,
-				description: dishDescription,
-				image: dishImage,
-				category: dishCategory,
-				type: dishType});
+		
+		
 
 		await saveMenu();
 		resetFormState();
@@ -159,7 +144,10 @@ function renderAdminBanner() {
 		editButton.type = 'button';
 		editButton.textContent = 'Edit';
 		editButton.addEventListener('click', () => {
-			editingItemId = item.id ?? null;
+			if (!item.id) {
+				item.id = crypto.randomUUID();
+			}
+			editingItemId = item.id;
 			form.elements.title.value = item.title ?? '';
 			form.elements.price.value = item.price ?? '';
 			form.elements.category.value = item.category ?? '';
@@ -183,6 +171,7 @@ function renderAdminBanner() {
 					resetFormState();
 				}
 				menu.items.splice(currentIndex, 1);
+
 				await saveMenu();
 				refreshMenuViews();
 			}
