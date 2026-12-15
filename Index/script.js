@@ -50,9 +50,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     userBanner.hidden = true;
                 }
                 clearCurrentUser();
-                signInButton.textContent = "Sign-In";
+                window.location.reload();
             } else {
-                signInButton.textContent = "Sign-In"
                 window.location.href = "../SignIn/customerSignin.html";
             }
         });
