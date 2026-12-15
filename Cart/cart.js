@@ -264,7 +264,9 @@ const updateSubtotal = () => {
 		setTimeout(() => { // Remove all cart items
 			cart.splice(0, cart.length);
 			updateCart();
+			document.getElementById("header-container").remove();
 			document.getElementById("checkout-cart").remove();
+			document.getElementById("requests-button").remove();
 			document.getElementById("subtotal-container").remove();
 			document.getElementById("order-button").remove();
 			const noItems = document.createElement("h2");
