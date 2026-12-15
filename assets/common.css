@@ -53,9 +53,8 @@
 	color: #d06f00;
 	font-family: "Dosis", system-ui;
 	font-weight: 400;
-	width:fit-content;
-	margin: auto;
 	margin-top: 20px;
+	text-align: center;
 } #page-title {
 	font-family: "Bitter", serif;
 	font-size: 3rem;
