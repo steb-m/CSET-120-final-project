@@ -6,6 +6,21 @@ main {
 	padding: 0 5%;
 } h2#no-items {
 	font-weight: bold;
+} div#header-container {
+	min-width: 640px;
+} p.item-header {
+	display: inline-flex;
+	font-weight: bold;
+	margin-top: 0;
+	text-align: left;
+} p#image-header {
+	margin-left: 8px;
+	width: 92px;
+} p#price-header, p#quantity-header {
+	float: right;
+} p#quantity-header {
+	margin-left: 16px;
+	margin-right: 124px;
 } ul#checkout-cart {
 	background-color: #03071ea6;
 	backdrop-filter: blur(4px);

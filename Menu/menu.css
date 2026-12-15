@@ -110,6 +110,7 @@ h2.item-title {
 	font-weight: 600;
 	letter-spacing: 0.5px;
 	margin: 0;
+	text-align: left;
 }
 
 p.item-desc {
