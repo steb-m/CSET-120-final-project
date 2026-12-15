@@ -10,13 +10,15 @@
 	<header>
 		<nav>
 			<ul id="nav-links">
-				<li><a href="../index.html">Home</a></li>
+				<li><a href="../index.html" aria-current="page">Home</a></li>
 				<li><p>Menu</p></li>
-				<li><a id="cart" href="../Cart/cart.html">Checkout</a></li>
-				<li><a id="signin" href="../SignIn/customerSignin.html">Sign In</a></li>
+				<li><a href="../Cart/cart.html" id="cart">Checkout</a></li>
+				<li><a href="../SignIn/customerSignin.html" id="sign-in">Sign-In</a></li>
 			</ul>
 		</nav>
-  </header>
+	</header>
+	
+	<h1 id="page-title">MENU</h1>
 	<div id="sort-fields">
 		<span id="category">
 			<label for="category-select">Category</label>
@@ -31,7 +33,6 @@
 			</select>
 		</span>
 	</div>
-	<h1 id="page-title">MENU</h1>
 	<menu id="special-menu"></menu>
 	
 	<menu id="main-menu"></menu>
@@ -43,7 +44,7 @@
   	<script src="../assets/common.js"></script>
 	<script src="menu.js"></script>
 	<script src="../Scripts/AdminMenu.js"></script>
-	
+	<script src="../Index/script.js"></script>
 	
 	
 </body></html>
