@@ -4,9 +4,11 @@ noItems.id = "no-items", noItems.textContent = "You have no items in the cart!";
 const clearButton = document.querySelector("#clear-button")
 
 let currentUser = JSON.parse(localStorage.getItem("currentUser"))
+let menuData = localStorage.getItem('menuData');
 
 const updateSubtotal = () => {
 	const cartDetails = document.getElementsByClassName("details-container");
+	
 	let totalPrice = 0;
 
 	for (const cartDetail of cartDetails) { // Add (price * quantity) to subtotal for each item
@@ -325,8 +327,19 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 	subtotalLabel.id = "subtotal-header", subtotalLabel.textContent = "Subtotal";
 	subtotalElem.id = "subtotal";
 
+	let storedMenuData = [];
+	try {
+		storedMenuData = JSON.parse(menuData);
+	} catch (error) {
+		storedMenuData = [];
+	}
+
+	const storedMenuItems = Array.isArray(storedMenuData) ? storedMenuData : storedMenuData.items || [];
+
 	for (const cartItemTitle of cart) {
-		const cartItem = data.items.find(item => item.title === cartItemTitle), cartItemElem = document.createElement("li"),
+		const storedCartItem = storedMenuItems.find(item => item.title === cartItemTitle),
+			cartItem = storedCartItem || data.items.find(item => item.title === cartItemTitle),
+			cartItemElem = document.createElement("li"),
 			itemContainer = document.createElement("span"), detailsContainer = document.createElement("span"), itemImgElem = document.createElement("img"),
 			itemTitleElem = document.createElement("h2"), itemPriceElem = document.createElement("p"), quantitySelect = document.createElement("input"),
 			removeButton = document.createElement("button");
@@ -337,7 +350,7 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 		itemImgElem.src = `../assets/img/${cartItem.image}`;
 		itemTitleElem.className = "item-title", itemTitleElem.textContent = cartItemTitle;
 		itemPriceElem.className = "item-price";
-		itemPriceElem.textContent = `$${cartItem.price.toFixed(2)}`;
+		itemPriceElem.textContent = `$${Number(cartItem.price).toFixed(2)}`;
 		quantitySelect.className = "quantity-select", quantitySelect.max = 99, quantitySelect.min = 1,
 			quantitySelect.type = "number", quantitySelect.value = 1;
 		quantitySelect.setAttribute("onchange", "updateQuantity(this);");
