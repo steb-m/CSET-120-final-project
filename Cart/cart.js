@@ -103,15 +103,15 @@ const updateSubtotal = () => {
 		const tipAmountField = document.createElement("input"),
 			tipAmountLabel = document.createElement("label"),
 			paymentSubtotal = Number(document.getElementById("payment-subtotal").textContent.slice(1)),
-			tipAmount = Number((paymentSubtotal * .15).toFixed(2)), // Defaults to 15% of subtotal
-			paymentTotal = paymentSubtotal + tipAmount;
+			tipAmount = (paymentSubtotal * .15).toFixed(2), // Defaults to 15% of subtotal
+			paymentTotal = Number(paymentSubtotal + Number(tipAmount));
 		tipAmountField.id = "payment-tip-field", tipAmountField.min = .01,
 		tipAmountField.step = .01, tipAmountField.type = "number", tipAmountField.value = tipAmount;
 		tipAmountField.setAttribute("onchange", "changeTip(this.value);");
 		tipAmountLabel.id = "payment-tip-amount-label", tipAmountLabel.textContent = "Tip amount: $";
 		document.getElementById("payment-tip-container").append(tipAmountLabel, tipAmountField);
 		document.getElementById("payment-tip").textContent = "$" + tipAmount;
-		document.getElementById("payment-total").textContent = "$" + paymentTotal.toFixed(2);
+		document.getElementById("payment-total").textContent = "$" + paymentTotal;
 	} else { // Set tip to $0.00 & remove tip amount field
 		document.getElementById("payment-tip").textContent = "$0.00";
 		document.getElementById("payment-total").textContent = document.getElementById("payment-subtotal").textContent;
