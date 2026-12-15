@@ -20,7 +20,7 @@ const updateSubtotal = () => {
 	if (cart.length === 0) {
 		document.getElementById("checkout-cart").remove();
 		document.getElementById("subtotal-container").remove();
-		document.getElementById("request-button").remove();
+		document.getElementById("requests-button").remove();
 		document.getElementById("order-button").remove();
 		const noItems = document.createElement("h2");
 		noItems.id = "no-items", noItems.textContent = "You have no items in the cart!";
@@ -106,7 +106,7 @@ const updateSubtotal = () => {
 			tipAmountLabel = document.createElement("label"),
 			paymentSubtotal = Number(document.getElementById("payment-subtotal").textContent.slice(1)),
 			tipAmount = (paymentSubtotal * .15).toFixed(2), // Defaults to 15% of subtotal
-			paymentTotal = Number(paymentSubtotal + Number(tipAmount));
+			paymentTotal = Number(paymentSubtotal + Number(tipAmount)).toFixed(2);
 		tipAmountField.id = "payment-tip-field", tipAmountField.min = .01,
 			tipAmountField.step = .01, tipAmountField.type = "number", tipAmountField.value = tipAmount;
 		tipAmountField.setAttribute("onchange", "changeTip(this.value);");
@@ -364,8 +364,8 @@ else {
 	clearButton.style.display = "none"
 }
 
-clearButton.addEventListener("click", (event) => {
+clearButton.addEventListener("click", () => {
 	localStorage.removeItem("cart")
 	localStorage.removeItem("request")
 	window.location.reload();
-})
+});
