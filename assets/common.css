@@ -119,6 +119,24 @@
 	color: goldenrod;
 } #nav-links a:hover:after {
 	width: 100%;
+} #sign-out {
+  background-color: linear-gradient(to bottom, black, transparent);
+  color: goldenrod;
+  border-radius: 10px;
+  padding: 5px 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  display:none;
+} #sign-in {
+  background-color: linear-gradient(to bottom, black, transparent);
+  color: goldenrod;
+  order-radius: 10px;
+  padding: 5px 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  display: block
 } footer {
 	animation: fadeSlideUp 800ms ease;
 	color: #d00000;
