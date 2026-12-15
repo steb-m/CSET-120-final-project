@@ -78,7 +78,7 @@ const updateSubtotal = () => {
 	requestsLimit.id = "requests-limit", requestsLimit.textContent = 200 - requestsInput.value.length;
 	// Assemble elems
 	requestsBox.appendChild(requestsTitle), requestsBox.appendChild(requestsInput),
-	requestsBox.appendChild(requestsLimit), requestsBox.appendChild(requestsApply);
+		requestsBox.appendChild(requestsLimit), requestsBox.appendChild(requestsApply);
 	requestsContainer.appendChild(requestsBox);
 	mainContent.appendChild(requestsContainer);
 }, createLabeledInput = ({ id, label, placeholder, maxLength }) => { // Create multiple inputs for payment system
@@ -237,34 +237,29 @@ const updateSubtotal = () => {
 		if (localStorage.getItem("request")) {
 			orderRequest = JSON.parse(localStorage.getItem("request"))
 		}
+		let tipAmount = Number(document.querySelector("#payment-tip").innerHTML.slice(1)).toFixed(2)
 
 		fetch("../assets/menu.json").then(response => response.json()).then(data => {
-			console.log("help")
 			for (const cartItem of document.querySelector("#checkout-cart").children) {
-				console.log(cartItem)
 				for (const item of data.items) {
-					console.log(item)
-					console.log(`${item.title} ${cartItem.querySelector(".item-title").innerHTML}`)
-						console.log(item.title == cartItem.querySelector(".item-title").innerHTML)
 					if (item.title == cartItem.querySelector(".item-title").innerHTML) {
 						cartItems.push([item, cartItem.querySelector(".quantity-select").value])
 					}
 				}
 			}
+			let order = {
+				orderNumber: orderNum,
+				items: cartItems,
+				request: orderRequest,
+				tip: tipAmount
+			}
+
+			currentUser.orders.push(order)
+			localStorage.setItem("currentUser", JSON.stringify(currentUser))
+			users.set(currentUser.email, currentUser)
+			localStorage.setItem("userProfiles", JSON.stringify(Array.from(users.entries())))
+
 		})
-
-		let order = {
-			orderNumber: orderNum,
-			items: cartItems,
-			request: orderRequest,
-			tip: document.querySelector("#payment-tip-field").value
-		}
-
-		currentUser.orders.push(order)
-		console.log(currentUser.orders)
-		users.set(currentUser.email, currentUser)
-		localStorage.setItem("currentUser", JSON.stringify(currentUser))
-		localStorage.setItem("userProfiles", JSON.stringify(Array.from(users.entries())))
 
 		setTimeout(() => { // Remove all cart items
 			cart.splice(0, cart.length);
@@ -346,7 +341,7 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 			quantitySelect.type = "number", quantitySelect.value = 1;
 		quantitySelect.setAttribute("onchange", "updateQuantity(this);");
 		removeButton.className = "remove-button", removeButton.textContent = "Remove",
-		removeButton.setAttribute("onclick", "removeFromCart(this.parentNode.parentNode);");
+			removeButton.setAttribute("onclick", "removeFromCart(this.parentNode.parentNode);");
 
 		itemContainer.appendChild(itemImgElem), itemContainer.appendChild(itemTitleElem);
 		detailsContainer.appendChild(itemPriceElem), detailsContainer.appendChild(quantitySelect), detailsContainer.appendChild(removeButton);
