@@ -90,8 +90,16 @@ function renderAdminBanner() {
 		const dishDescription = String(data.get('description') || '').trim();
 
 		if (!dishTitle || !Number.isFinite(dishPrice) || !dishCategory || !dishDescription) return;
-
-		if (editingItemId !== null) {
+		let index;
+		for (let item of menu.items) {
+			let dishName = item.title;
+			if (dishName === dishTitle) {
+				index = menu.items.indexOf(dishName);
+				break;
+			}
+		}
+		console.log(index)
+		if (index > -1) {
 			const targetIndex = menu.items.findIndex((entry) => entry.id === editingItemId);
 			if (targetIndex !== -1) {
 				menu.items[targetIndex] = {
