@@ -117,12 +117,20 @@ const updateSubtotal = () => {
 	const currentMethod = document.getElementsByClassName("active-header")[0];
 	input.className = "active-header";
 	currentMethod.className = "inactive-header";
-	const paymentWrappers = document.getElementsByClassName("payment-input-wrapper"), cashNotice = document.getElementById("payment-cash-notice")
-	if (input.id === "payment-cash-header") for (const paymentWrapper of paymentWrappers) {
+	const paymentWrappers = document.getElementsByClassName("payment-input-wrapper"), cashNotice = document.getElementById("payment-cash-notice");
+	if (input.id === "payment-cash-header") for (const paymentWrapper of paymentWrappers) { // Holy spaghetti code, Batman!
+		document.getElementById("pay-name").required = false;
+		document.getElementById("pay-number").required = false;
+		document.getElementById("pay-exp").required = false;
+		document.getElementById("pay-cvc").required = false;
 		paymentWrapper.style.display = "none";
 		cashNotice.style.display = "block";
 	}
 	else for (const paymentWrapper of paymentWrappers) {
+		document.getElementById("pay-name").required = true;
+		document.getElementById("pay-number").required = true;
+		document.getElementById("pay-exp").required = true;
+		document.getElementById("pay-cvc").required = true;
 		paymentWrapper.style.display = "";
 		cashNotice.style.display = "";
 	}
