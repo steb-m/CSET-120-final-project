@@ -105,15 +105,15 @@ const updateSubtotal = () => {
 		const tipAmountField = document.createElement("input"),
 			tipAmountLabel = document.createElement("label"),
 			paymentSubtotal = Number(document.getElementById("payment-subtotal").textContent.slice(1)),
-			tipAmount = Number((paymentSubtotal * .15).toFixed(2)), // Defaults to 15% of subtotal
-			paymentTotal = paymentSubtotal + tipAmount;
+			tipAmount = (paymentSubtotal * .15).toFixed(2), // Defaults to 15% of subtotal
+			paymentTotal = Number(paymentSubtotal + Number(tipAmount));
 		tipAmountField.id = "payment-tip-field", tipAmountField.min = .01,
 			tipAmountField.step = .01, tipAmountField.type = "number", tipAmountField.value = tipAmount;
 		tipAmountField.setAttribute("onchange", "changeTip(this.value);");
 		tipAmountLabel.id = "payment-tip-amount-label", tipAmountLabel.textContent = "Tip amount: $";
 		document.getElementById("payment-tip-container").append(tipAmountLabel, tipAmountField);
 		document.getElementById("payment-tip").textContent = "$" + tipAmount;
-		document.getElementById("payment-total").textContent = "$" + paymentTotal.toFixed(2);
+		document.getElementById("payment-total").textContent = "$" + paymentTotal;
 	} else { // Set tip to $0.00 & remove tip amount field
 		document.getElementById("payment-tip").textContent = "$0.00";
 		document.getElementById("payment-total").textContent = document.getElementById("payment-subtotal").textContent;
@@ -304,12 +304,22 @@ const updateSubtotal = () => {
 
 // If cart not empty, pull menu data from JSON for each item
 if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json()).then(data => {
-	const checkoutCart = document.createElement("ul"),
+	const headerContainer = document.createElement("div"),
+		itemImgHeader = document.createElement("p"), itemNameHeader = document.createElement("p"),
+		itemPriceHeader = document.createElement("p"), itemQuantityHeader = document.createElement("p"),
+		checkoutCart = document.createElement("ul"),
 		requestButton = document.createElement("button"),
 		orderButton = document.createElement("button"),
 		subtotalContainer = document.createElement("div"),
 		subtotalLabel = document.createElement("label"),
 		subtotalElem = document.createElement("p");
+	headerContainer.id = "header-container";
+	itemImgHeader.className = "item-header", itemImgHeader.id = "image-header", itemImgHeader.textContent = "Image";
+	itemNameHeader.className = "item-header", itemNameHeader.id = "name-header", itemNameHeader.textContent = "Item name";
+	itemPriceHeader.className = "item-header", itemPriceHeader.id = "price-header", itemPriceHeader.textContent = "Item price";
+	itemQuantityHeader.className = "item-header", itemQuantityHeader.id = "quantity-header", itemQuantityHeader.textContent = "Quantity";
+	headerContainer.append(itemImgHeader, itemNameHeader, itemQuantityHeader, itemPriceHeader);
+	mainContent.append(headerContainer);
 	checkoutCart.id = "checkout-cart";
 	requestButton.className = "btn", requestButton.id = "requests-button", requestButton.textContent = "Requests";
 	requestButton.setAttribute("onclick", "loadRequests();");
@@ -324,7 +334,7 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 			itemContainer = document.createElement("span"), detailsContainer = document.createElement("span"), itemImgElem = document.createElement("img"),
 			itemTitleElem = document.createElement("h2"), itemPriceElem = document.createElement("p"), quantitySelect = document.createElement("input"),
 			removeButton = document.createElement("button");
-		console.log(cart)
+
 		cartItemElem.className = "cart-item";
 		itemContainer.className = "item-container";
 		detailsContainer.className = "details-container";
@@ -336,7 +346,7 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 			quantitySelect.type = "number", quantitySelect.value = 1;
 		quantitySelect.setAttribute("onchange", "updateQuantity(this);");
 		removeButton.className = "remove-button", removeButton.textContent = "Remove",
-			removeButton.setAttribute("onclick", "removeFromCart(this.parentNode.parentNode);");
+		removeButton.setAttribute("onclick", "removeFromCart(this.parentNode.parentNode);");
 
 		itemContainer.appendChild(itemImgElem), itemContainer.appendChild(itemTitleElem);
 		detailsContainer.appendChild(itemPriceElem), detailsContainer.appendChild(quantitySelect), detailsContainer.appendChild(removeButton);
