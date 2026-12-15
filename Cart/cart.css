@@ -1,6 +1,6 @@
 main {
 	animation: fadeIn 667ms;
-	margin: 0 auto 8px;
+	margin: 0 auto 16px;
 	max-width: 1080px;
 	min-width: 360px;
 	padding: 0 5%;
@@ -143,11 +143,11 @@ main {
 	display: block;
 	font-size: 150%;
 	justify-self: center;
-	margin-top: 16px;
+	margin-top: 8px;
 } button#order-button {
 	border: none;
 	display: block;
-	margin-top: 8px;
+	margin-top: 16px;
 	justify-self: center;
 } div#payment-modal {
 	animation: fadeIn 333.333ms;
