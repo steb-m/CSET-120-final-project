@@ -94,31 +94,22 @@ function renderAdminBanner() {
 		
 		const targetIndex = menu.items.findIndex((entry) => entry.id === editingItemId);
 		if (targetIndex > -1) {
-			menu.items[targetIndex] = {
-			...menu.items[targetIndex],
-			id: editingItemId,
+			menu.items.splice(targetIndex, 1);
+			editingItemId = null;
+		} 
+		menu.items.push({
+			id: crypto.randomUUID(), //random number generator for unique id
 			title: dishTitle,
 			price: dishPrice,
 			description: dishDescription,
 			image: dishImage,
 			category: dishCategory,
 			type: dishType
-		};
-			editingItemId = null;
-		} else {
-			menu.items.push({
-				id: crypto.randomUUID(), //random number generator for unique id
-				title: dishTitle,
-				price: dishPrice,
-				description: dishDescription,
-				image: dishImage,
-				category: dishCategory,
-				type: dishType
-			});
-		}
-		
-		
+		});
 
+		localStorage.setItem('menuData', menu.items)
+		
+	
 		await saveMenu();
 		resetFormState();
 		refreshMenuViews();

@@ -143,7 +143,6 @@ const updateSubtotal = () => {
 	}
 	else for (const paymentWrapper of paymentWrappers) {
 		document.getElementById("pay-name").required = true;
-		document.getElementById("pay-number").required = true;
 		document.getElementById("pay-exp").required = true;
 		document.getElementById("pay-cvc").required = true;
 		paymentWrapper.style.display = "";
