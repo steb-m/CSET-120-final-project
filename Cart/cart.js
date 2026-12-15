@@ -325,8 +325,8 @@ else {
 	clearButton.style.display = "none"
 }
 
-clearButton.addEventListener("click", (event) => {
+clearButton.addEventListener("click", () => {
 	localStorage.removeItem("cart")
 	localStorage.removeItem("request")
 	window.location.reload();
-})
+});

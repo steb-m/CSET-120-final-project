@@ -1,6 +1,6 @@
 main {
 	animation: fadeIn 667ms;
-	margin: 0 auto 80px;
+	margin: 0 auto 8px;
 	max-width: 1080px;
 	min-width: 360px;
 	padding: 0 5%;
@@ -275,11 +275,12 @@ main {
 	margin-top: 16px;
 	padding: 9px 18px;
 } button#clear-button {
+	border: none;
+	animation: none;
 	background-color: rgb(150, 114, 23);
 	display: block;
 	justify-self: center;
-	border: none;
-	animation: none;
+	margin-bottom: 128px;
 }
 
 /* Engine-dependent properties
