@@ -131,7 +131,7 @@
 } #sign-in {
   background-color: linear-gradient(to bottom, black, transparent);
   color: goldenrod;
-  order-radius: 10px;
+  border-radius: 10px;
   padding: 5px 10px;
   font-size: 16px;
   cursor: pointer;
