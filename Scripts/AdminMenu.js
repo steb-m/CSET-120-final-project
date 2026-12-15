@@ -126,6 +126,14 @@ function renderAdminBanner() {
 			});
 		}
 
+		writeToJSON({id: crypto.randomUUID(), //random number generator for unique id
+				title: dishTitle,
+				price: dishPrice,
+				description: dishDescription,
+				image: dishImage,
+				category: dishCategory,
+				type: dishType});
+
 		await saveMenu();
 		resetFormState();
 		refreshMenuViews();

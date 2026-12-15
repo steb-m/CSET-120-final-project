@@ -39,6 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         signInButton.addEventListener("click", (e) => {
             e.preventDefault();
+            let url = window.location.pathname;
 
             if (isSignedIn) {
                 sessionKeys.forEach((key) => {
@@ -52,7 +53,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 clearCurrentUser();
                 window.location.reload();
             } else {
-                window.location.href = "../SignIn/customerSignin.html";
+                if (url.includes('index.html')) {
+                    window.location.href = "SignIn/customerSignin.html"
+                } else {
+                    window.location.href = "../SignIn/customerSignin.html";
+                }
             }
         });
     }
