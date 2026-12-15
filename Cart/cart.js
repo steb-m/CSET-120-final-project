@@ -3,10 +3,12 @@ const mainContent = document.getElementsByTagName("main")[0], noItems = document
 noItems.id = "no-items", noItems.textContent = "You have no items in the cart!";
 const clearButton = document.querySelector("#clear-button")
 
+let currentUser = JSON.parse(localStorage.getItem("currentUser"))
+
 const updateSubtotal = () => {
 	const cartDetails = document.getElementsByClassName("details-container");
 	let totalPrice = 0;
-	
+
 	for (const cartDetail of cartDetails) { // Add (price * quantity) to subtotal for each item
 		totalPrice += Number(cartDetail.getElementsByClassName("item-price")[0].textContent.slice(1)) * cartDetail.getElementsByClassName("quantity-select")[0].value;
 	}
@@ -18,7 +20,7 @@ const updateSubtotal = () => {
 	if (cart.length === 0) {
 		document.getElementById("checkout-cart").remove();
 		document.getElementById("subtotal-container").remove();
-		document.getElementById("request-button").remove();
+		document.getElementById("requests-button").remove();
 		document.getElementById("order-button").remove();
 		const noItems = document.createElement("h2");
 		noItems.id = "no-items", noItems.textContent = "You have no items in the cart!";
@@ -106,7 +108,7 @@ const updateSubtotal = () => {
 			tipAmount = (paymentSubtotal * .15).toFixed(2), // Defaults to 15% of subtotal
 			paymentTotal = Number(paymentSubtotal + Number(tipAmount)).toFixed(2);
 		tipAmountField.id = "payment-tip-field", tipAmountField.min = .01,
-		tipAmountField.step = .01, tipAmountField.type = "number", tipAmountField.value = tipAmount;
+			tipAmountField.step = .01, tipAmountField.type = "number", tipAmountField.value = tipAmount;
 		tipAmountField.setAttribute("onchange", "changeTip(this.value);");
 		tipAmountLabel.id = "payment-tip-amount-label", tipAmountLabel.textContent = "Tip amount: $";
 		document.getElementById("payment-tip-container").append(tipAmountLabel, tipAmountField);
@@ -228,6 +230,42 @@ const updateSubtotal = () => {
 		// Credentials are valid, begin processing payment; reuse submit button for processing
 		payBtn.disabled = true, payBtn.textContent = "Processing...";
 		payBtn.style.animation = "none", payBtn.style.pointerEvents = "none";
+
+		const orderNum = Math.floor(100000 + Math.random() * 900000);
+		let cartItems = []
+		let orderRequest = ""
+		if (localStorage.getItem("request")) {
+			orderRequest = JSON.parse(localStorage.getItem("request"))
+		}
+
+		fetch("../assets/menu.json").then(response => response.json()).then(data => {
+			console.log("help")
+			for (const cartItem of document.querySelector("#checkout-cart").children) {
+				console.log(cartItem)
+				for (const item of data.items) {
+					console.log(item)
+					console.log(`${item.title} ${cartItem.querySelector(".item-title").innerHTML}`)
+						console.log(item.title == cartItem.querySelector(".item-title").innerHTML)
+					if (item.title == cartItem.querySelector(".item-title").innerHTML) {
+						cartItems.push([item, cartItem.querySelector(".quantity-select").value])
+					}
+				}
+			}
+		})
+
+		let order = {
+			orderNumber: orderNum,
+			items: cartItems,
+			request: orderRequest,
+			tip: document.querySelector("#payment-tip-field").value
+		}
+
+		currentUser.orders.push(order)
+		console.log(currentUser.orders)
+		users.set(currentUser.email, currentUser)
+		localStorage.setItem("currentUser", JSON.stringify(currentUser))
+		localStorage.setItem("userProfiles", JSON.stringify(Array.from(users.entries())))
+
 		setTimeout(() => { // Remove all cart items
 			cart.splice(0, cart.length);
 			updateCart();
@@ -246,8 +284,9 @@ const updateSubtotal = () => {
 				doneBtn = document.createElement("button");
 
 			// Confirm order, randomly generate order number, remove payment card when clicking "Done"
+
 			doneTitle.id = "payment-done-title", doneTitle.textContent = "Order confirmed";
-			doneRef.id = "payment-done-reference", doneRef.textContent = `Reference: ORD-${Math.floor(100000 + Math.random() * 900000)}`;
+			doneRef.id = "payment-done-reference", doneRef.textContent = `Reference: ORD-${orderNum}`;
 			doneBtn.className = "btn", doneBtn.id = "payment-done-button", doneBtn.textContent = "Close";
 			doneBtn.setAttribute("onclick", `document.getElementById("payment-modal").remove();`);
 
@@ -304,7 +343,7 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 		itemPriceElem.className = "item-price";
 		itemPriceElem.textContent = `$${cartItem.price.toFixed(2)}`;
 		quantitySelect.className = "quantity-select", quantitySelect.max = 99, quantitySelect.min = 1,
-		quantitySelect.type = "number", quantitySelect.value = 1;
+			quantitySelect.type = "number", quantitySelect.value = 1;
 		quantitySelect.setAttribute("onchange", "updateQuantity(this);");
 		removeButton.className = "remove-button", removeButton.textContent = "Remove",
 		removeButton.setAttribute("onclick", "removeFromCart(this.parentNode.parentNode);");
