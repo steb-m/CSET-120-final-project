@@ -289,6 +289,7 @@ else {
 }
 function buildReceiptModal(order) {
 	let receiptModal = document.createElement('section');
+	let user = loadCurrentUser();
 	
 	receiptModal.id = 'receipt'
 	receiptModal.className = 'receipt';
@@ -304,12 +305,12 @@ function buildReceiptModal(order) {
 	document.body.appendChild(receiptModal);
 
 	let metaElement = document.getElementById('receipt-meta'), itemsElement = document.getElementById('receipt-items'), totalsElement = document.getElementById('receipt-totals');
-	metaElement.textContent = `Order #${h} at ${Date.now()}`
+	metaElement.textContent = `Order #${user.id} at ${Date.now()}`
 
 	let subtotal = 0;
 	itemsElement.innerHTML = '';
-	for (let item of cart) {
-		let total = item.price * item.quantity;
+	for (let item of order) {
+		let total = user.Order.item.price * user.Order.item.quantity;
 		subtotal += total;
 
 		let li = document.createElement('li');
