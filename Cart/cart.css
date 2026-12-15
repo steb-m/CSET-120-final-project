@@ -259,7 +259,42 @@ main {
 	justify-self: center;
 	margin-top: 16px;
 	padding: 9px 18px;
-} /* Engine-dependent properties
+} 
+
+.receipt {
+	margin: 16px auto;
+	padding: 16px;
+	background-color: #00000028;
+	backdrop-filter: blur(4px);
+	max-width:400px;
+	border: 2px solid #ccc;
+}
+
+@media print {
+	body {
+		visibility: hidden;
+	}
+
+	#receipt, #receipt * {
+		visibility: hidden
+	}
+
+	#receipt {
+		display: block;
+		position: absolute;
+		left: 0;
+		top: 0;
+		width: 100%;
+		border: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	button {
+		display:none;
+	}
+}
+/* Engine-dependent properties
 WebKit (Chromium, Safari) */
 input.quantity-select::-webkit-inner-spin-button, input.quantity-select::-webkit-outer-spin-button {
 	opacity: 1;

@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
                 x++;
                 signInButton.textContent = "Sign-In"
-                window.location.href = '';
+                // window.location.href = '';
             }
         });
     }

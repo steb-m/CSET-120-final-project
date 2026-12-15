@@ -287,3 +287,45 @@ else {
 	mainContent.remove();
 	document.body.append(noItems);
 }
+function buildReceiptModal(order) {
+	let receiptModal = document.createElement('section');
+	
+	receiptModal.id = 'receipt'
+	receiptModal.className = 'receipt';
+
+	receiptModal.innerHTML = `
+	<div class="receipt-header">
+		<h2>The Folden Gork</h2>
+		<p id="receipt-meta"></p>
+	</div>
+	<ul id="receipt-items>"</ul>
+	<div id="receipt-totals"></div>
+	<p class="receipt-footer">TANK U FOR DA EWRDURR</p>`
+	document.body.appendChild(receiptModal);
+
+	let metaElement = document.getElementById('receipt-meta'), itemsElement = document.getElementById('receipt-items'), totalsElement = document.getElementById('receipt-totals');
+	metaElement.textContent = `Order #${h} at ${Date.now()}`
+
+	let subtotal = 0;
+	itemsElement.innerHTML = '';
+	for (let item of cart) {
+		let total = item.price * item.quantity;
+		subtotal += total;
+
+		let li = document.createElement('li');
+		li.textContent = `${order.item.quantity}x ${order.item.title}`;
+	}
+	
+	let tax = subtotal * 0.06;
+	let totalPrice = subtotal + tax;
+	
+
+	document.body.appendChild(receiptModal);
+
+}
+
+function formatCurrency(amount) {
+	return`$${Number(amount).toFixed(2)}`;
+}
+
+buildReceiptModal();
