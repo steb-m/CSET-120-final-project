@@ -25,9 +25,7 @@ if (signOutButton) {
     signOutButton.addEventListener("click", async function (event) {
         event.preventDefault();
 
-        if (typeof window.signOut === "function") {
-            await window.signOut();
-        }
+        
 
         const sessionKeys = [
             "currentUser",
@@ -47,6 +45,8 @@ if (signOutButton) {
         const userBanner = document.getElementById("user-banner");
         if (userBanner) {
             userBanner.hidden = true;
+            signInButton.hidden = true
+            signOutButton.hidden = false
         }
     });
 }
