@@ -147,49 +147,7 @@ const updateSubtotal = () => {
 		paymentWrapper.style.display = "";
 		cashNotice.style.display = "";
 	}
-};
-async function formEvent(e) {
-	e.preventDefault(); // Avoid page reload
-
-	if (document.getElementById("pay-number").inputEl.value === "0000 0000 0000 0000") { // Block default card number
-		errorMsg.textContent = "Payment declined. Try another card number.", errorMsg.style.display = "block";
-		return;
-	}
-
-	// Credentials are valid, begin processing payment; reuse submit button for processing
-	const payBtn = document.getElementById("pay-button");
-	payBtn.disabled = true, payBtn.textContent = "Processing...";
-	payBtn.style.animation = "none", payBtn.style.pointerEvents = "none";
-	setTimeout(() => { // Remove all cart items
-		cart.splice(0, cart.length);
-		updateCart();
-		document.getElementById("checkout-cart").remove();
-		document.getElementById("subtotal-container").remove();
-		document.getElementById("order-button").remove();
-		const noItems = document.createElement("h2");
-		noItems.id = "no-items", noItems.textContent = "You have no items in the cart!";
-		mainContent.append(noItems);
-		clearButton.style.display = "none"
-
-		const card = document.getElementById("payment-card");
-		card.innerHTML = "";
-
-		const doneTitle = document.createElement("h4"),
-			doneRef = document.createElement("p"),
-			doneBtn = document.createElement("button");
-
-		// Confirm order, randomly generate order number, remove payment card when clicking "Done"
-		doneTitle.id = "payment-done-title", doneTitle.textContent = "Order confirmed";
-		doneRef.id = "payment-done-reference", doneRef.textContent = `Reference: ORD-${Math.floor(100000 + Math.random() * 900000)}`;
-		doneBtn.className = "btn", doneBtn.id = "payment-done-button", doneBtn.textContent = "Close";
-		doneBtn.setAttribute("onclick", `document.getElementById("payment-modal").remove();`);
-
-		// Reuse payment card
-		card.innerHTML = "";
-		card.append(doneTitle, doneRef, doneBtn);
-	}, 1200);
-};
-const buildPaymentModal = () => {
+}, buildPaymentModal = () => {
 	const backdrop = document.createElement("div"),
 		card = document.createElement("div"),
 		cardHeader = document.createElement("button"),
@@ -259,7 +217,45 @@ const buildPaymentModal = () => {
 	numberField.inputEl.addEventListener("input", (e) => { e.target.value = formatCardNumber(e.target.value); });
 	expField.inputEl.addEventListener("input", (e) => { e.target.value = formatExpiry(e.target.value); });
 
-	form.addEventListener("submit", (e) => formEvent(e));
+	form.addEventListener("submit", (e) => {
+		e.preventDefault(); // Avoid page reload
+
+		if (numberField.inputEl.value === "0000 0000 0000 0000") { // Block default card number
+			errorMsg.textContent = "Payment declined. Try another card number.", errorMsg.style.display = "block";
+			return;
+		}
+
+		// Credentials are valid, begin processing payment; reuse submit button for processing
+		payBtn.disabled = true, payBtn.textContent = "Processing...";
+		payBtn.style.animation = "none", payBtn.style.pointerEvents = "none";
+		setTimeout(() => { // Remove all cart items
+			cart.splice(0, cart.length);
+			updateCart();
+			document.getElementById("checkout-cart").remove();
+			document.getElementById("subtotal-container").remove();
+			document.getElementById("order-button").remove();
+			const noItems = document.createElement("h2");
+			noItems.id = "no-items", noItems.textContent = "You have no items in the cart!";
+			mainContent.append(noItems);
+			clearButton.style.display = "none"
+
+			card.innerHTML = "";
+
+			const doneTitle = document.createElement("h4"),
+				doneRef = document.createElement("p"),
+				doneBtn = document.createElement("button");
+
+			// Confirm order, randomly generate order number, remove payment card when clicking "Done"
+			doneTitle.id = "payment-done-title", doneTitle.textContent = "Order confirmed";
+			doneRef.id = "payment-done-reference", doneRef.textContent = `Reference: ORD-${Math.floor(100000 + Math.random() * 900000)}`;
+			doneBtn.className = "btn", doneBtn.id = "payment-done-button", doneBtn.textContent = "Close";
+			doneBtn.setAttribute("onclick", `document.getElementById("payment-modal").remove();`);
+
+			// Reuse payment card
+			card.innerHTML = "";
+			card.append(doneTitle, doneRef, doneBtn);
+		}, 1200);
+	});
 
 	card.append(cardHeader, cashHeader, totalContainer, form);
 	backdrop.appendChild(card);
