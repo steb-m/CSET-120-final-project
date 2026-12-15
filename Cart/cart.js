@@ -265,12 +265,22 @@ const updateSubtotal = () => {
 
 // If cart not empty, pull menu data from JSON for each item
 if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json()).then(data => {
-	const checkoutCart = document.createElement("ul"),
+	const headerContainer = document.createElement("div"),
+		itemImgHeader = document.createElement("p"), itemNameHeader = document.createElement("p"),
+		itemPriceHeader = document.createElement("p"), itemQuantityHeader = document.createElement("p"),
+		checkoutCart = document.createElement("ul"),
 		requestButton = document.createElement("button"),
 		orderButton = document.createElement("button"),
 		subtotalContainer = document.createElement("div"),
 		subtotalLabel = document.createElement("label"),
 		subtotalElem = document.createElement("p");
+	headerContainer.id = "header-container";
+	itemImgHeader.className = "item-header", itemImgHeader.id = "image-header", itemImgHeader.textContent = "Image";
+	itemNameHeader.className = "item-header", itemNameHeader.id = "name-header", itemNameHeader.textContent = "Item name";
+	itemPriceHeader.className = "item-header", itemPriceHeader.id = "price-header", itemPriceHeader.textContent = "Item price";
+	itemQuantityHeader.className = "item-header", itemQuantityHeader.id = "quantity-header", itemQuantityHeader.textContent = "Quantity";
+	headerContainer.append(itemImgHeader, itemNameHeader, itemQuantityHeader, itemPriceHeader);
+	mainContent.append(headerContainer);
 	checkoutCart.id = "checkout-cart";
 	requestButton.className = "btn", requestButton.id = "requests-button", requestButton.textContent = "Requests";
 	requestButton.setAttribute("onclick", "loadRequests();");
