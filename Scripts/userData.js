@@ -6,6 +6,7 @@ class UserProfile {
         this.email = email;
         this.firstName = firstName;
         this.lastName = lastName;
+        this.orders = [];
         this.password = password;
         this.admin = admin;
         this.id = ++x;

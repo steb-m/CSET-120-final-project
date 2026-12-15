@@ -1,18 +1,33 @@
 // All JS operates within `main` tag; no items is default state
 const mainContent = document.getElementsByTagName("main")[0], noItems = document.createElement("h2");
 noItems.id = "no-items", noItems.textContent = "You have no items in the cart!";
+const clearButton = document.querySelector("#clear-button")
+
+let currentUser = JSON.parse(localStorage.getItem("currentUser"))
 
 const updateSubtotal = () => {
 	const cartDetails = document.getElementsByClassName("details-container");
 	let totalPrice = 0;
-	
+
 	for (const cartDetail of cartDetails) { // Add (price * quantity) to subtotal for each item
 		totalPrice += Number(cartDetail.getElementsByClassName("item-price")[0].textContent.slice(1)) * cartDetail.getElementsByClassName("quantity-select")[0].value;
 	}
 
 	document.getElementById("subtotal").textContent = `$${totalPrice.toFixed(2)}`;
 }, removeFromCart = (item) => {
-	cart.splice(cart.indexOf(item.getElementsByClassName("item-title")[0].textContent), 1); // Remove item with corresponding title from cart array
+	cart.splice(cart.indexOf(item.getElementsByClassName("item-title")[0].textContent), 1);
+
+	if (cart.length === 0) {
+		document.getElementById("checkout-cart").remove();
+		document.getElementById("subtotal-container").remove();
+		document.getElementById("requests-button").remove();
+		document.getElementById("order-button").remove();
+		const noItems = document.createElement("h2");
+		noItems.id = "no-items", noItems.textContent = "You have no items in the cart!";
+		mainContent.append(noItems);
+		clearButton.style.display = "none"
+	} else updateTotal();
+
 	updateCart();
 
 	if (cart.length === 0) { // Remove all contents & append "no items" if cart empty
@@ -38,11 +53,11 @@ const updateSubtotal = () => {
 	document.getElementById("requests-container").remove();
 }, loadRequests = () => { // Load the requests box above existing elems
 	const requestsContainer = document.createElement("div"),
-	requestsBox = document.createElement("div"),
-	requestsTitle = document.createElement("h1"),
-	requestsInput = document.createElement("textarea"),
-	requestsLimit = document.createElement("p"),
-	requestsApply = document.createElement("button");
+		requestsBox = document.createElement("div"),
+		requestsTitle = document.createElement("h1"),
+		requestsInput = document.createElement("textarea"),
+		requestsLimit = document.createElement("p"),
+		requestsApply = document.createElement("button");
 
 	requestsContainer.id = "requests-container";
 	requestsContainer.setAttribute("onclick", "if (event.target === this) this.remove();");
@@ -88,12 +103,12 @@ const updateSubtotal = () => {
 }, toggleTip = (input) => {
 	if (input.checked) { // If "add tip" box is checked
 		const tipAmountField = document.createElement("input"),
-		tipAmountLabel = document.createElement("label"),
-		paymentSubtotal = Number(document.getElementById("payment-subtotal").textContent.slice(1)),
-		tipAmount = Number((paymentSubtotal * .15).toFixed(2)), // Defaults to 15% of subtotal
-		paymentTotal = paymentSubtotal + tipAmount;
+			tipAmountLabel = document.createElement("label"),
+			paymentSubtotal = Number(document.getElementById("payment-subtotal").textContent.slice(1)),
+			tipAmount = (paymentSubtotal * .15).toFixed(2), // Defaults to 15% of subtotal
+			paymentTotal = Number(paymentSubtotal + Number(tipAmount));
 		tipAmountField.id = "payment-tip-field", tipAmountField.min = .01,
-		tipAmountField.step = .01, tipAmountField.type = "number", tipAmountField.value = tipAmount;
+			tipAmountField.step = .01, tipAmountField.type = "number", tipAmountField.value = tipAmount;
 		tipAmountField.setAttribute("onchange", "changeTip(this.value);");
 		tipAmountLabel.id = "payment-tip-amount-label", tipAmountLabel.textContent = "Tip amount: $";
 		document.getElementById("payment-tip-container").append(tipAmountLabel, tipAmountField);
@@ -113,25 +128,11 @@ const updateSubtotal = () => {
 	document.getElementById("payment-tip").textContent = "$" + paymentTipField.value;
 	const paymentTotal = Number(document.getElementById("payment-subtotal").textContent.slice(1)) + inputNum;
 	document.getElementById("payment-total").textContent = "$" + paymentTotal.toFixed(2);
-}, togglePayMethod = (input) => {
-	const currentMethod = document.getElementsByClassName("active-header")[0];
-	input.className = "active-header";
-	currentMethod.className = "inactive-header";
-	const paymentWrappers = document.getElementsByClassName("payment-input-wrapper"), cashNotice = document.getElementById("payment-cash-notice")
-	if (input.id === "payment-cash-header") for (const paymentWrapper of paymentWrappers) {
-		paymentWrapper.style.display = "none";
-		cashNotice.style.display = "block";
-	}
-	else for (const paymentWrapper of paymentWrappers) {
-		paymentWrapper.style.display = "";
-		cashNotice.style.display = "";
-	}
 }, buildPaymentModal = () => {
 	const backdrop = document.createElement("div"),
 	card = document.createElement("div"),
 	cardHeader = document.createElement("button"),
 	cashHeader = document.createElement("button"),
-	cashNotice = document.createElement("p"),
 	totalContainer = document.createElement("div"),
 	subtotalLine = document.createElement("p"),
 	tipLine = document.createElement("p"),
@@ -164,7 +165,6 @@ const updateSubtotal = () => {
 	tipLabel = document.createElement("label"),
 	errorMsg = document.createElement("p"),
 	payBtn = document.createElement("button");
-
 
 	backdrop.id = "payment-modal";
 	backdrop.setAttribute("onclick", "if (event.target === this) this.remove();");
@@ -208,6 +208,42 @@ const updateSubtotal = () => {
 		// Credentials are valid, begin processing payment; reuse submit button for processing
 		payBtn.disabled = true, payBtn.textContent = "Processing...";
 		payBtn.style.animation = "none", payBtn.style.pointerEvents = "none";
+
+		const orderNum = Math.floor(100000 + Math.random() * 900000);
+		let cartItems = []
+		let orderRequest = ""
+		if (localStorage.getItem("request")) {
+			orderRequest = JSON.parse(localStorage.getItem("request"))
+		}
+
+		fetch("../assets/menu.json").then(response => response.json()).then(data => {
+			console.log("help")
+			for (const cartItem of document.querySelector("#checkout-cart").children) {
+				console.log(cartItem)
+				for (const item of data.items) {
+					console.log(item)
+					console.log(`${item.title} ${cartItem.querySelector(".item-title").innerHTML}`)
+						console.log(item.title == cartItem.querySelector(".item-title").innerHTML)
+					if (item.title == cartItem.querySelector(".item-title").innerHTML) {
+						cartItems.push([item, cartItem.querySelector(".quantity-select").value])
+					}
+				}
+			}
+		})
+
+		let order = {
+			orderNumber: orderNum,
+			items: cartItems,
+			request: orderRequest,
+			tip: document.querySelector("#payment-tip-field").value
+		}
+
+		currentUser.orders.push(order)
+		console.log(currentUser.orders)
+		users.set(currentUser.email, currentUser)
+		localStorage.setItem("currentUser", JSON.stringify(currentUser))
+		localStorage.setItem("userProfiles", JSON.stringify(Array.from(users.entries())))
+
 		setTimeout(() => { // Remove all cart items
 			cart.splice(0, cart.length);
 			updateCart();
@@ -219,8 +255,9 @@ const updateSubtotal = () => {
 			doneBtn = document.createElement("button");
 
 			// Confirm order, randomly generate order number, remove payment card when clicking "Done"
+
 			doneTitle.id = "payment-done-title", doneTitle.textContent = "Order confirmed";
-			doneRef.id = "payment-done-reference", doneRef.textContent = `Reference: ORD-${Math.floor(100000 + Math.random() * 900000)}`;
+			doneRef.id = "payment-done-reference", doneRef.textContent = `Reference: ORD-${orderNum}`;
 			doneBtn.className = "btn", doneBtn.id = "payment-done-button", doneBtn.textContent = "Close";
 			doneBtn.setAttribute("onclick", `document.getElementById("payment-modal").remove();`);
 
@@ -239,11 +276,11 @@ const updateSubtotal = () => {
 // If cart not empty, pull menu data from JSON for each item
 if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json()).then(data => {
 	const checkoutCart = document.createElement("ul"),
-	requestButton = document.createElement("button"),
-	orderButton = document.createElement("button"),
-	subtotalContainer = document.createElement("div"),
-	subtotalLabel = document.createElement("label"),
-	subtotalElem = document.createElement("p");
+		requestButton = document.createElement("button"),
+		orderButton = document.createElement("button"),
+		subtotalContainer = document.createElement("div"),
+		subtotalLabel = document.createElement("label"),
+		subtotalElem = document.createElement("p");
 	checkoutCart.id = "checkout-cart";
 	requestButton.className = "btn", requestButton.id = "requests-button", requestButton.textContent = "Requests";
 	requestButton.setAttribute("onclick", "loadRequests();");
@@ -255,10 +292,10 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 
 	for (const cartItemTitle of cart) {
 		const cartItem = data.items.find(item => item.title === cartItemTitle), cartItemElem = document.createElement("li"),
-		itemContainer = document.createElement("span"), detailsContainer = document.createElement("span"), itemImgElem = document.createElement("img"),
-		itemTitleElem = document.createElement("h2"), itemPriceElem = document.createElement("p"), quantitySelect = document.createElement("input"),
-		removeButton = document.createElement("button");
-
+			itemContainer = document.createElement("span"), detailsContainer = document.createElement("span"), itemImgElem = document.createElement("img"),
+			itemTitleElem = document.createElement("h2"), itemPriceElem = document.createElement("p"), quantitySelect = document.createElement("input"),
+			removeButton = document.createElement("button");
+		console.log(cart)
 		cartItemElem.className = "cart-item";
 		itemContainer.className = "item-container";
 		detailsContainer.className = "details-container";
@@ -267,7 +304,7 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 		itemPriceElem.className = "item-price";
 		itemPriceElem.textContent = `$${cartItem.price.toFixed(2)}`;
 		quantitySelect.className = "quantity-select", quantitySelect.max = 99, quantitySelect.min = 1,
-		quantitySelect.type = "number", quantitySelect.value = 1;
+			quantitySelect.type = "number", quantitySelect.value = 1;
 		quantitySelect.setAttribute("onchange", "updateQuantity(this);");
 		removeButton.className = "remove-button", removeButton.textContent = "Remove",
 		removeButton.setAttribute("onclick", "removeFromCart(this.parentNode.parentNode);");
@@ -280,8 +317,8 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 
 	subtotalContainer.appendChild(subtotalLabel), subtotalContainer.appendChild(subtotalElem);
 	mainContent.appendChild(checkoutCart), mainContent.appendChild(subtotalContainer),
-	mainContent.appendChild(requestButton), mainContent.appendChild(orderButton);
-	updateSubtotal();
+		mainContent.appendChild(requestButton), mainContent.appendChild(orderButton);
+	updateTotal();
 });
 else {
 	mainContent.remove();
