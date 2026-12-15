@@ -54,7 +54,7 @@ signInButton.addEventListener("click", () => {
     signIn()
 })
 
-registerButton.addEventListener("click", () => {
+if (document.body.className != "manager") registerButton.addEventListener("click", () => {
     if (registering) {
         register()
     } else {
