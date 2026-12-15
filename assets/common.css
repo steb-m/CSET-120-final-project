@@ -132,7 +132,43 @@
 	bottom: 0;
 	pointer-events: none;
 }
+.user-banner:not([hidden]) {
+    display: flex;
+}
 
+.user-banner div img {
+	width: 125px;
+	height:auto;
+}
+.user-banner {
+	background: linear-gradient(to bottom, #d0000083, black);
+	width:fit-content;
+	margin: 25px auto;
+	box-shadow: 2px 2px 10px black;
+	border-radius: 24px;
+	padding: 10px 20px;
+}
+
+#sign-out {
+    background-color: linear-gradient(to bottom, black, transparent);
+	color: goldenrod;
+	border-radius: 10px;
+	padding: 5px 10px;
+	font-size: 16px;
+	cursor: pointer;
+	transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+	display:none;
+}
+#sign-in {
+	background-color: linear-gradient(to bottom, black, transparent);
+	color: goldenrod;
+	border-radius: 10px;
+	padding: 5px 10px;
+	font-size: 16px;
+	cursor: pointer;
+	transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+	display: block
+}
 @media (max-width: 480px) {
 	#nav-links {
 		align-items: center;

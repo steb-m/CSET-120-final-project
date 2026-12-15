@@ -37,7 +37,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         signInButton.textContent = isSignedIn ? "Sign-Out" : "Sign-In";
 
-        signInButton.addEventListener("click", () => {
+        signInButton.addEventListener("click", (e) => {
+            e.preventDefault();
+
             if (isSignedIn) {
                 sessionKeys.forEach((key) => {
                     localStorage.removeItem(key);
@@ -47,11 +49,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (userBanner) {
                     userBanner.hidden = true;
                 }
-
+                clearCurrentUser();
                 signInButton.textContent = "Sign-In";
-                window.location.href = "../SignIn/customerSignin.html";
             } else {
-                window.location.href = "";
+                signInButton.textContent = "Sign-In"
+                window.location.href = "../SignIn/customerSignin.html";
             }
         });
     }
