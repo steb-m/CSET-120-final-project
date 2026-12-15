@@ -131,7 +131,6 @@
 	mask: linear-gradient(transparent, black, black);
 	bottom: 0;
 	pointer-events: none;
-	z-index: 5;
 }
 
 @media (max-width: 480px) {

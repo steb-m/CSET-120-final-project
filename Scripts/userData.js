@@ -1,15 +1,12 @@
 class UserProfile {
-    static x = 0;
-    order = [ {} ];
+    orders = new Map();
 
     constructor(email, firstName, lastName, password, admin = false) {
         this.email = email;
         this.firstName = firstName;
         this.lastName = lastName;
-        this.orders = [];
         this.password = password;
         this.admin = admin;
-        this.id = ++x;
     }
 
     getEmail() {
@@ -25,15 +22,11 @@ class UserProfile {
     }
 
     isAdmin() {
-        return this.admin;
+        return Boolean(this.admin);
     }
 
     printInfo() {
         console.log(`User: ${this.getName()}\nEmail: ${this.email}\nPassword: ${this.password}\nIs an admin: ${this.admin}`);
-    }
-
-    pushOrder(input) {
-        order.push(input);
     }
 }
 
