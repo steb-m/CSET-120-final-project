@@ -5,8 +5,20 @@ async function loadAdminMenu() {
 	let loadedFromFile = false;
 
 	try {
-		const response = await fetch('../assets/menu.json');
-		if (!response.ok) throw new Error(`Could not load menu.json (${response.status})`);
+		
+		let response; 
+			try {
+				response = localStorage.getItem('menuData');
+				if (JSON.parse(response)) menu = response
+			} catch (e) {
+				console.log(e);
+			}
+		if (!response) {
+			response = await fetch('../assets/menu.json');
+			if (!response.ok) {
+				throw new Error(`Could not load menu.json (${response.status})`);
+			}
+		}
 
 		const savedMenu = await response.json();
 		if (!Array.isArray(savedMenu.items)) throw new Error('menu.json has no items array');
@@ -29,7 +41,6 @@ async function loadAdminMenu() {
 }
 
 async function saveMenu() {
-	
 	localStorage.setItem('menuData', JSON.stringify(menu, null, 2));
 }
 
@@ -105,11 +116,8 @@ function renderAdminBanner() {
 			image: dishImage,
 			category: dishCategory,
 			type: dishType
-		});
+		});		
 
-		localStorage.setItem('menuData', menu.items)
-		
-	
 		await saveMenu();
 		resetFormState();
 		refreshMenuViews();
@@ -154,14 +162,13 @@ function renderAdminBanner() {
 		removeButton.type = 'button';
 		removeButton.textContent = 'Remove';
 		removeButton.addEventListener('click', async () => {
-			const currentIndex = menu.items.findIndex((entry) =>
-				item.id ? entry.id === item.id : entry === item
-			);
+			const currentIndex = menu.items.findIndex((entry) => item.id ? entry.id === item.id : entry === item);
 			if (currentIndex !== -1) {
 				if (editingItemId && menu.items[currentIndex].id === editingItemId) {
 					resetFormState();
 				}
 				menu.items.splice(currentIndex, 1);
+				localStorage.setItem('menuData', menu.items);
 
 				await saveMenu();
 				refreshMenuViews();
