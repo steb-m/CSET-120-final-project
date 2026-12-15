@@ -2,7 +2,8 @@
 const mainContent = document.getElementsByTagName("main")[0], noItems = document.createElement("h2");
 noItems.id = "no-items", noItems.textContent = "You have no items in the cart!";
 const clearButton = document.querySelector("#clear-button")
-const currentUser = JSON.parse(localStorage.getItem("currentUser"))
+
+let currentUser = JSON.parse(localStorage.getItem("currentUser"))
 
 const updateSubtotal = () => {
 	const cartDetails = document.getElementsByClassName("details-container");
@@ -261,6 +262,9 @@ const updateSubtotal = () => {
 
 		currentUser.orders.push(order)
 		console.log(currentUser.orders)
+		users.set(currentUser.email, currentUser)
+		localStorage.setItem("currentUser", JSON.stringify(currentUser))
+		localStorage.setItem("userProfiles", JSON.stringify(Array.from(users.entries())))
 
 		setTimeout(() => { // Remove all cart items
 			cart.splice(0, cart.length);

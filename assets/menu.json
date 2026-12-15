@@ -129,11 +129,35 @@
 			"type": "normal"
 		},
 		{
-			"title": "the smog",
-			"price": 99.99,
+			"title": "Vegetable Chop Suey",
+			"price": 8.15,
 			"description": "pure evil",
-			"image": "smugGuy.jpg",
-			"category": "chicken",
+			"image": "vegetableChopSuey.jpg",
+			"category": "rice",
+			"type": "special"
+		},
+		{
+			"title": "Chicken Chop Suey",
+			"price": 8.15,
+			"description": "pure eviler",
+			"image": "chickenChopSuey.webp",
+			"category": "rice",
+			"type": "special"
+		},
+		{
+			"title": "Pork Chop Suey",
+			"price": 8.15,
+			"description": "pure evilest",
+			"image": "porkChopSuey.jpg",
+			"category": "rice",
+			"type": "special"
+		},
+		{
+			"title": "Shrimp Chop Suey",
+			"price": 8.35,
+			"description": "actual pure evilest",
+			"image": "shrimpChopSuey.jpg",
+			"category": "rice",
 			"type": "special"
 		}
 	]
