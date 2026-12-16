@@ -23,7 +23,7 @@ if (document.querySelector(".manager")) var isAdminPage = true;
 else var isAdminPage = true;
 
 const signIn = () => {
-	if (!users.has(emailInput.value) || passwordInput.value !== users.get(emailInput.value).getPassword() || users.get(emailInput.value).isAdmin() !== isAdminPage) {
+	if (!users.has(emailInput.value) || passwordInput.value !== users.get(emailInput.value).getPassword() || users.get(emailInput.value).isAdmin() === isAdminPage) {
 		message.textContent = "Username or password is incorrect.";
 	} else {
 		localStorage.setItem("currentUser", JSON.stringify(users.get(emailInput.value)));

@@ -93,7 +93,7 @@
 			"price": 400.69,
 			"description": "A savory appetizer made with fried shrimp and shredded vegetables wrapped in a wheat-based wrapper.",
 			"image": "shrimpEggRoll.jpg",
-			"category": "shrimp",
+			"category": "seafood",
 			"type": "normal"
 		},
 		{
@@ -157,7 +157,7 @@
 			"price": 8.35,
 			"description": "Our customer-favorite dish, now with shrimp added on top.",
 			"image": "shrimpChopSuey.jpg",
-			"category": "shrimp",
+			"category": "seafood",
 			"type": "special"
 		}
 	]
