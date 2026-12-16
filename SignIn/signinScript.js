@@ -20,10 +20,11 @@ register = () => {
 }
 
 if (document.querySelector(".manager")) var isAdminPage = true;
-else var isAdminPage = true;
+else var isAdminPage = false;
 
 const signIn = () => {
-	if (!users.has(emailInput.value) || passwordInput.value !== users.get(emailInput.value).getPassword() || users.get(emailInput.value).isAdmin() === isAdminPage) {
+	console.log(users.get(emailInput.value).isAdmin());
+	if (!users.has(emailInput.value) || passwordInput.value !== users.get(emailInput.value).getPassword() || users.get(emailInput.value).isAdmin() !== isAdminPage) {
 		message.textContent = "Username or password is incorrect.";
 	} else {
 		localStorage.setItem("currentUser", JSON.stringify(users.get(emailInput.value)));
