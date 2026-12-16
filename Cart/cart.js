@@ -193,8 +193,18 @@ buildPaymentModal = () => {
 // If cart not empty, pull menu data from JSON for each item
 if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json()).then(data => {
 	const checkoutCart = document.getElementById("checkout-cart");
+
+	try {
+		var storedMenuData = JSON.parse(menuData);
+	} catch {
+		var storedMenuData = [];
+	}
+
+	const storedMenuItems = Array.isArray(storedMenuData) ? storedMenuData : storedMenuData.items || [];
+
 	for (const cartItemTitle of cart) {
-		const cartItem = data.items.find(item => item.title === cartItemTitle),
+		const storedCartItem = storedMenuItems.find(item => item.title === cartItemTitle),
+		cartItem = storedCartItem || data.items.find(item => item.title === cartItemTitle),
 		cartItemElem = document.createElement("li"),
 		itemContainer = document.createElement("span"),
 		detailsContainer = document.createElement("span"),
