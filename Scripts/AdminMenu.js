@@ -31,7 +31,13 @@ const renderAdminBanner = () => {
 	form.style.cssText = 'display: grid; gap: 8px; max-width: 400px; margin-bottom: 16px;';
 
 	const submitButton = form.querySelector('button[type="submit"]'),
-	cancelButton = form.querySelector('#cancel-edit-btn');
+	cancelButton = form.querySelector('#cancel-edit-btn'),
+	resetFormState = () => {
+		editingItemId = null;
+		form.reset();
+		submitButton.textContent = 'Add Item';
+		cancelButton.style.display = 'none';
+	}
 
 	cancelButton.addEventListener('click', () => {
 		editingItemId = null;
