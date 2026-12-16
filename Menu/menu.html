@@ -15,22 +15,13 @@
 				<li><a id="cart" href="../Cart/cart.html">Checkout</a></li>
 				<li id="auth-menu">
 					<ul class="auth-sublist" style="list-style-type: none; padding-left: 0;">
-						<li><a href="SignIn/customerSignin.html" id="sign-in">Sign In</a></li>
-						<li><a href="" id="sign-out">Sign Out</a></li>
+						<li><a href="../SignIn/customerSignin.html" id="sign-in">Login</a></li>
+						<li><a id="sign-out">Logout</a></li>
 					</ul>
 				</li>
 			</ul>
 		</nav>
   </header>
-	<div class="user-banner" id="user-banner" hidden>
-		<div>
-			<img src="../assets/img/logoOnly.png" alt="" class="banner-logo">
-		</div>
-		<div>
-			<h2 id="banner-name">Name: </h2>
-			<h3 id="banner-email">Email: </h3>
-		</div>
-	</div>
 
 	<h1 id="page-title">MENU</h1>
 	
@@ -51,17 +42,21 @@
 
 	<menu id="main-menu"></menu>
 
-	<footer>
-    	<p>&copy; 2026 The Golden Fork. All rights reserved.</p>
-  	</footer>
+	<div id="details-container" onclick='if (event.target === this) this.style.display = "none";'>
+		<div id="details-box">
+			<h1 id="details-title"></h1>
+			<h2 id="details-price"></h2>
+			<p id="details-desc"></p>
+			<button class="cart-button btn" id="cart-button"></button>
+		</div>
+	</div>
 
-  	<script src="../Scripts/userData.js"></script>
-	<script src="../assets/common.js"></script>
+	<footer>
+    <p>&copy; 2026 The Golden Fork. All rights reserved.</p>
+  </footer>
+  <script src="../Scripts/userData.js"></script>
+  <script src="../assets/common.js"></script>
 	<script src="../Scripts/AdminMenu.js"></script>
 	<script src="menu.js"></script>
 	<script src="../Index/script.js"></script>
-	
-	
-	
 </body></html>
-

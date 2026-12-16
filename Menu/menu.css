@@ -133,7 +133,7 @@ div#details-container {
 	animation: fadeIn 333.333ms;
 	backdrop-filter: blur(4px);
 	background-color: #03071ea6;
-	display: flex;
+	display: none;
 	inset: 0;
 	justify-content: center;
 	overflow-y: auto;
