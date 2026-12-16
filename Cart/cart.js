@@ -220,7 +220,7 @@ const updateSubtotal = () => {
 	numberField.inputEl.addEventListener("input", (e) => { e.target.value = formatCardNumber(e.target.value); });
 	expField.inputEl.addEventListener("input", (e) => { e.target.value = formatExpiry(e.target.value); });
 
-	form.addEventListener("submit", (e) => {
+	form.addEventListener("submit", async (e) => {
 		e.preventDefault(); // Avoid page reload
 
 		if (numberField.inputEl.value === "0000 0000 0000 0000") { // Block default card number
@@ -233,34 +233,43 @@ const updateSubtotal = () => {
 		payBtn.style.animation = "none", payBtn.style.pointerEvents = "none";
 
 		const orderNum = Math.floor(100000 + Math.random() * 900000);
-		let cartItems = []
-		let orderRequest = ""
-		if (localStorage.getItem("request")) {
-			orderRequest = JSON.parse(localStorage.getItem("request"))
-		}
-		let tipAmount = Number(document.querySelector("#payment-tip").innerHTML.slice(1)).toFixed(2)
+		const cartItems = [];
+		const orderRequest = localStorage.getItem("request") || "";
+		const tipAmount = Number(document.querySelector("#payment-tip").innerHTML.slice(1)).toFixed(2);
 
-		fetch("../assets/menu.json").then(response => response.json()).then(data => {
+		try {
+			const response = await fetch("../assets/menu.json");
+			const data = await response.json();
+
 			for (const cartItem of document.querySelector("#checkout-cart").children) {
-				for (const item of data.items) {
-					if (item.title == cartItem.querySelector(".item-title").innerHTML) {
-						cartItems.push([item, cartItem.querySelector(".quantity-select").value])
-					}
+				const itemName = cartItem.querySelector(".item-title").textContent;
+				const menuItem = data.items.find(item => item.title === itemName);
+
+				if (menuItem) {
+					cartItems.push([menuItem, cartItem.querySelector(".quantity-select").value]);
 				}
 			}
-			let order = {
+
+			const order = {
 				orderNumber: orderNum,
 				items: cartItems,
 				request: orderRequest,
 				tip: tipAmount
-			}
+			};
 
-			currentUser.orders.push(order)
-			localStorage.setItem("currentUser", JSON.stringify(currentUser))
-			users.set(currentUser.email, currentUser)
-			localStorage.setItem("userProfiles", JSON.stringify(Array.from(users.entries())))
-
-		})
+			currentUser.orders.push(order);
+			localStorage.setItem("currentUser", JSON.stringify(currentUser));
+			users.set(currentUser.email, currentUser);
+			localStorage.setItem("userProfiles", JSON.stringify(Array.from(users.entries())));
+		} catch (error) {
+			console.error("Unable to add cart items to the order:", error);
+			payBtn.disabled = false;
+			payBtn.textContent = "Submit payment";
+			payBtn.style.animation = "";
+			payBtn.style.pointerEvents = "";
+			errorMsg.textContent = "Unable to process order. Please try again.", errorMsg.style.display = "block";
+			return;
+		}
 
 		setTimeout(() => { // Remove all cart items
 			cart.splice(0, cart.length);
@@ -303,14 +312,16 @@ const updateSubtotal = () => {
 // If cart not empty, pull menu data from JSON for each item
 if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json()).then(data => {
 	const headerContainer = document.createElement("div"),
-		itemImgHeader = document.createElement("p"), itemNameHeader = document.createElement("p"),
-		itemPriceHeader = document.createElement("p"), itemQuantityHeader = document.createElement("p"),
-		checkoutCart = document.createElement("ul"),
-		requestButton = document.createElement("button"),
-		orderButton = document.createElement("button"),
-		subtotalContainer = document.createElement("div"),
-		subtotalLabel = document.createElement("label"),
-		subtotalElem = document.createElement("p");
+		  itemImgHeader = document.createElement("p"), 
+		  itemNameHeader = document.createElement("p"),
+		  itemPriceHeader = document.createElement("p"), 
+		  itemQuantityHeader = document.createElement("p"),
+		  checkoutCart = document.createElement("ul"),
+		  requestButton = document.createElement("button"),
+		  orderButton = document.createElement("button"),
+		  subtotalContainer = document.createElement("div"),
+		  subtotalLabel = document.createElement("label"),
+		  subtotalElem = document.createElement("p");
 	headerContainer.id = "header-container";
 	itemImgHeader.className = "item-header", itemImgHeader.id = "image-header", itemImgHeader.textContent = "Image";
 	itemNameHeader.className = "item-header", itemNameHeader.id = "name-header", itemNameHeader.textContent = "Item name";
