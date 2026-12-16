@@ -2,8 +2,8 @@
 const mainContent = document.getElementsByTagName("main")[0],
 noItems = document.getElementById("no-items");
 
-let currentUser = JSON.parse(localStorage.getItem("currentUser"))
-let menuData = localStorage.getItem('menuData');
+let currentUser = JSON.parse(localStorage.getItem("currentUser")),
+menuData = localStorage.getItem('menuData');
 
 const updateSubtotal = () => {
 	const cartDetails = document.getElementsByClassName("details-container");
@@ -143,7 +143,7 @@ buildPaymentModal = () => {
 		tipAmount = Number(document.querySelector("#payment-tip").innerHTML.slice(1)).toFixed(2);
 
 		try {
-			const response = fetch("../assets/menu.json").then(response => response.json()).then(data => {
+			fetch("../assets/menu.json").then(response => response.json()).then(data => {
 				for (const cartItem of document.querySelector("#checkout-cart").children) {
 					const itemName = cartItem.querySelector(".item-title").textContent,
 					menuItem = data.items.find(item => item.title === itemName);
