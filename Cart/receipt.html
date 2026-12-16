@@ -1,0 +1,83 @@
+<html>
+
+<head>
+	<link href="../assets/common.css" rel="stylesheet">
+	<link href="cart.css" rel="stylesheet">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,100..900;1,100..900&family=Chewy&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Dosis:wght@200..800&family=Imperial+Script&display=swap"
+		rel="stylesheet">
+	<title>The Golden Fork: Receipt</title>
+</head>
+
+<body>
+	<header>
+		<nav>
+			<ul id="nav-links">
+				<li><a href="../index.html">Home</a></li>
+				<li><a href="../Menu/menu.html">Menu</a></li>
+				<li>
+					<p id="cart">Checkout</p>
+				</li>
+				<li><a href="../SignIn/customerSignin.html" id="sign-in">Sign In</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<h1 id="page-title">RECEIPT</h1>
+	<div id="receipt" class="print-target">
+		<img id="receipt-logo" src="../assets/img/TheGoldenFork.jpg" alt="">
+		<div id="receipt-info">
+			<h1 id="receipt-summary-label">Order Summary</h1>
+			<h3 id="receipt-reference">Reference: ORD-</h3>
+			<h3 id="receipt-user-name">Paid by: </h3>
+			<div class="receipt-line">
+				<div class="receipt-item-info">
+					<p class="justify-left receipt-item-title">Item</p>
+					<p class="justify-center receipt-item-quantity">Quantity</p>
+					<p class="justify-right receipt-item-price">Price</p>
+				</div>
+			</div>
+			<div class="receipt-line">
+				<div id="receipt-items-ordered">
+					<div class="receipt-item-info">
+						<p class="justify-left receipt-item-title"></p>
+						<p class="justify-center receipt-item-quantity"></p>
+						<p class="justify-right receipt-item-price">$</p>
+					</div>
+				</div>
+			</div>
+			<div class="receipt-item-info">
+				<p class="justify-left receipt-subtotal-label">Subtotal</p>
+				<p class="justify-right receipt-subtotal-amount">$</p>
+			</div>
+			<div class="receipt-line">
+				<div class="receipt-item-info">
+					<p class="justify-left receipt-tip-label">Tip</p>
+					<p class="justify-right receipt-tip-amount">$</p>
+				</div>
+			</div>
+
+
+			<div class="receipt-item-info">
+				<p class="justify-left receipt-total-label">Total</p>
+				<p class="justify-right receipt-total-amount">$</p>
+			</div>
+
+
+
+		</div>
+
+	</div>
+	<button class="btn print-button">Print</button>
+	<footer>
+		<p>&copy; 2026 The Golden Fork. All rights reserved.</p>
+	</footer>
+</body>
+
+</html>
+<script src="../Scripts/userData.js"></script>
+<script src="../assets/common.js"></script>
+<script src="../Index/script.js"></script>
+<script src="receipt.js"></script>
