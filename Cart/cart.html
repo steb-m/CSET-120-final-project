@@ -26,8 +26,76 @@
 
 	<h1 id="page-title">CHECKOUT</h1>
 
-	<main></main>
-	<button class="btn" id="clear-button">Clear Cart</button>
+	<h2 id="no-items">You have no items in the cart!</h2>
+
+	<main>
+		<div id="header-container">
+			<p class="item-header" id="image-header">Image</p>
+			<p class="item-header" id="name-header">Item name</p>
+			<p class="item-header" id="quantity-header">Quantity</p>
+			<p class="item-header" id="price-header">Price</p>
+		</div>
+		<ul id="checkout-cart"></ul>
+		<p id="subtotal"></p>
+		<label for="subtotal" id="subtotal-header">Subtotal</label>
+		<button class="btn" id="requests-button" onclick="loadRequests();">Requests</button>
+		<button class="btn" id="order-button" onclick="buildPaymentModal();">Order</button>
+		<button class="btn" id="clear-button">Clear Cart</button>
+	</main>
+
+	<div id="requests-container" onclick='if (event.target === this) this.style.display = "none";'>
+		<div id="requests-box">
+			<h1 id="requests-title">Requests</h1>
+			<textarea id="requests-input" maxlength="200" oninput='document.getElementById("requests-limit").textContent = 200 - this.value.length;' placeholder="Specify requests here in a maximum of 200 characters."></textarea>
+			<p id="requests-limit"></p>
+			<button class="btn" id="requests-apply" onclick="saveRequests();">Apply</button>
+		</div>
+	</div>
+
+	<div id="payment-modal" onclick='if (event.target === this) this.style.display = "none";'>
+		<div id="payment-card">
+			<button class="active-header" id="payment-card-header" onclick="togglePayMethod(this);">Card Payment</button>
+			<button class="inactive-header" id="payment-cash-header" onclick="togglePayMethod(this);">Cash Payment</button>
+			<div id="total-container">
+				<p id="subtotal-line">
+					Subtotal: <strong id="payment-subtotal"></strong>
+				</p><p id="tip-line">
+					Tip: <strong id="payment-tip"></strong>
+				</p><p id="total-line">
+					Total: <strong id="payment-total"></strong>
+				</p>
+				<p id="payment-cash-notice">Make sure to hand your cash to the register!</p>
+			</div>
+			<form>
+				<div class="payment-input-wrapper">
+					<label class="payment-input-label" for="pay-name">Name on card</label>
+					<input class="payment-input" id="pay-name" placeholder="First Middle Last" required>
+				</div><div class="payment-input-wrapper">
+					<label class="payment-input-label" for="pay-number">Card number</label>
+					<input class="payment-input" id="pay-number" maxlength="19" placeholder="0000 0000 0000 0000" required>
+				</div><div class="payment-input-wrapper">
+					<label class="payment-input-label" for="pay-exp">Expiry (MM/YY)</label>
+					<input class="payment-input" id="pay-exp" maxlength="5" placeholder="00/00" required>
+				</div><div class="payment-input-wrapper">
+					<label class="payment-input-label" for="pay-cvc">CVC</label>
+					<input class="payment-input" id="pay-cvc" maxlength="3" placeholder="000" required>
+				</div>
+				<div id="payment-tip-container">
+					<input checked="true" id="payment-tip-checkbox" onchange='toggleTip(this, document.getElementById("payment-tip-field").value);'' type="checkbox">
+					<label for="payment-tip-checkbox" id="payment-tip-label">Add tip</label>
+					<label for="payment-tip-field" id="payment-tip-amount-label">Tip amount: $</label>
+					<input min=".01" id="payment-tip-field" onchange="changeTip(this.value)" step=".01" type="number">
+				</div>
+				<p id="error"></p>
+				<button class="btn" id="payment-button" type="submit">Submit payment</button>
+			</form>
+		</div>
+		<div id="order-card">
+			<h4 id="payment-done-title">Order confirmed</h4>
+			<p id="payment-done-reference"></p>
+			<button class="btn" id="payment-done-button" onclick='document.getElementById("payment-modal").remove()'>Close</button>
+		</div>
+	</div>
 
 	<footer>
 		<p>&copy; 2026 The Golden Fork. All rights reserved.</p>

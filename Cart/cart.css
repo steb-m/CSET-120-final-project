@@ -5,6 +5,7 @@ main {
 	min-width: 360px;
 	padding: 0 5%;
 } h2#no-items {
+	display: none;
 	font-weight: bold;
 } div#header-container {
 	min-width: 640px;
@@ -77,17 +78,15 @@ main {
 } button.remove-button:active {
 	background-color: #6e0617;
 	transition: background-color 111.111ms;
-} div#subtotal-container {
-	align-items: center;
-	display: flex;
-	float: right;
 } p#subtotal, label#subtotal-header, button#order-button {
 	font-size: 200%;
 	font-weight: bold;
 } label#subtotal-header {
 	color: #fff;
+	float: right;
 	margin-right: 24px;
 } p#subtotal {
+	float: right;
 	margin-top: 0;
 } button#requests-button {
 	animation: none;
@@ -100,7 +99,7 @@ main {
 	animation: fadeIn 333.333ms;
 	backdrop-filter: blur(4px);
 	background-color: #03071ea6;
-	display: flex;
+	display: none;
 	inset: 0;
 	justify-content: center;
 	padding: 16px;
@@ -154,7 +153,7 @@ main {
 	align-items: center;
 	backdrop-filter: blur(4px);
 	background-color: #03071ea6;
-	display: flex;
+	display: none;
 	inset: 0;
 	justify-content: center;
 	min-width: 360px;
@@ -169,7 +168,6 @@ main {
 	box-shadow: 0 18px 50px #0000008c;
 	box-sizing: border-box;
 	color: #fff4d6;
-	font-family: "Arial", sans-serif;
 	max-width: 360px;
 	padding: 24px;
 	width: 100%;
@@ -209,7 +207,6 @@ main {
 } label.payment-input-label {
 	color: #f2c14e;
 	display: block;
-	font-family: "Dosis", system-ui, sans-serif;
 	font-size: 14px;
 	margin-bottom: 2px;
 } input.payment-input {
@@ -234,7 +231,6 @@ main {
 } label#payment-tip-label, label#payment-tip-amount-label {
 	align-items: center;
 	display: inline-flex;
-	font-family: "Dosis", system-ui, sans-serif;
 	font-size: 125%;
 } label#payment-tip-amount-label {
 	margin-left: auto;
@@ -256,6 +252,17 @@ main {
 	font-weight: bold;
 	justify-self: center;
 	margin-top: 16px;
+} div#order-card {
+	background: linear-gradient(145deg, #7f1f1f, #541414);
+	border: 2px solid goldenrod;
+	border-radius: 14px;
+	box-shadow: 0 18px 50px #0000008c;
+	box-sizing: border-box;
+	color: #fff4d6;
+	display: none;
+	max-width: 360px;
+	padding: 24px;
+	width: 100%;
 } h4#payment-done-title {
 	color: goldenrod;
 	font-size: 200%;
