@@ -152,8 +152,19 @@ const renderAdminBanner = () => {
 	let loadedFromFile = false;
 
 	try {
-		const response = await fetch('../assets/menu.json');
-		if (!response.ok) throw new Error(`Could not load menu.json (${response.status})`);
+		let response; 
+			try {
+				response = localStorage.getItem('menuData');
+				if (JSON.parse(response)) menu = response
+			} catch (e) {
+				console.log(e);
+			}
+		if (!response) {
+			response = await fetch('../assets/menu.json');
+			if (!response.ok) {
+				throw new Error(`Could not load menu.json (${response.status})`);
+			}
+		}
 
 		const savedMenu = await response.json();
 		if (!Array.isArray(savedMenu.items)) throw new Error('menu.json has no items array');

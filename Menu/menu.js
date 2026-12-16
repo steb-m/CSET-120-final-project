@@ -33,15 +33,28 @@ renderMenu = (items) => {
 			menuTag.prepend(menuItemElem);
 		} else menuTag.appendChild(menuItemElem);
 	}
+	saveMenu();
 },
 loadMenu = async () => {
 	try {
-		const response = await fetch('../assets/menu.json');
-		if (!response.ok) throw new Error("Couldn't load menu.");
-
-		const data = await response.json();
-		renderMenu(data.items);
-	} catch (error) { console.error('Unable to load menu:', error); }
+		const customMenu = localStorage.getItem('menuData')
+		if (customMenu.length > 0) {
+			renderMenu(JSON.parse(customMenu).items);
+		}
+	} catch {
+		try {
+			const response = await fetch('../assets/menu.json');
+			if (!response.ok) {
+				throw new Error("Couldn't load menu.");
+			} 
+			const data = await response.json();
+			if (Array.isArray(data?.items)) {
+				renderMenu(data.items);
+			}
+		} catch (error) {
+			console.error('Unable to load menu:', error);
+		}
+	}
 }
 void loadMenu();
 
