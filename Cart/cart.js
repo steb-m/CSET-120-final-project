@@ -5,10 +5,14 @@ noItems = document.getElementById("no-items");
 let currentUser = JSON.parse(localStorage.getItem("currentUser")),
 menuData = localStorage.getItem('menuData');
 
+let currentUser = JSON.parse(localStorage.getItem("currentUser"))
+let menuData = localStorage.getItem('menuData');
+
 const updateSubtotal = () => {
 	const cartDetails = document.getElementsByClassName("details-container");
-	let totalPrice = 0;
 	
+	let totalPrice = 0;
+
 	for (const cartDetail of cartDetails) { // Add (price * quantity) to subtotal for each item
 		totalPrice += Number(cartDetail.getElementsByClassName("item-price")[0].textContent.slice(1)) * cartDetail.getElementsByClassName("quantity-select")[0].value;
 	}
@@ -106,7 +110,6 @@ togglePayMethod = (input) => {
 		cashNotice.style.display = "block";
 	} else for (const paymentWrapper of paymentWrappers) {
 		document.getElementById("pay-name").required = true;
-		document.getElementById("pay-number").required = true;
 		document.getElementById("pay-exp").required = true;
 		document.getElementById("pay-cvc").required = true;
 		paymentWrapper.style.display = "";
@@ -202,6 +205,16 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 
 	const storedMenuItems = Array.isArray(storedMenuData) ? storedMenuData : storedMenuData.items || [];
 
+	let storedMenuData = [];
+	try {
+		storedMenuData = JSON.parse(menuData);
+	} catch (error) {
+		console.log(error)
+		storedMenuData = [];
+	}
+
+	const storedMenuItems = Array.isArray(storedMenuData) ? storedMenuData : storedMenuData.items || [];
+
 	for (const cartItemTitle of cart) {
 		const storedCartItem = storedMenuItems.find(item => item.title === cartItemTitle),
 		cartItem = storedCartItem || data.items.find(item => item.title === cartItemTitle),
@@ -220,12 +233,12 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 		itemImgElem.src = `../assets/img/${cartItem.image}`;
 		itemTitleElem.className = "item-title", itemTitleElem.textContent = cartItemTitle;
 		itemPriceElem.className = "item-price";
-		itemPriceElem.textContent = `$${cartItem.price.toFixed(2)}`;
+		itemPriceElem.textContent = `$${Number(cartItem.price).toFixed(2)}`;
 		quantitySelect.className = "quantity-select", quantitySelect.max = 99, quantitySelect.min = 1,
-		quantitySelect.type = "number", quantitySelect.value = 1;
+			quantitySelect.type = "number", quantitySelect.value = 1;
 		quantitySelect.setAttribute("onchange", "updateQuantity(this);");
 		removeButton.className = "remove-button", removeButton.textContent = "Remove",
-		removeButton.setAttribute("onclick", "removeFromCart(this.parentNode.parentNode);");
+			removeButton.setAttribute("onclick", "removeFromCart(this.parentNode.parentNode);");
 
 		itemContainer.appendChild(itemImgElem), itemContainer.appendChild(itemTitleElem);
 		detailsContainer.appendChild(itemPriceElem), detailsContainer.appendChild(quantitySelect), detailsContainer.appendChild(removeButton);
