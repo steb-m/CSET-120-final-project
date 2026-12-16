@@ -158,6 +158,17 @@ buildPaymentModal = () => {
 					tip: Number(tipAmount)
 				};
 
+				if (!localStorage.getItem("currentUser")) {
+					localStorage.setItem("currentUser", JSON.stringify({
+						"email": "default",
+						"firstName": "Beloved",
+						"lastName": "Customer",
+						"password": "default",
+						"isAdmin": false,
+						"orders": []
+					}))
+					currentUser = JSON.parse(localStorage.getItem("currentUser"))
+				}
 				currentUser.orders.push(order);
 				localStorage.setItem("currentUser", JSON.stringify(currentUser));
 				users.set(currentUser.email, currentUser);
