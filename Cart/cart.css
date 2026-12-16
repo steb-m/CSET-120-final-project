@@ -291,6 +291,96 @@ main {
 	margin-top: 16px;
 }
 
+div#receipt {
+	display: block;
+	background-color: white;
+	width: 512px;
+	border: 1px solid goldenrod;
+	border-radius: 7px;
+	justify-content: center;
+	justify-self: center;
+
+	p {
+		color: black;
+	}
+}
+
+div#receipt-info {
+	justify-self: center;
+	width: 400px;
+	margin-bottom: 30px;
+}
+
+h1#receipt-summary-label:after {
+	background-color: goldenrod;
+	content: "";
+	display: block;
+	height: 1px;
+	justify-self: center;
+	width: 400px;
+}
+
+.receipt-line:after {
+	background-color: rgb(0, 0, 0);
+	content: "";
+	display: block;
+	height: 1px;
+	justify-self: center;
+	width: 400px;
+}
+
+.justify-left {
+	text-align: left;
+}
+
+.justify-center {
+	text-align: center;
+}
+
+.justify-right {
+	text-align: right;
+}
+
+img#receipt-logo {
+	display: flex;
+	justify-self: center;
+	padding-top: 30px;
+	width: 256px;
+}
+
+
+div#receipt-items-ordered {
+	color: black;
+}
+
+div.receipt-item-info {
+	display: flex;
+	justify-content: space-between;
+
+	p {
+		width: 33%;
+	}
+}
+
+.print-button {
+	display: flex;
+	justify-self: center;
+	margin: 30px 0px 100px 0px
+}
+
+@media print {
+	body * {
+		visibility: hidden;
+	}
+	.print-target,
+	.print-target * {
+		visibility: visible;
+	}
+	.print-target {
+		width: 100%;
+	}
+}
+
 /* Engine-dependent properties
 WebKit (Chromium, Safari) */
 input.quantity-select::-webkit-inner-spin-button, input.quantity-select::-webkit-outer-spin-button {
