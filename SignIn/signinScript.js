@@ -39,7 +39,7 @@ function signIn() {
         currentUser = users.get(emailInput.value)
         localStorage.setItem("currentUser", JSON.stringify(users.get(emailInput.value)))
         message.innerHTML = "Login successful!"
-        window.location.href = "../index.html"
+        window.location.href = '../index.html';
     }
     console.log(users.get(emailInput.value).isAdmin())
 }

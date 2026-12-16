@@ -37,22 +37,30 @@ function renderMenu(items) {
 		}else{
 			menuTag.appendChild(menuItemElem);
 		}
-		
 	}
+	saveMenu();
 }
 
 async function loadMenu() {
 	try {
-		const response = await fetch('../assets/menu.json');
-		if (!response.ok) {
-			throw new Error("Couldn't load menu.");
+		const customMenu = localStorage.getItem('menuData')
+		if (customMenu.length > 0) {
+			renderMenu(JSON.parse(customMenu).items);
 		}
-		const data = await response.json();
-		if (Array.isArray(data?.items)) {
-			renderMenu(data.items);
+	} catch (e) {
+		console.log(e);
+		try {
+			const response = await fetch('../assets/menu.json');
+			if (!response.ok) {
+				throw new Error("Couldn't load menu.");
+			} 
+			const data = await response.json();
+			if (Array.isArray(data?.items)) {
+				renderMenu(data.items);
+			}
+		} catch (error) {
+			console.error('Unable to load menu:', error);
 		}
-	} catch (error) {
-		console.error('Unable to load menu:', error);
 	}
 }
 void loadMenu();

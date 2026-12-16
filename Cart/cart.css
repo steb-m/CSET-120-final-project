@@ -1,6 +1,6 @@
 main {
 	animation: fadeIn 667ms;
-	margin: 0 auto 80px;
+	margin: 0 auto 16px;
 	max-width: 1080px;
 	min-width: 360px;
 	padding: 0 5%;
@@ -218,7 +218,7 @@ button#requests-apply {
 button#order-button {
 	border: none;
 	display: block;
-	margin-top: 8px;
+	margin-top: 16px;
 	justify-self: center;
 }
 
@@ -407,8 +407,7 @@ button#clear-button {
 	background-color: rgb(150, 114, 23);
 	display: block;
 	justify-self: center;
-	border: none;
-	animation: none;
+	margin-bottom: 128px;
 }
 
 div#receipt {

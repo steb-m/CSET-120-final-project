@@ -14,7 +14,7 @@ try { // Throws exception if cart data doesn't exist
 } catch {
 	var cart = [];
 }
-var UserMap = localStorage.getItem('users');
+var UserMap = localStorage.getItem('users')
 
 function getSitePrefix() {
     const path = window.location.pathname.replace(/\\/g, "/");

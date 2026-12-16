@@ -5,8 +5,20 @@ async function loadAdminMenu() {
 	let loadedFromFile = false;
 
 	try {
-		const response = await fetch('../assets/menu.json');
-		if (!response.ok) throw new Error(`Could not load menu.json (${response.status})`);
+		
+		let response; 
+			try {
+				response = localStorage.getItem('menuData');
+				if (JSON.parse(response)) menu = response
+			} catch (e) {
+				console.log(e);
+			}
+		if (!response) {
+			response = await fetch('../assets/menu.json');
+			if (!response.ok) {
+				throw new Error(`Could not load menu.json (${response.status})`);
+			}
+		}
 
 		const savedMenu = await response.json();
 		if (!Array.isArray(savedMenu.items)) throw new Error('menu.json has no items array');
@@ -90,33 +102,21 @@ function renderAdminBanner() {
 		const dishDescription = String(data.get('description') || '').trim();
 
 		if (!dishTitle || !Number.isFinite(dishPrice) || !dishCategory || !dishDescription) return;
-
-		if (editingItemId !== null) {
-			const targetIndex = menu.items.findIndex((entry) => entry.id === editingItemId);
-			if (targetIndex !== -1) {
-				menu.items[targetIndex] = {
-					...menu.items[targetIndex],
-					id: editingItemId,
-					title: dishTitle,
-					price: dishPrice,
-					description: dishDescription,
-					image: dishImage,
-					category: dishCategory,
-					type: dishType
-				};
-			}
+		
+		const targetIndex = menu.items.findIndex((entry) => entry.id === editingItemId);
+		if (targetIndex > -1) {
+			menu.items.splice(targetIndex, 1);
 			editingItemId = null;
-		} else {
-			menu.items.push({
-				id: crypto.randomUUID(), //random number generator for unique id
-				title: dishTitle,
-				price: dishPrice,
-				description: dishDescription,
-				image: dishImage,
-				category: dishCategory,
-				type: dishType
-			});
-		}
+		} 
+		menu.items.push({
+			id: crypto.randomUUID(), //random number generator for unique id
+			title: dishTitle,
+			price: dishPrice,
+			description: dishDescription,
+			image: dishImage,
+			category: dishCategory,
+			type: dishType
+		});		
 
 		await saveMenu();
 		resetFormState();
@@ -143,7 +143,10 @@ function renderAdminBanner() {
 		editButton.type = 'button';
 		editButton.textContent = 'Edit';
 		editButton.addEventListener('click', () => {
-			editingItemId = item.id ?? null;
+			if (!item.id) {
+				item.id = crypto.randomUUID();
+			}
+			editingItemId = item.id;
 			form.elements.title.value = item.title ?? '';
 			form.elements.price.value = item.price ?? '';
 			form.elements.category.value = item.category ?? '';
@@ -159,14 +162,14 @@ function renderAdminBanner() {
 		removeButton.type = 'button';
 		removeButton.textContent = 'Remove';
 		removeButton.addEventListener('click', async () => {
-			const currentIndex = menu.items.findIndex((entry) =>
-				item.id ? entry.id === item.id : entry === item
-			);
+			const currentIndex = menu.items.findIndex((entry) => item.id ? entry.id === item.id : entry === item);
 			if (currentIndex !== -1) {
 				if (editingItemId && menu.items[currentIndex].id === editingItemId) {
 					resetFormState();
 				}
 				menu.items.splice(currentIndex, 1);
+				localStorage.setItem('menuData', menu.items);
+
 				await saveMenu();
 				refreshMenuViews();
 			}

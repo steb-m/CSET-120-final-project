@@ -8,6 +8,14 @@ body.manager {
 	background-image: linear-gradient(#0000007f, #190000), url(https://thebiggestcitiesinchina.com/wp-content/uploads/2025/01/Chinese-Megacities-25-1024x681.jpg);
 }
 
+main {
+	animation: fadeSlideUp 667ms;
+	margin: 0 auto 16px;
+	max-width: 1080px;
+	min-width: 360px;
+	padding: 0 5%;
+}
+
 img.logo-image {
 	border-radius: 25px;
 	box-shadow: #00000099 0 10px 30px;
@@ -38,7 +46,7 @@ img.logo-image {
 }
 
 .input-format {
-	margin-top: 25px;
+	margin-top: 8px;
 }
 
 .signIn-message {
@@ -66,6 +74,7 @@ img.logo-image {
 }
 
 .signIn-button {
+	animation: none;
 	background-color: #9D0208;
 	background-image: linear-gradient(#0000, #00000066);
 	border: none;
@@ -74,9 +83,17 @@ img.logo-image {
 	cursor: pointer;
 	font-size: 20px;
 	height: 50px;
+	margin-bottom: 96px;
 	width: 40%;
+}
+
+.signIn-button:hover {
+	color: #000;
+	transition: background-color 333.333ms ease, color 333.333ms ease, scale 333.333ms ease;
 }
 
 .signIn-button:active {
 	background-color: #6A040F;
+	color: #fff;
+	transition: background-color 111.111ms ease, color 111.111ms ease, scale 111.111ms ease;
 }
