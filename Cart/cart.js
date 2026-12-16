@@ -155,31 +155,29 @@ buildPaymentModal = () => {
 				if (menuItem) {
 					cartItems.push([itemName, cartItem.querySelector(".quantity-select").value]);
 				}
-			}
-			const order = {
-				orderNumber: orderNum,
-				items: cartItems,
-				request: orderRequest,
-				tip: tipAmount
-			};
+				const order = {
+					orderNumber: orderNum,
+					items: cartItems,
+					request: orderRequest,
+					tip: Number(tipAmount)
+				};
 
-			console.log(order);
-			if (!localStorage.getItem("currentUser")) {
-				localStorage.setItem("currentUser", JSON.stringify({
-					"email": "default",
-					"firstName": "Beloved",
-					"lastName": "Customer",
-					"password": "default",
-					"isAdmin": false,
-					"orders": []
-				}))
-				currentUser = JSON.parse(localStorage.getItem("currentUser"))
-			}
-			currentUser.orders.push(order);
-			
-			localStorage.setItem("currentUser", JSON.stringify(currentUser));
-			users.set(currentUser.email, currentUser);
-			localStorage.setItem("userProfiles", JSON.stringify(Array.from(users.entries())));
+				if (!localStorage.getItem("currentUser")) {
+					localStorage.setItem("currentUser", JSON.stringify({
+						"email": "default",
+						"firstName": "Beloved",
+						"lastName": "Customer",
+						"password": "default",
+						"isAdmin": false,
+						"orders": []
+					}))
+					currentUser = JSON.parse(localStorage.getItem("currentUser"))
+				}
+				currentUser.orders.push(order);
+				localStorage.setItem("currentUser", JSON.stringify(currentUser));
+				users.set(currentUser.email, currentUser);
+				localStorage.setItem("userProfiles", JSON.stringify(Array.from(users.entries())));
+			});
 		} catch (error) {
 			console.error("Unable to add cart items to the order:", error);
 			payBtn.disabled = false;
