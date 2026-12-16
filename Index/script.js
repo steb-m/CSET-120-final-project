@@ -39,7 +39,7 @@ signInButton.addEventListener("click", (e) => {
 
 		if (userBanner) userBanner.hidden = true;
 
-		clearCurrentUser();
+		localStorage.removeItem("currentUser");
 		window.location.reload();
 	} else {
 		if (window.location.pathname.includes("index.html")) {

@@ -47,10 +47,7 @@ updateAuthDisplay = () => {
 	}
 },
 handleSignOut = () => {
-	if (typeof clearCurrentUser === "function") {
-		clearCurrentUser();
-	} else localStorage.removeItem("currentUser");
-
+	localStorage.removeItem("currentUser");
 	updateAuthDisplay();
 }
 
