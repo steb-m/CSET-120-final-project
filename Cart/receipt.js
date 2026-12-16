@@ -20,20 +20,19 @@ function renderReceiptInfo() {
         const price = newItemInfo.querySelector(".receipt-item-price")
         title.innerHTML = item[0].title
         quantity.innerHTML = item[1]
-        price.innerHTML += item[0].price
-        tempSubtotal += item[0].price
+        price.innerHTML += item[0].price;
+        tempSubtotal += item[0].price;
         orderedItems.appendChild(newItemInfo)
     }
     subtotal.innerHTML += tempSubtotal
     tip.innerHTML += currentUser.orders[currentUser.orders.length - 1].tip
-    total.innerHTML += tempSubtotal + currentUser.orders[currentUser.orders.length - 1].tip
+    total.innerHTML += (tempSubtotal + currentUser.orders[currentUser.orders.length - 1].tip).toFixed(2);
 }
 
 function printReceipt() {
     let receipt = document.querySelector("#receipt");
     receipt.classList.add('print-target');
     window.print();
-    console.log("dwefqwqw efwe fwefweqfvevqvv")
     receipt.classList.remove('print-target');
 }
 renderReceiptInfo()
