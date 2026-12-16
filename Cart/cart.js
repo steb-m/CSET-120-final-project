@@ -162,7 +162,6 @@ buildPaymentModal = () => {
 				localStorage.setItem("currentUser", JSON.stringify(currentUser));
 				users.set(currentUser.email, currentUser);
 				localStorage.setItem("userProfiles", JSON.stringify(Array.from(users.entries())));
-				console.log(order);
 			});
 		} catch (error) {
 			console.error("Unable to add cart items to the order:", error);
