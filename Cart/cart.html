@@ -14,11 +14,24 @@
 				<li><a href="../index.html">Home</a></li>
 				<li><a href="../Menu/menu.html">Menu</a></li>
 				<li><p id="cart">Checkout</p></li>
-				<li><a href="../SignIn/customerSignin.html" id="sign-in">Sign In</a></li>
+				<li id="auth-menu">
+					<ul class="auth-sublist" style="list-style-type: none; padding-left: 0;">
+						<li><a href="SignIn/customerSignin.html" id="sign-in">Sign In</a></li>
+						<li><a href="../index.html" id="sign-out">Sign Out</a></li>
+					</ul>
+				</li>			
 			</ul>
 		</nav>
 	</header>
-
+	<div class="user-banner" id="user-banner" hidden>
+		<div>
+			<img src="../assets/img/logoOnly.png" alt="" class="banner-logo">
+		</div>
+		<div>
+			<h2 id="banner-name">Name: </h2>
+			<h3 id="banner-email">Email: </h3>
+		</div>
+	</div>
 	<h1 id="page-title">CHECKOUT</h1>
 
 	<main></main>
@@ -31,3 +44,4 @@
 <script src="../assets/common.js"></script>
 <script src="cart.js"></script>
 <script src="../Scripts/userData.js"></script>
+<script src="../Index/script.js"></script>

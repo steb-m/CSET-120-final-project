@@ -16,17 +16,11 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
         items.forEach((item) => item.classList.add("visible"));
     }
-});
 
-const signOutButton = document.getElementById("sign-out");
-const signInButton = document.getElementById("sign-in");
+    const userBanner = document.getElementById("user-banner");
+    const signInButton = document.getElementById("sign-in");
 
-if (signOutButton) {
-    signOutButton.addEventListener("click", async function (event) {
-        event.preventDefault();
-
-        
-
+    if (signInButton) {
         const sessionKeys = [
             "currentUser",
             "loggedInUser",
@@ -37,16 +31,34 @@ if (signOutButton) {
             "user"
         ];
 
-        sessionKeys.forEach(function (key) {
-            localStorage.removeItem(key);
-            sessionStorage.removeItem(key);
-        });
+        const isSignedIn = sessionKeys.some((key) =>
+            localStorage.getItem(key) || sessionStorage.getItem(key)
+        );
 
-        const userBanner = document.getElementById("user-banner");
-        if (userBanner) {
-            userBanner.hidden = true;
-            signInButton.hidden = true
-            signOutButton.hidden = false
-        }
-    });
-}
+        signInButton.textContent = isSignedIn ? "Sign-Out" : "Sign-In";
+
+        signInButton.addEventListener("click", (e) => {
+            e.preventDefault();
+            let url = window.location.pathname;
+
+            if (isSignedIn) {
+                sessionKeys.forEach((key) => {
+                    localStorage.removeItem(key);
+                    sessionStorage.removeItem(key);
+                });
+
+                if (userBanner) {
+                    userBanner.hidden = true;
+                }
+                clearCurrentUser();
+                window.location.reload();
+            } else {
+                if (url.includes('index.html')) {
+                    window.location.href = "SignIn/customerSignin.html"
+                } else {
+                    window.location.href = "../SignIn/customerSignin.html";
+                }
+            }
+        });
+    }
+});
