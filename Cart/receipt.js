@@ -18,14 +18,14 @@ function renderReceiptInfo() {
         const title = newItemInfo.querySelector(".receipt-item-title")
         const quantity = newItemInfo.querySelector(".receipt-item-quantity")
         const price = newItemInfo.querySelector(".receipt-item-price")
-        title.innerHTML = item[0].title
-        quantity.innerHTML = item[1]
-        price.innerHTML += item[0].price;
+        title.innerHTML = item[0].title;
+        quantity.innerHTML = item[1];
+        price.innerHTML += item[0].price.toFixed(2);
         tempSubtotal += item[0].price;
         orderedItems.appendChild(newItemInfo)
     }
-    subtotal.innerHTML += tempSubtotal
-    tip.innerHTML += currentUser.orders[currentUser.orders.length - 1].tip
+    subtotal.innerHTML += tempSubtotal.toFixed(2);
+    tip.innerHTML += (currentUser.orders[currentUser.orders.length - 1].tip).toFixed(2);
     total.innerHTML += (tempSubtotal + currentUser.orders[currentUser.orders.length - 1].tip).toFixed(2);
 }
 
