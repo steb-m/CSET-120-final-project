@@ -270,10 +270,10 @@ main {
 } p#payment-done-reference {
 	font-size: 150%;
 } button#payment-done-button {
+	animation: none;
 	background-color: goldenrod;
 	border: 1px solid goldenrod;
 	border-radius: 7px;
-	color: #3b1010;
 	cursor: pointer;
 	display: block;
 	font-size: 150%;
@@ -289,6 +289,13 @@ main {
 	justify-self: center;
 	margin-bottom: 128px;
 	margin-top: 16px;
+}
+
+#payment-print-button {
+	display: block;
+	font-size: 125%;
+	justify-self: center;
+	margin: 16px 0;
 }
 
 div#receipt {
@@ -363,7 +370,9 @@ div.receipt-item-info {
 }
 
 .print-button {
+	border: none;
 	display: flex;
+	font-size: 150%;
 	justify-self: center;
 	margin: 30px 0px 100px 0px
 }
