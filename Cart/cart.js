@@ -8,7 +8,7 @@ let menuData = localStorage.getItem('menuData');
 
 const updateSubtotal = () => {
 	const cartDetails = document.getElementsByClassName("details-container");
-	
+
 	let totalPrice = 0;
 
 	for (const cartDetail of cartDetails) { // Add (price * quantity) to subtotal for each item
@@ -237,11 +237,11 @@ const updateSubtotal = () => {
 		const orderRequest = localStorage.getItem("request") || "";
 		const tipAmount = Number(document.querySelector("#payment-tip").innerHTML.slice(1)).toFixed(2);
 
-		
+
 		try {
 			const response = await fetch("../assets/menu.json");
 			const data = await response.json();
-			
+
 			for (const cartItem of document.querySelector("#checkout-cart").children) {
 				const itemName = cartItem.querySelector(".item-title").textContent;
 				const menuItem = data.items.find(item => item.title === itemName);
@@ -256,10 +256,21 @@ const updateSubtotal = () => {
 				request: orderRequest,
 				tip: tipAmount
 			};
-			
+
 			console.log(order);
-			
+			if (!localStorage.getItem("currentUser")) {
+				localStorage.setItem("currentUser", JSON.stringify({
+					"email": "default",
+					"firstName": "Beloved",
+					"lastName": "Customer",
+					"password": "default",
+					"isAdmin": false,
+					"orders": []
+				}))
+				currentUser = JSON.parse(localStorage.getItem("currentUser"))
+			}
 			currentUser.orders.push(order);
+			
 			localStorage.setItem("currentUser", JSON.stringify(currentUser));
 			users.set(currentUser.email, currentUser);
 			localStorage.setItem("userProfiles", JSON.stringify(Array.from(users.entries())));
@@ -318,16 +329,16 @@ const updateSubtotal = () => {
 // If cart not empty, pull menu data from JSON for each item
 if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json()).then(data => {
 	const headerContainer = document.createElement("div"),
-		  itemImgHeader = document.createElement("p"), 
-		  itemNameHeader = document.createElement("p"),
-		  itemPriceHeader = document.createElement("p"), 
-		  itemQuantityHeader = document.createElement("p"),
-		  checkoutCart = document.createElement("ul"),
-		  requestButton = document.createElement("button"),
-		  orderButton = document.createElement("button"),
-		  subtotalContainer = document.createElement("div"),
-		  subtotalLabel = document.createElement("label"),
-		  subtotalElem = document.createElement("p");
+		itemImgHeader = document.createElement("p"),
+		itemNameHeader = document.createElement("p"),
+		itemPriceHeader = document.createElement("p"),
+		itemQuantityHeader = document.createElement("p"),
+		checkoutCart = document.createElement("ul"),
+		requestButton = document.createElement("button"),
+		orderButton = document.createElement("button"),
+		subtotalContainer = document.createElement("div"),
+		subtotalLabel = document.createElement("label"),
+		subtotalElem = document.createElement("p");
 	headerContainer.id = "header-container";
 	itemImgHeader.className = "item-header", itemImgHeader.id = "image-header", itemImgHeader.textContent = "Image";
 	itemNameHeader.className = "item-header", itemNameHeader.id = "name-header", itemNameHeader.textContent = "Item name";
@@ -356,11 +367,11 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 
 	for (const cartItemTitle of cart) {
 		const storedCartItem = storedMenuItems.find(item => item.title === cartItemTitle),
-		cartItem = storedCartItem || data.items.find(item => item.title === cartItemTitle),
-		cartItemElem = document.createElement("li"),
-		itemContainer = document.createElement("span"), detailsContainer = document.createElement("span"), itemImgElem = document.createElement("img"),
-		itemTitleElem = document.createElement("h2"), itemPriceElem = document.createElement("p"), quantitySelect = document.createElement("input"),
-		removeButton = document.createElement("button");
+			cartItem = storedCartItem || data.items.find(item => item.title === cartItemTitle),
+			cartItemElem = document.createElement("li"),
+			itemContainer = document.createElement("span"), detailsContainer = document.createElement("span"), itemImgElem = document.createElement("img"),
+			itemTitleElem = document.createElement("h2"), itemPriceElem = document.createElement("p"), quantitySelect = document.createElement("input"),
+			removeButton = document.createElement("button");
 
 		cartItemElem.className = "cart-item";
 		itemContainer.className = "item-container";
@@ -383,9 +394,9 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 
 	subtotalContainer.appendChild(subtotalLabel), subtotalContainer.appendChild(subtotalElem);
 	mainContent.appendChild(checkoutCart), mainContent.appendChild(subtotalContainer),
-	mainContent.appendChild(requestButton), mainContent.appendChild(orderButton);
+		mainContent.appendChild(requestButton), mainContent.appendChild(orderButton);
 	updateSubtotal();
-	});
+});
 else {
 	mainContent.append(noItems)
 	clearButton.style.display = "none"
