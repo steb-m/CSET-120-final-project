@@ -288,6 +288,7 @@ main {
 	display: block;
 	justify-self: center;
 	margin-bottom: 128px;
+	margin-top: 16px;
 }
 
 /* Engine-dependent properties
