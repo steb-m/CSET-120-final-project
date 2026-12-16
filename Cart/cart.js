@@ -237,26 +237,28 @@ const updateSubtotal = () => {
 		const orderRequest = localStorage.getItem("request") || "";
 		const tipAmount = Number(document.querySelector("#payment-tip").innerHTML.slice(1)).toFixed(2);
 
+		
 		try {
 			const response = await fetch("../assets/menu.json");
 			const data = await response.json();
-
+			
 			for (const cartItem of document.querySelector("#checkout-cart").children) {
 				const itemName = cartItem.querySelector(".item-title").textContent;
 				const menuItem = data.items.find(item => item.title === itemName);
-
+				console.log(itemName + " " + menuItem);
 				if (menuItem) {
-					cartItems.push([menuItem, cartItem.querySelector(".quantity-select").value]);
+					cartItems.push([itemName, cartItem.querySelector(".quantity-select").value]);
 				}
 			}
-
 			const order = {
 				orderNumber: orderNum,
 				items: cartItems,
 				request: orderRequest,
 				tip: tipAmount
 			};
-
+			
+			console.log(order);
+			
 			currentUser.orders.push(order);
 			localStorage.setItem("currentUser", JSON.stringify(currentUser));
 			users.set(currentUser.email, currentUser);
