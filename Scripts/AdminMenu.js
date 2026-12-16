@@ -57,7 +57,7 @@ function renderAdminBanner() {
 
 	const banner = document.createElement('div');
 	banner.id = 'admin-banner';
-	banner.style.cssText = 'border: 2px solid #d97706; background: #fffbeb; padding: 16px; margin: 16px auto; width: 50%; max-width: 600px; box-sizing: border-box; display: block;';
+	banner.style.cssText = 'border: 2px solid #d97706; background: #fffbeb; padding: 16px; margin: 16px auto; width: 50%; max-width: 600px; box-sizing: border-box; display: block; margin-bottom: 128px;';
 
 	const title = document.createElement('h2');
 	title.textContent = 'Manage Menu Items';
