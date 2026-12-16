@@ -127,14 +127,6 @@
 			"image": "chickenFriedRice.webp",
 			"category": "chicken",
 			"type": "normal"
-		},
-		{
-			"title": "the smog",
-			"price": 99.99,
-			"description": "pure evil",
-			"image": "smugGuy.jpg",
-			"category": "chicken",
-			"type": "special"
 		}
 	]
 }

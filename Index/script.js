@@ -26,7 +26,7 @@ isSignedIn = sessionKeys.some((key) =>
 	localStorage.getItem(key) || sessionStorage.getItem(key)
 );
 
-signInButton.textContent = isSignedIn ? "Sign-Out" : "Sign-In";
+signInButton.textContent = isSignedIn ? "Logout" : "Login";
 
 signInButton.addEventListener("click", (e) => {
 	e.preventDefault();

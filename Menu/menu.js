@@ -72,25 +72,16 @@ removeFromCart = (button) => {
 	button.textContent = "Add to Cart";
 },
 showItemDetails = (button) => {
-	const detailsContainer = document.createElement("div"),
-	detailsBox = document.createElement("div"),
-	detailsTitle = document.createElement("h1"),
-	detailsPrice = document.createElement("h2"),
-	detailsDesc = document.createElement("p"),
-	cartButton = document.createElement("button");
+	const detailsContainer = document.getElementById("details-container"),
+	detailsTitle = document.getElementById("details-title"),
+	detailsPrice = document.getElementById("details-price"),
+	detailsDesc = document.getElementById("details-desc"),
+	cartButton = document.getElementById("cart-button");
 
-	detailsContainer.id = "details-container";
-	detailsContainer.setAttribute("onclick", "if (event.target === this) this.remove();");
-
-	detailsBox.id = "details-box";
-
-	detailsTitle.id = "details-title";
 	detailsTitle.textContent = button.getElementsByClassName("item-title")[0].textContent;
 
-	detailsPrice.id = "details-price";
 	detailsPrice.textContent = `Price: $${button.getElementsByClassName("item-price")[0].textContent}`;
 
-	detailsDesc.id = "details-desc";
 	detailsDesc.textContent = button.getElementsByClassName("item-desc")[0].textContent;
 
 	cartButton.className = "cart-button btn";
@@ -102,10 +93,5 @@ showItemDetails = (button) => {
 		cartButton.setAttribute("onclick", "addToCart(this);");
 	}
 
-	detailsBox.appendChild(detailsTitle), detailsBox.appendChild(detailsPrice);
-	detailsBox.appendChild(detailsDesc), detailsBox.appendChild(cartButton);
-
-	detailsContainer.appendChild(detailsBox);
-
-	document.body.appendChild(detailsContainer);
-};
+	detailsContainer.style.display = "flex";
+}
