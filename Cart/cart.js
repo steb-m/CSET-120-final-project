@@ -1,7 +1,3 @@
-// All JS operates within `main` tag; no items is default state
-const mainContent = document.getElementsByTagName("main")[0],
-noItems = document.getElementById("no-items");
-
 let currentUser = JSON.parse(localStorage.getItem("currentUser")),
 menuData = localStorage.getItem('menuData');
 
@@ -16,8 +12,8 @@ const updateSubtotal = () => {
 	document.getElementById("subtotal").textContent = `$${totalPrice.toFixed(2)}`;
 },
 hideContent = () => {
-	mainContent.style.display = "none";
-	noItems.style.display = "block";
+	document.getElementsByTagName("main")[0].style.display = "none";
+	document.getElementById("no-items").style.display = "block";
 },
 removeFromCart = (item) => {
 	cart.splice(cart.indexOf(item.getElementsByClassName("item-title")[0].textContent), 1);
@@ -44,7 +40,7 @@ updateQuantity = (input) => { // Make sure item quantity never goes below min or
 saveRequests = () => { // Save request info for (re)use later
 	const requestsValue = document.getElementById("requests-input").value;
 	requestsValue ? localStorage.setItem("request", requestsValue) : localStorage.removeItem("request");
-	document.getElementById("requests-container").remove();
+	document.getElementById("requests-container").style.display = "";
 },
 loadRequests = () => { // Load the requests box above existing elems
 	const requestsInput = document.getElementById("requests-input");
