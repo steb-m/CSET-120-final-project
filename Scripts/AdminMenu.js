@@ -39,12 +39,7 @@ const renderAdminBanner = () => {
 		cancelButton.style.display = 'none';
 	}
 
-	cancelButton.addEventListener('click', () => {
-		editingItemId = null;
-		form.reset();
-		submitButton.textContent = 'Add Item';
-		cancelButton.style.display = 'none';
-	});
+	cancelButton.addEventListener('click', resetFormState);
 
 	form.addEventListener('submit', async (e) => {
 		e.preventDefault();
