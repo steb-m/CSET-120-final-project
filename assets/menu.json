@@ -131,7 +131,7 @@
 		{
 			"title": "Vegetable Chop Suey",
 			"price": 8.15,
-			"description": "pure evil",
+			"description": "A simple, yet delectable mix of bean sprouts, cabbage, and celery, served with rice and our signature sauce. Also known as \"Pure evil\".",
 			"image": "vegetableChopSuey.jpg",
 			"category": "rice",
 			"type": "special"
@@ -139,7 +139,7 @@
 		{
 			"title": "Chicken Chop Suey",
 			"price": 8.15,
-			"description": "pure eviler",
+			"description": "Our customer-favorite dish, now with chicken added on top.",
 			"image": "chickenChopSuey.webp",
 			"category": "rice",
 			"type": "special"
@@ -147,7 +147,7 @@
 		{
 			"title": "Pork Chop Suey",
 			"price": 8.15,
-			"description": "pure evilest",
+			"description": "Our customer-favorite dish, now with pork added on top.",
 			"image": "porkChopSuey.jpg",
 			"category": "rice",
 			"type": "special"
@@ -155,7 +155,7 @@
 		{
 			"title": "Shrimp Chop Suey",
 			"price": 8.35,
-			"description": "actual pure evilest",
+			"description": "Our customer-favorite dish, now with shrimp added on top.",
 			"image": "shrimpChopSuey.jpg",
 			"category": "rice",
 			"type": "special"
