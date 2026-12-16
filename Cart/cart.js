@@ -290,7 +290,8 @@ const updateSubtotal = () => {
 
 			const doneTitle = document.createElement("h4"),
 				doneRef = document.createElement("p"),
-				doneBtn = document.createElement("button");
+				doneBtn = document.createElement("button"),
+				printBtn = document.createElement("button");
 
 			// Confirm order, randomly generate order number, remove payment card when clicking "Done"
 
@@ -298,10 +299,13 @@ const updateSubtotal = () => {
 			doneRef.id = "payment-done-reference", doneRef.textContent = `Reference: ORD-${orderNum}`;
 			doneBtn.className = "btn", doneBtn.id = "payment-done-button", doneBtn.textContent = "Close";
 			doneBtn.setAttribute("onclick", `document.getElementById("payment-modal").remove();`);
+			printBtn.className = "btn", printBtn.id = "payment-done-button", printBtn.textContent = "View Receipt";
+			printBtn.setAttribute("onclick", `window.location.href = "receipt.html";`);
+
 
 			// Reuse payment card
 			card.innerHTML = "";
-			card.append(doneTitle, doneRef, doneBtn);
+			card.append(doneTitle, doneRef, doneBtn, printBtn);
 		}, 1200);
 	});
 

@@ -4,24 +4,39 @@ main {
 	max-width: 1080px;
 	min-width: 360px;
 	padding: 0 5%;
-} h2#no-items {
+}
+
+h2#no-items {
 	font-weight: bold;
-} div#header-container {
+}
+
+div#header-container {
 	min-width: 640px;
-} p.item-header {
+}
+
+p.item-header {
 	display: inline-flex;
 	font-weight: bold;
 	margin-top: 0;
 	text-align: left;
-} p#image-header {
+}
+
+p#image-header {
 	margin-left: 8px;
 	width: 92px;
-} p#price-header, p#quantity-header {
+}
+
+p#price-header,
+p#quantity-header {
 	float: right;
-} p#quantity-header {
+}
+
+p#quantity-header {
 	margin-left: 16px;
 	margin-right: 124px;
-} ul#checkout-cart {
+}
+
+ul#checkout-cart {
 	background-color: #03071ea6;
 	backdrop-filter: blur(4px);
 	border: 1px solid #fff;
@@ -30,39 +45,65 @@ main {
 	list-style: none;
 	min-width: 640px;
 	overflow: hidden;
-} li.cart-item {
+}
+
+li.cart-item {
 	border-bottom: 1px solid #fff;
 	height: 64px;
 	overflow: hidden;
-} span.item-container, span.details-container {
+}
+
+span.item-container,
+span.details-container {
 	align-items: center;
 	display: inline-flex;
 	height: inherit;
-} span.item-container img {
+}
+
+span.item-container img {
 	aspect-ratio: 1.5;
 	border-right: 1px solid #fff;
 	height: inherit;
-} span.details-container {
+}
+
+span.details-container {
 	float: right;
 	height: inherit;
-} h2.item-title, p.item-price, input.quantity-select {
+}
+
+h2.item-title,
+p.item-price,
+input.quantity-select {
 	margin: 0 8px;
-} h2.item-title {
+}
+
+h2.item-title {
 	font-weight: bold;
-} p.item-price, input.quantity-select, button.remove-button {
+}
+
+p.item-price,
+input.quantity-select,
+button.remove-button {
 	font-size: 150%;
-} input, textarea {
+}
+
+input,
+textarea {
 	background-color: #03071e;
 	border-color: goldenrod;
 	border-radius: 5px;
 	border-style: solid;
 	color: #f0f0f0;
-} input.quantity-select {
+}
+
+input.quantity-select {
 	font-family: inherit;
 	font-size: 150%;
 	text-align: center;
 	width: 64px;
-} button.remove-button {
+}
+
+button.remove-button {
 	background-color: #8b0000;
 	border: unset;
 	color: #f0f0f0;
@@ -70,32 +111,50 @@ main {
 	height: 100%;
 	margin-left: 16px;
 	padding: 8px;
-} button.remove-button:hover {
+}
+
+button.remove-button:hover {
 	background-color: #dc0617;
 	cursor: pointer;
 	transition: background-color 333.333ms;
-} button.remove-button:active {
+}
+
+button.remove-button:active {
 	background-color: #6e0617;
 	transition: background-color 111.111ms;
-} div#subtotal-container {
+}
+
+div#subtotal-container {
 	align-items: center;
 	display: flex;
 	float: right;
-} p#subtotal, label#subtotal-header, button#order-button {
+}
+
+p#subtotal,
+label#subtotal-header,
+button#order-button {
 	font-size: 200%;
 	font-weight: bold;
-} label#subtotal-header {
+}
+
+label#subtotal-header {
 	color: #fff;
 	margin-right: 24px;
-} p#subtotal {
+}
+
+p#subtotal {
 	margin-top: 0;
-} button#requests-button {
+}
+
+button#requests-button {
 	animation: none;
 	border: none;
 	font-size: 150%;
 	margin-top: 8px;
 	padding: 6px 14px;
-} div#requests-container {
+}
+
+div#requests-container {
 	align-items: center;
 	animation: fadeIn 333.333ms;
 	backdrop-filter: blur(4px);
@@ -106,7 +165,9 @@ main {
 	padding: 16px;
 	position: fixed;
 	z-index: 100;
-} div#requests-box {
+}
+
+div#requests-box {
 	animation: fadeSlideUp 333.333ms;
 	background: linear-gradient(145deg, #7f1f1f, #541414);
 	border: 1px solid goldenrod;
@@ -118,12 +179,16 @@ main {
 	padding: 24px;
 	width: 100%;
 	z-index: 101;
-} h1#requests-title {
+}
+
+h1#requests-title {
 	color: #fff;
 	font-family: "Bitter", serif;
 	font-size: clamp(1.75rem, 6vw, 2.5rem);
 	font-weight: bold;
-} textarea#requests-input {
+}
+
+textarea#requests-input {
 	font-family: "Arial", sans-serif;
 	font-size: 125%;
 	height: 160px;
@@ -131,25 +196,33 @@ main {
 	padding: 8px;
 	resize: none;
 	width: 100%;
-} p#requests-limit {
+}
+
+p#requests-limit {
 	color: #fff;
 	display: block;
 	font-size: 150%;
 	justify-self: right;
 	margin: 0;
-} button#requests-apply {
+}
+
+button#requests-apply {
 	animation: none;
 	border: none;
 	display: block;
 	font-size: 150%;
 	justify-self: center;
-	margin-top: 8px;
-} button#order-button {
+	margin-top: 16px;
+}
+
+button#order-button {
 	border: none;
 	display: block;
 	margin-top: 16px;
 	justify-self: center;
-} div#payment-modal {
+}
+
+div#payment-modal {
 	animation: fadeIn 333.333ms;
 	align-items: center;
 	backdrop-filter: blur(4px);
@@ -161,7 +234,9 @@ main {
 	padding: 16px;
 	position: fixed;
 	z-index: 200;
-} div#payment-card {
+}
+
+div#payment-card {
 	animation: fadeSlideUp 333.333ms;
 	background: linear-gradient(145deg, #7f1f1f, #541414);
 	border: 2px solid goldenrod;
@@ -173,7 +248,10 @@ main {
 	max-width: 360px;
 	padding: 24px;
 	width: 100%;
-} button.active-header, button.inactive-header {
+}
+
+button.active-header,
+button.inactive-header {
 	border: none;
 	border-radius: 7px;
 	color: goldenrod;
@@ -181,64 +259,103 @@ main {
 	font-size: 125%;
 	margin-bottom: 12px;
 	padding: 10px 12px;
-} button.active-header {
+}
+
+button.active-header {
 	background-color: #00000076;
-} button.inactive-header {
+}
+
+button.inactive-header {
 	background-color: #00000038;
-} button.inactive-header:hover {
+}
+
+button.inactive-header:hover {
 	background-color: #00000054;
 	cursor: pointer;
 	transition: background-color 333.333ms ease;
-} button.inactive-header:active {
+}
+
+button.inactive-header:active {
 	background-color: #00000076;
-} button#payment-cash-header {
+}
+
+button#payment-cash-header {
 	float: right;
-} div#total-container {
+}
+
+div#total-container {
 	background-color: #00000038;
 	border-radius: 7px;
 	margin: 0 0 14px;
 	padding: 10px 12px;
-} p#subtotal-line, p#tip-line, p#total-line {
+}
+
+p#subtotal-line,
+p#tip-line,
+p#total-line {
 	margin: 0;
-} p#total-line {
+}
+
+p#total-line {
 	font-size: 125%;
-} strong#payment-total {
+}
+
+strong#payment-total {
 	color: goldenrod;
-} div.payment-input-wrapper {
+}
+
+div.payment-input-wrapper {
 	margin-bottom: 10px;
-} label.payment-input-label {
+}
+
+label.payment-input-label {
 	color: #f2c14e;
 	display: block;
 	font-family: "Dosis", system-ui, sans-serif;
 	font-size: 14px;
 	margin-bottom: 2px;
-} input.payment-input {
+}
+
+input.payment-input {
 	border: 1px solid #a56a24;
 	border-radius: 6px;
 	box-sizing: border-box;
 	font-size: 120%;
 	padding: 0 4px;
 	width: 100%;
-} p#error {
+}
+
+p#error {
 	color: #f77;
 	display: none;
 	font-size: 13px;
 	margin: 6px 0;
-} div#payment-tip-container {
+}
+
+div#payment-tip-container {
 	display: flex;
 	height: 32px;
-} input#payment-tip-checkbox {
+}
+
+input#payment-tip-checkbox {
 	aspect-ratio: 1;
 	margin-right: 8px;
 	width: 24px;
-} label#payment-tip-label, label#payment-tip-amount-label {
+}
+
+label#payment-tip-label,
+label#payment-tip-amount-label {
 	align-items: center;
 	display: inline-flex;
 	font-family: "Dosis", system-ui, sans-serif;
 	font-size: 125%;
-} label#payment-tip-amount-label {
+}
+
+label#payment-tip-amount-label {
 	margin-left: auto;
-} input#payment-tip-field {
+}
+
+input#payment-tip-field {
 	background-color: #03071e;
 	border-color: goldenrod;
 	border-radius: 5px;
@@ -246,9 +363,13 @@ main {
 	font-family: "Dosis", system-ui, sans-serif;
 	font-size: 150%;
 	width: 64px;
-} p#payment-cash-notice {
+}
+
+p#payment-cash-notice {
 	display: none;
-} button#payment-button {
+}
+
+button#payment-button {
 	border: none;
 	border-radius: 7px;
 	display: block;
@@ -256,13 +377,19 @@ main {
 	font-weight: bold;
 	justify-self: center;
 	margin-top: 16px;
-} h4#payment-done-title {
+}
+
+h4#payment-done-title {
 	color: goldenrod;
 	font-size: 200%;
 	margin-top: 0;
-} p#payment-done-reference {
+}
+
+p#payment-done-reference {
 	font-size: 150%;
-} button#payment-done-button {
+}
+
+button#payment-done-button {
 	background-color: goldenrod;
 	border: 1px solid goldenrod;
 	border-radius: 7px;
@@ -274,24 +401,124 @@ main {
 	justify-self: center;
 	margin-top: 16px;
 	padding: 9px 18px;
-} button#clear-button {
-	border: none;
-	animation: none;
+}
+
+button#clear-button {
 	background-color: rgb(150, 114, 23);
 	display: block;
 	justify-self: center;
 	margin-bottom: 128px;
 }
 
+div#receipt {
+	display: block;
+	background-color: white;
+	width: 512px;
+	border: 1px solid goldenrod;
+	border-radius: 7px;
+	justify-content: center;
+	justify-self: center;
+
+	p {
+		color: black;
+	}
+}
+
+div#receipt-info {
+	justify-self: center;
+	width: 400px;
+	margin-bottom: 30px;
+}
+
+h1#receipt-summary-label:after {
+	background-color: goldenrod;
+	content: "";
+	display: block;
+	height: 1px;
+	justify-self: center;
+	width: 400px;
+}
+
+.receipt-line:after {
+	background-color: rgb(0, 0, 0);
+	content: "";
+	display: block;
+	height: 1px;
+	justify-self: center;
+	width: 400px;
+}
+
+.justify-left {
+	text-align: left;
+}
+
+.justify-center {
+	text-align: center;
+}
+
+.justify-right {
+	text-align: right;
+}
+
+img#receipt-logo {
+	display: flex;
+	justify-self: center;
+	padding-top: 30px;
+	width: 256px;
+}
+
+
+div#receipt-items-ordered {
+	color: black;
+}
+
+div.receipt-item-info {
+	display: flex;
+	justify-content: space-between;
+
+	p {
+		width: 33%;
+	}
+}
+
+.print-button {
+	display: flex;
+	justify-self: center;
+	margin: 30px 0px 100px 0px
+}
+
+@media print {
+	body * {
+		visibility: hidden;
+	}
+	.print-target,
+	.print-target * {
+		visibility: visible;
+	}
+	.print-target {
+		width: 100%;
+	}
+}
+
 /* Engine-dependent properties
 WebKit (Chromium, Safari) */
-input.quantity-select::-webkit-inner-spin-button, input.quantity-select::-webkit-outer-spin-button {
+input.quantity-select::-webkit-inner-spin-button,
+input.quantity-select::-webkit-outer-spin-button {
 	opacity: 1;
-} input#payment-tip-field::-webkit-inner-spin-button, input#payment-tip-field::-webkit-outer-spin-button {
+}
+
+input#payment-tip-field::-webkit-inner-spin-button,
+input#payment-tip-field::-webkit-outer-spin-button {
 	display: none;
-} /* Gecko (Firefox) */
-input.quantity-select::-moz-focus-inner, input.quantity-select::-moz-focus-outer {
+}
+
+/* Gecko (Firefox) */
+input.quantity-select::-moz-focus-inner,
+input.quantity-select::-moz-focus-outer {
 	opacity: 1;
-} input#payment-tip-field::-moz-focus-inner, input#payment-tip-field::-moz-focus-outer {
+}
+
+input#payment-tip-field::-moz-focus-inner,
+input#payment-tip-field::-moz-focus-outer {
 	display: none;
 }
