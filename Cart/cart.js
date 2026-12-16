@@ -2,6 +2,9 @@
 const mainContent = document.getElementsByTagName("main")[0],
 noItems = document.getElementById("no-items");
 
+let currentUser = JSON.parse(localStorage.getItem("currentUser"))
+let menuData = localStorage.getItem('menuData');
+
 const updateSubtotal = () => {
 	const cartDetails = document.getElementsByClassName("details-container");
 	let totalPrice = 0;
@@ -133,6 +136,44 @@ buildPaymentModal = () => {
 		// Credentials are valid, begin processing payment; reuse submit button for processing
 		payBtn.disabled = true, payBtn.textContent = "Processing...";
 		payBtn.style.animation = "none", payBtn.style.pointerEvents = "none";
+
+		const orderNum = Math.floor(100000 + Math.random() * 900000),
+		cartItems = [],
+		orderRequest = localStorage.getItem("request") || "",
+		tipAmount = Number(document.querySelector("#payment-tip").innerHTML.slice(1)).toFixed(2);
+
+		try {
+			const response = fetch("../assets/menu.json").then(response => response.json()).then(data => {
+				for (const cartItem of document.querySelector("#checkout-cart").children) {
+					const itemName = cartItem.querySelector(".item-title").textContent,
+					menuItem = data.items.find(item => item.title === itemName);
+					if (menuItem) {
+						cartItems.push([menuItem, cartItem.querySelector(".quantity-select").value]);
+					}
+				}
+				const order = {
+					orderNumber: orderNum,
+					items: cartItems,
+					request: orderRequest,
+					tip: Number(tipAmount)
+				};
+
+				currentUser.orders.push(order);
+				localStorage.setItem("currentUser", JSON.stringify(currentUser));
+				users.set(currentUser.email, currentUser);
+				localStorage.setItem("userProfiles", JSON.stringify(Array.from(users.entries())));
+				console.log(order);
+			});
+		} catch (error) {
+			console.error("Unable to add cart items to the order:", error);
+			payBtn.disabled = false;
+			payBtn.textContent = "Submit payment";
+			payBtn.style.animation = "";
+			payBtn.style.pointerEvents = "";
+			errorMsg.textContent = "Unable to process order. Please try again.", errorMsg.style.display = "block";
+			return;
+		}
+
 		setTimeout(() => { // Remove all cart items
 			cart = [];
 			updateCart();
