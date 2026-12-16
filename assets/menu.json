@@ -141,7 +141,7 @@
 			"price": 8.15,
 			"description": "Our customer-favorite dish, now with chicken added on top.",
 			"image": "chickenChopSuey.webp",
-			"category": "rice",
+			"category": "chicken",
 			"type": "special"
 		},
 		{
@@ -149,7 +149,7 @@
 			"price": 8.15,
 			"description": "Our customer-favorite dish, now with pork added on top.",
 			"image": "porkChopSuey.jpg",
-			"category": "rice",
+			"category": "pork",
 			"type": "special"
 		},
 		{
@@ -157,7 +157,7 @@
 			"price": 8.35,
 			"description": "Our customer-favorite dish, now with shrimp added on top.",
 			"image": "shrimpChopSuey.jpg",
-			"category": "rice",
+			"category": "shrimp",
 			"type": "special"
 		}
 	]
