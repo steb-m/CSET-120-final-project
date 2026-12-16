@@ -7,6 +7,7 @@ menuData = localStorage.getItem('menuData');
 
 const updateSubtotal = () => {
 	const cartDetails = document.getElementsByClassName("details-container");
+
 	let totalPrice = 0;
 	
 	for (const cartDetail of cartDetails) { // Add (price * quantity) to subtotal for each item
@@ -142,27 +143,43 @@ buildPaymentModal = () => {
 		orderRequest = localStorage.getItem("request") || "",
 		tipAmount = Number(document.querySelector("#payment-tip").innerHTML.slice(1)).toFixed(2);
 
-		try {
-			fetch("../assets/menu.json").then(response => response.json()).then(data => {
-				for (const cartItem of document.querySelector("#checkout-cart").children) {
-					const itemName = cartItem.querySelector(".item-title").textContent,
-					menuItem = data.items.find(item => item.title === itemName);
-					if (menuItem) {
-						cartItems.push([menuItem, cartItem.querySelector(".quantity-select").value]);
-					}
-				}
-				const order = {
-					orderNumber: orderNum,
-					items: cartItems,
-					request: orderRequest,
-					tip: Number(tipAmount)
-				};
 
-				currentUser.orders.push(order);
-				localStorage.setItem("currentUser", JSON.stringify(currentUser));
-				users.set(currentUser.email, currentUser);
-				localStorage.setItem("userProfiles", JSON.stringify(Array.from(users.entries())));
-			});
+		try {
+			const response = await fetch("../assets/menu.json");
+			const data = await response.json();
+
+			for (const cartItem of document.querySelector("#checkout-cart").children) {
+				const itemName = cartItem.querySelector(".item-title").textContent;
+				const menuItem = data.items.find(item => item.title === itemName);
+				console.log(itemName + " " + menuItem);
+				if (menuItem) {
+					cartItems.push([itemName, cartItem.querySelector(".quantity-select").value]);
+				}
+			}
+			const order = {
+				orderNumber: orderNum,
+				items: cartItems,
+				request: orderRequest,
+				tip: tipAmount
+			};
+
+			console.log(order);
+			if (!localStorage.getItem("currentUser")) {
+				localStorage.setItem("currentUser", JSON.stringify({
+					"email": "default",
+					"firstName": "Beloved",
+					"lastName": "Customer",
+					"password": "default",
+					"isAdmin": false,
+					"orders": []
+				}))
+				currentUser = JSON.parse(localStorage.getItem("currentUser"))
+			}
+			currentUser.orders.push(order);
+			
+			localStorage.setItem("currentUser", JSON.stringify(currentUser));
+			users.set(currentUser.email, currentUser);
+			localStorage.setItem("userProfiles", JSON.stringify(Array.from(users.entries())));
 		} catch (error) {
 			console.error("Unable to add cart items to the order:", error);
 			payBtn.disabled = false;
@@ -192,7 +209,32 @@ buildPaymentModal = () => {
 
 // If cart not empty, pull menu data from JSON for each item
 if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json()).then(data => {
-	const checkoutCart = document.getElementById("checkout-cart");
+	const headerContainer = document.createElement("div"),
+		itemImgHeader = document.createElement("p"),
+		itemNameHeader = document.createElement("p"),
+		itemPriceHeader = document.createElement("p"),
+		itemQuantityHeader = document.createElement("p"),
+		checkoutCart = document.createElement("ul"),
+		requestButton = document.createElement("button"),
+		orderButton = document.createElement("button"),
+		subtotalContainer = document.createElement("div"),
+		subtotalLabel = document.createElement("label"),
+		subtotalElem = document.createElement("p");
+	headerContainer.id = "header-container";
+	itemImgHeader.className = "item-header", itemImgHeader.id = "image-header", itemImgHeader.textContent = "Image";
+	itemNameHeader.className = "item-header", itemNameHeader.id = "name-header", itemNameHeader.textContent = "Item name";
+	itemPriceHeader.className = "item-header", itemPriceHeader.id = "price-header", itemPriceHeader.textContent = "Item price";
+	itemQuantityHeader.className = "item-header", itemQuantityHeader.id = "quantity-header", itemQuantityHeader.textContent = "Quantity";
+	headerContainer.append(itemImgHeader, itemNameHeader, itemQuantityHeader, itemPriceHeader);
+	mainContent.append(headerContainer);
+	checkoutCart.id = "checkout-cart";
+	requestButton.className = "btn", requestButton.id = "requests-button", requestButton.textContent = "Requests";
+	requestButton.setAttribute("onclick", "loadRequests();");
+	orderButton.className = "btn", orderButton.id = "order-button", orderButton.textContent = "Order";
+	orderButton.setAttribute("onclick", `buildPaymentModal();`);
+	subtotalContainer.id = "subtotal-container";
+	subtotalLabel.id = "subtotal-header", subtotalLabel.textContent = "Subtotal";
+	subtotalElem.id = "subtotal";
 
 	try {
 		var storedMenuData = JSON.parse(menuData);
@@ -204,15 +246,11 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 
 	for (const cartItemTitle of cart) {
 		const storedCartItem = storedMenuItems.find(item => item.title === cartItemTitle),
-		cartItem = storedCartItem || data.items.find(item => item.title === cartItemTitle),
-		cartItemElem = document.createElement("li"),
-		itemContainer = document.createElement("span"),
-		detailsContainer = document.createElement("span"),
-		itemImgElem = document.createElement("img"),
-		itemTitleElem = document.createElement("h2"),
-		itemPriceElem = document.createElement("p"),
-		quantitySelect = document.createElement("input"),
-		removeButton = document.createElement("button");
+			cartItem = storedCartItem || data.items.find(item => item.title === cartItemTitle),
+			cartItemElem = document.createElement("li"),
+			itemContainer = document.createElement("span"), detailsContainer = document.createElement("span"), itemImgElem = document.createElement("img"),
+			itemTitleElem = document.createElement("h2"), itemPriceElem = document.createElement("p"), quantitySelect = document.createElement("input"),
+			removeButton = document.createElement("button");
 
 		cartItemElem.className = "cart-item";
 		itemContainer.className = "item-container";
@@ -233,7 +271,15 @@ if (cart.length > 0) fetch("../assets/menu.json").then(response => response.json
 		checkoutCart.appendChild(cartItemElem);
 	}
 
+	subtotalContainer.appendChild(subtotalLabel), subtotalContainer.appendChild(subtotalElem);
+	mainContent.appendChild(checkoutCart), mainContent.appendChild(subtotalContainer),
+		mainContent.appendChild(requestButton), mainContent.appendChild(orderButton);
 	updateSubtotal();
+});
+else {
+	mainContent.append(noItems)
+	clearButton.style.display = "none"
+}
 
 	document.getElementById("clear-button").addEventListener("click", () => {
 		localStorage.removeItem("cart");
